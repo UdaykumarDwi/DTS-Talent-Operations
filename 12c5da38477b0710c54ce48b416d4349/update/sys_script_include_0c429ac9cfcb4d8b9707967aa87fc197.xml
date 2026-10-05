@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <active>true</active>
+        <api_name>x_drtes_dts_tale_0.DtsTalentXp</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Idempotent XP posting engine. Methods: post, postAssignmentXp, postDemoBonus, postAdjustment.</description>
+        <mobile_callable>false</mobile_callable>
+        <name>DtsTalentXp</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[/* eslint-disable no-undef */
+var DtsTalentXp = Class.create();
+DtsTalentXp.prototype = {
+    initialize: function() {
+        this.T = 'x_drtes_dts_tale_0_';
+        this.S = 'x_drtes_dts_tale_0.';
+    },
+
+    /**
+     * Returns a GlideRecord with workflow disabled.
+     * This is the ONLY place setWorkflow(false) is used – it bypasses
+     * query business rules so the engine can reach all rows it needs.
+     */
+    _q: function(t) {
+        var g = new GlideRecord(this.T + t);
+        g.setWorkflow(false);
+        return g;
+    },
+
+    /**
+     * Idempotent XP insert.  Returns false if the key already exists.
+     * @param {string} profileId - sys_id of the Talent Profile
+     * @param {string} sourceType - assignment | demo | milestone | adjustment
+     * @param {number} delta - XP amount (positive or negative)
+     * @param {string} reason - human-readable reason
+     * @param {string} sourceId - sys_id of the source record (optional)
+     * @param {string} key - idempotency key
+     * @param {object} [extras] - additional field/value pairs to set
+     */
+    post: function(profileId, sourceType, delta, reason, sourceId, key, extras) {
+        var check = this._q('xp');
+        check.addQuery('idempotency_key', key);
+        check.setLimit(1);
+        check.query();
+        if (check.hasNext()) {
+            return false;
+        }
+
+        var xp = this._q('xp');
+        xp.initialize();
+        xp.setValue('profile', profileId);
+        xp.setValue('source_type', sourceType);
+        xp.setValue('xp_delta', delta);
+        xp.setValue('reason', reason || '');
+        xp.setValue('idempotency_key', key);
+        if (sourceId) {
+            xp.setValue('source_assignment', sourceId);
+        }
+        if (extras) {
+            for (var f in extras) {
+                if (extras.hasOwnProperty(f)) {
+                    xp.setValue(f, extras[f]);
+                }
+            }
+        }
+        xp.insert();
+
+        new x_drtes_dts_tale_0.DtsTalentProgress().recalc(profileId);
+        return true;
+    },
+
+    /**
+     * Award XP for an approved assignment.
+     * Key: 'asgn:<sys_id>', delta = awarded_xp_snapshot, source_type = assignment.
+     */
+    postAssignmentXp: function(asgn) {
+        var asgnId = asgn.getUniqueValue();
+        var profId = String(asgn.participant_profile);
+        var delta  = parseInt(asgn.getValue('awarded_xp_snapshot'), 10) || 0;
+        var reason = 'Challenge completed: ' + asgn.challenge.getDisplayValue();
+        return this.post(profId, 'assignment', delta, reason, asgnId,
+            'asgn:' + asgnId, {
+                source_table: this.T + 'asgn',
+                source_record: asgnId
+            });
+    },
+
+    /**
+     * Award a demo bonus for an assignment.
+     * Key: 'demo:<sys_id>', delta = property xp.demo_bonus, source_type = demo.
+     */
+    postDemoBonus: function(asgn) {
+        var asgnId = asgn.getUniqueValue();
+        var profId = String(asgn.participant_profile);
+        var maxBonus = parseInt(gs.getProperty(this.S + 'xp.demo_bonus', '15'), 10);
+        // Never award more than xp.demo_bonus per assignment
+        var delta = maxBonus;
+        var reason = 'Demo bonus: ' + asgn.challenge.getDisplayValue();
+        var posted = this.post(profId, 'demo', delta, reason, asgnId,
+            'demo:' + asgnId, {
+                source_table: this.T + 'asgn',
+                source_record: asgnId
+            });
+        if (posted) {
+            // Write the amount to demo_xp_awarded on the assignment
+            var upd = this._q('asgn');
+            if (upd.get(asgnId)) {
+                upd.setValue('demo_xp_awarded', delta);
+                upd.update();
+            }
+        }
+        return posted;
+    },
+
+    /**
+     * Award XP to the reviewer for completing a review.
+     * Key: 'review:<asgn_sys_id>', source_type = assignment.
+     */
+    postReviewerReward: function(asgn) {
+        if (asgn.reviewer.nil()) return false;
+        var reviewerUserId = String(asgn.reviewer);
+        var profId = String(asgn.participant_profile);
+        // Find reviewer's own profile
+        var rProf = this._q('prof');
+        rProf.addQuery('user', reviewerUserId);
+        rProf.setLimit(1);
+        rProf.query();
+        if (!rProf.next()) return false;
+        // Don't reward if reviewer IS the participant
+        if (rProf.getUniqueValue() == profId) return false;
+        var reward = parseInt(gs.getProperty(this.S + 'xp.reviewer_reward', '5'), 10);
+        var asgnId = asgn.getUniqueValue();
+        return this.post(rProf.getUniqueValue(), 'assignment', reward,
+            'Reviewer reward: ' + asgn.getValue('number'), asgnId,
+            'review:' + asgnId, {
+                source_table: this.T + 'asgn',
+                source_record: asgnId
+            });
+    },
+
+    /**
+     * Post a manual XP adjustment.  Reason is mandatory.
+     * Key: 'adj:<GUID>', source_type = adjustment.
+     */
+    postAdjustment: function(profileId, delta, reason, sourceId, adjustsTransaction) {
+        if (!reason || String(reason).trim() === '') {
+            throw new Error('A reason is required');
+        }
+        var extras = {};
+        if (adjustsTransaction) extras.adjusts_transaction = adjustsTransaction;
+        return this.post(profileId, 'adjustment', delta, reason, sourceId,
+            'adj:' + gs.generateGUID(), extras);
+    },
+
+    type: 'DtsTalentXp'
+};
+
+
+// DTS-FIX-AWARDDEMO: older callers use awardDemo; it is the same as postDemoBonus
+DtsTalentXp.prototype.awardDemo = function (asgn) { return this.postDemoBonus(asgn); };
+]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-05 19:03:35</sys_created_on>
+        <sys_id>0c429ac9cfcb4d8b9707967aa87fc197</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>DtsTalentXp</sys_name>
+        <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
+        <sys_update_name>sys_script_include_0c429ac9cfcb4d8b9707967aa87fc197</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-05 22:41:46</sys_updated_on>
+    </sys_script_include>
+</record_update>

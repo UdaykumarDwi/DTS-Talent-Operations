@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <active>true</active>
+        <api_name>x_drtes_dts_tale_0.DtsTalentAccessPolicy</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Centralized access policy: isAdmin, has, isParticipant, canReviewAssignment, canAssignReviewer, isManagerOf, isAuthor, isNamedValidator, canSeeProfile.</description>
+        <mobile_callable>false</mobile_callable>
+        <name>DtsTalentAccessPolicy</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var DtsTalentAccessPolicy = Class.create();
+// DTS-SECURITY-V1: one place for every access decision (ACLs, buttons, portal, rules)
+DtsTalentAccessPolicy.prototype = {
+  initialize: function () { this.S = 'x_drtes_dts_tale_0'; this.T = this.S + '_'; this.me = gs.getUserID(); },
+  // accept a GlideRecord, a GlideElement (reference) or a sys_id
+  _rec: function (x, table) {
+    if (!x) return null;
+    if (typeof x.getUniqueValue == 'function' && typeof x.getTableName == 'function') return x;
+    var id = (typeof x.getValue == 'function' && typeof x.getRefRecord == 'function') ? x.toString() : String(x);
+    var g = new GlideRecord(this.T + table); return g.get(id) ? g : null;
+  },
+  _v: function (g, f) { return g ? String(g.getValue(f) || '') : ''; },
+  has: function (role) { return gs.hasRole(this.S + '.' + role); },
+  hasRole: function (role) { return this.has(role); },
+  isAdmin: function () { return gs.hasRole(this.S + '.admin') || gs.hasRole('admin'); },
+  isReviewerRole: function () { return this.has('reviewer'); },
+  isAuthorRole: function () { return this.has('author'); },
+  // ---- profiles
+  isOwnProfile: function (p) { p = this._rec(p, 'prof'); return !!p && this._v(p, 'user') == this.me; },
+  isManagerOf: function (p) { p = this._rec(p, 'prof'); return !!p && this._v(p, 'manager') == this.me; },
+  isManager: function (p) { return this.isManagerOf(p); },
+  canSeeProfile: function (p) { p = this._rec(p, 'prof'); if (!p) return this.isAdmin(); return this.isAdmin() || this.has('reviewer') || this.isOwnProfile(p) || this.isManagerOf(p); },
+  canManageProfile: function (p) { return this.isAdmin() || this.isManagerOf(p); },
+  // ---- assignments
+  _asgnProfile: function (a) { a = this._rec(a, 'asgn'); return a ? this._rec(this._v(a, 'participant_profile'), 'prof') : null; },
+  isParticipant: function (a) { var p = this._asgnProfile(a); return !!p && this._v(p, 'user') == this.me; },
+  isReviewerOf: function (a) { a = this._rec(a, 'asgn'); return !!a && this._v(a, 'reviewer') == this.me; },
+  isNamedReviewer: function (a) { return this.isReviewerOf(a); },
+  isParticipantManager: function (a) { var p = this._asgnProfile(a); return !!p && this._v(p, 'manager') == this.me; },
+  canReviewAssignment: function (a) { return (this.isReviewerOf(a) || this.isAdmin()) && !this.isParticipant(a); },
+  canReview: function (a) { return this.canReviewAssignment(a); },
+  canClaim: function (a) { a = this._rec(a, 'asgn'); if (!a || this.isParticipant(a) || this._v(a, 'state') != '30') return false; var rv = this._v(a, 'reviewer'); return rv == this.me || this.isAdmin() || (!rv && this.has('reviewer')); },
+  canAssignReviewer: function (a) { return this.isAdmin() || this.has('author') || this.isParticipantManager(a); },
+  canSeeAssignment: function (a) { a = this._rec(a, 'asgn'); if (!a) return this.isAdmin(); if (this.isAdmin() || this.isParticipant(a) || this.isReviewerOf(a) || this.isParticipantManager(a)) return true; return this._v(a, 'state') == '30' && !this._v(a, 'reviewer') && this.has('reviewer'); },
+  canEditAssignment: function (a) { return this.isAdmin() || this.isParticipant(a) || this.canReviewAssignment(a) || this.canAssignReviewer(a); },
+  // ---- challenges
+  isAuthor: function (c) { c = this._rec(c, 'challenge'); return !!c && this._v(c, 'author') == this.me; },
+  isNamedValidator: function (c) { c = this._rec(c, 'challenge'); return !!c && (this._v(c, 'challenge_manager') == this.me || this._v(c, 'governance_reviewer') == this.me); },
+  isValidator: function (c) { return this.isNamedValidator(c); },
+  canSeeChallenge: function (c) { c = this._rec(c, 'challenge'); if (!c) return true; return this._v(c, 'state') == 'published' || this.isAdmin() || this.has('author') || this.has('reviewer'); },
+  canEditChallenge: function (c) { c = this._rec(c, 'challenge'); if (!c) return this.isAdmin() || this.has('author'); return this.isAdmin() || (this.isAuthor(c) && this._v(c, 'state') == 'draft') || this.isNamedValidator(c); },
+  type: 'DtsTalentAccessPolicy'
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-05 22:27:34</sys_created_on>
+        <sys_id>a7bdc7be9e904d949aabdfb61089a2ea</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_name>DtsTalentAccessPolicy</sys_name>
+        <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
+        <sys_update_name>sys_script_include_a7bdc7be9e904d949aabdfb61089a2ea</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-05 22:44:48</sys_updated_on>
+    </sys_script_include>
+</record_update>

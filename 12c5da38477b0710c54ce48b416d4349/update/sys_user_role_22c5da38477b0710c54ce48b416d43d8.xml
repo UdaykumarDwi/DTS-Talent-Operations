@@ -2,7 +2,7 @@
     <sys_user_role action="INSERT_OR_UPDATE">
         <assignable_by/>
         <can_delegate>true</can_delegate>
-        <description>Default user role</description>
+        <description>Base user role for DTS Talent Operations</description>
         <elevated_privilege>false</elevated_privilege>
         <federated_id>jeD//FjmDb9l+g/ks/T3PZ+twuMYwo4O/Ukf2hUud1o=</federated_id>
         <grantable>true</grantable>

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ws_query_parameter_map">
+  <sys_ws_query_parameter_map action="DELETE" apply_defaults="true">
+    <sys_id>f08b2dd7f7d44da09a5126f354f001bd</sys_id>
+    <sys_scope display_value="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_scope>
+    <sys_update_name>sys_ws_query_parameter_map_f08b2dd7f7d44da09a5126f354f001bd</sys_update_name>
+    <web_service_operation>091d7aba66344044945608d025085a56</web_service_operation>
+    <web_service_query_parameter>13c8a281e085446b81563878e34139e7</web_service_query_parameter>
+  </sys_ws_query_parameter_map>
+<sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</application>
+        <file_path/>
+        <instance_id>1c67de94ffa00bd0c80bf8e4fc4fd92d</instance_id>
+        <instance_name>dev390969</instance_name>
+        <name>sys_ws_query_parameter_map_f08b2dd7f7d44da09a5126f354f001bd</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ws_query_parameter_map">
+  <sys_ws_query_parameter_map action="INSERT_OR_UPDATE" apply_defaults="true">
+    <sys_id>f08b2dd7f7d44da09a5126f354f001bd</sys_id>
+    <sys_scope display_value="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_scope>
+    <sys_update_name>sys_ws_query_parameter_map_f08b2dd7f7d44da09a5126f354f001bd</sys_update_name>
+    <web_service_operation>091d7aba66344044945608d025085a56</web_service_operation>
+    <web_service_query_parameter>13c8a281e085446b81563878e34139e7</web_service_query_parameter>
+  </sys_ws_query_parameter_map>
+</record_update>]]></payload>
+        <payload_hash>-1387562499</payload_hash>
+        <record_name>13c8a281e085446b81563878e34139e7</record_name>
+        <reverted_from/>
+        <source>2948ba7cc37bcb50f3777addd40131fa</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-05 20:29:08</sys_created_on>
+        <sys_id>7d787230c3bbcb50f3777addd4013104</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a10dc1830b0000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-05 20:29:08</sys_updated_on>
+        <type>Scripted REST Query Parameter Associatio</type>
+        <update_guid>3d78723031bbcb50fb8ac267c040a603</update_guid>
+        <update_guid_history>3d78723031bbcb50fb8ac267c040a603:-1387562499</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-05 22:37:58</sys_created_on>
+        <sys_db_object display_value="" name="sys_ws_query_parameter_map">sys_ws_query_parameter_map</sys_db_object>
+        <sys_id>114a2eb67c504cf29539bc83b9b6a9e4</sys_id>
+        <sys_metadata>f08b2dd7f7d44da09a5126f354f001bd</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>13c8a281e085446b81563878e34139e7</sys_name>
+        <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
+        <sys_scope_delete display_value="">3d13689fa0ac4c54a3ca418907c8bec4</sys_scope_delete>
+        <sys_update_name>sys_ws_query_parameter_map_f08b2dd7f7d44da09a5126f354f001bd</sys_update_name>
+        <sys_update_version display_value="sys_ws_query_parameter_map_f08b2dd7f7d44da09a5126f354f001bd">7d787230c3bbcb50f3777addd4013104</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-05 22:37:58</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

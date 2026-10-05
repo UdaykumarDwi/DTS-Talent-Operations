@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <active>true</active>
+        <api_name>x_drtes_dts_tale_0.DtsChallengeActions</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Challenge governance action methods and can() visibility checks for UI actions.</description>
+        <mobile_callable>false</mobile_callable>
+        <name>DtsChallengeActions</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var DtsChallengeActions = Class.create();
+DtsChallengeActions.prototype = {
+    initialize: function() {
+        this.T = 'x_drtes_dts_tale_0_';
+        this.S = 'x_drtes_dts_tale_0';
+        this.policy = new x_drtes_dts_tale_0.DtsTalentAccessPolicy();
+    },
+    _load: function(id) {
+        var gr = new GlideRecord(this.T + 'challenge');
+        if (!gr.get(id)) return null;
+        return gr;
+    },
+    _refuse: function(msg) {
+        gs.addErrorMessage(msg);
+        return { ok: false, message: msg };
+    },
+    _result: function(id, field, expected) {
+        var gr = new GlideRecord(this.T + 'challenge');
+        gr.get(id);
+        var ok = gr.getValue(field) == expected;
+        return { ok: ok, message: ok ? '' : 'Update was blocked by a validation rule.' };
+    },
+
+    submitForGovernance: function(id) {
+        var gr = this._load(id);
+        if (!gr) return this._refuse('Challenge not found.');
+        if (!this.can('submitForGovernance', gr)) return this._refuse('You cannot submit this challenge for governance.');
+        gr.setValue('state', 'governance_review');
+        gr.update();
+        gs.eventQueue(this.S + '.chal.submitted', gr, 'governance_review', 'draft');
+        return this._result(id, 'state', 'governance_review');
+    },
+
+    returnToAuthor: function(id, comments) {
+        var gr = this._load(id);
+        if (!gr) return this._refuse('Challenge not found.');
+        if (!this.can('returnToAuthor', gr)) return this._refuse('You cannot return this challenge.');
+        if (!comments || String(comments).trim() === '') {
+            return this._refuse('A comment is required to return a challenge to the author.');
+        }
+        // Prefix with date and user name
+        var gdt = new GlideDateTime();
+        var prefix = gdt.getDate().getByFormat('yyyy-MM-dd') + ' ' + gs.getUserDisplayName() + ': ';
+        gr.setValue('governance_comments', prefix + comments);
+        gr.setValue('state', 'draft');
+        gr.update();
+        var result = this._result(id, 'state', 'draft');
+        if (result.ok) {
+            gs.eventQueue(this.S + '.chal.returned', gr, 'draft', 'governance_review');
+            gs.addInfoMessage('Challenge returned to author.');
+        }
+        return result;
+    },
+
+    approveDefinition: function(id) {
+        var gr = this._load(id);
+        if (!gr) return this._refuse('Challenge not found.');
+        if (!this.can('approveDefinition', gr)) return this._refuse('You cannot approve this definition.');
+        gr.setValue('definition_approved_by', gs.getUserID());
+        gr.setValue('definition_approved_on', new GlideDateTime());
+        gr.update();
+        var result = this._result(id, 'definition_approved_by', gs.getUserID());
+        if (result.ok) {
+            gs.eventQueue(this.S + '.chal.approved', gr, '', '');
+            gs.addInfoMessage('Definition approved.');
+        }
+        return result;
+    },
+
+    publish: function(id) {
+        var gr = this._load(id);
+        if (!gr) return this._refuse('Challenge not found.');
+        if (!this.can('publish', gr)) return this._refuse('You cannot publish this challenge.');
+        gr.setValue('state', 'published');
+        gr.update();
+        var result = this._result(id, 'state', 'published');
+        if (result.ok) {
+            gs.eventQueue(this.S + '.chal.published', gr, 'published', 'governance_review');
+            gs.addInfoMessage('Challenge published.');
+        }
+        return result;
+    },
+
+    retire: function(id) {
+        var gr = this._load(id);
+        if (!gr) return this._refuse('Challenge not found.');
+        if (!this.can('retire', gr)) return this._refuse('You cannot retire this challenge.');
+        gr.setValue('state', 'retired');
+        gr.update();
+        var result = this._result(id, 'state', 'retired');
+        if (result.ok) {
+            gs.eventQueue(this.S + '.chal.retired', gr, 'retired', 'published');
+            gs.addInfoMessage('Challenge retired.');
+        }
+        return result;
+    },
+
+    createRevision: function(id) {
+        var gr = this._load(id);
+        if (!gr) return this._refuse('Challenge not found.');
+        if (!this.can('createRevision', gr)) return this._refuse('You cannot create a revision.');
+        gr.setValue('state', 'draft');
+        gr.update();
+        // Re-read to get the new version (set by governance BR)
+        var check = new GlideRecord(this.T + 'challenge');
+        check.get(id);
+        var ver = check.getValue('version');
+        var ok = check.getValue('state') == 'draft';
+        if (ok) gs.addInfoMessage('Revision created. New version: ' + ver);
+        return { ok: ok, message: ok ? '' : 'Update was blocked by a validation rule.' };
+    },
+
+    can: function(action, gr) {
+        var state = gr.getValue('state');
+        switch (action) {
+            case 'submitForGovernance':
+                return state == 'draft' && (this.policy.isAuthor(gr) || this.policy.isAdmin());
+            case 'returnToAuthor':
+                return state == 'governance_review' && (this.policy.isNamedValidator(gr) || this.policy.isAdmin()); // DTS-FIX-RTA-ADMIN
+            case 'approveDefinition':
+                return state == 'governance_review' && this.policy.isNamedValidator(gr) && gr.definition_approved_by.nil();
+            case 'publish':
+                return state == 'governance_review' && this.policy.isAdmin() && !gr.definition_approved_by.nil();
+            case 'retire':
+                return state == 'published' && this.policy.isAdmin();
+            case 'createRevision':
+                return state == 'published' && (this.policy.isAuthor(gr) || this.policy.isAdmin());
+            default:
+                return false;
+        }
+    },
+    type: 'DtsChallengeActions'
+};
+]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-05 19:35:13</sys_created_on>
+        <sys_id>a375858dff8a41a3a10c207651a49df7</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>DtsChallengeActions</sys_name>
+        <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
+        <sys_update_name>sys_script_include_a375858dff8a41a3a10c207651a49df7</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-05 22:44:48</sys_updated_on>
+    </sys_script_include>
+</record_update>

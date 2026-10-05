@@ -2,7 +2,7 @@
     <sys_user_role action="INSERT_OR_UPDATE">
         <assignable_by/>
         <can_delegate>true</can_delegate>
-        <description>Default admin role</description>
+        <description>Administrator role for DTS Talent Operations</description>
         <elevated_privilege>false</elevated_privilege>
         <federated_id>QQ8YhGeiBq2xlNtP5+4RThJTG4PjPd3jmKqOZ2KwkCk=</federated_id>
         <grantable>true</grantable>

@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_app_module">
+  <sys_app_module action="DELETE" apply_defaults="true">
+    <sys_id>b59a3612a4e14a7ab66dfdb4c192a050</sys_id>
+    <sys_scope display_value="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_scope>
+    <sys_update_name>sys_app_module_b59a3612a4e14a7ab66dfdb4c192a050</sys_update_name>
+    <active>false</active>
+    <application>1a556365feac46afbcaa45272531c44c</application>
+    <link_type>LIST</link_type>
+    <name>x_drtes_dts_tale_0_skill</name>
+    <order>9100</order>
+    <override_menu_roles>false</override_menu_roles>
+    <require_confirmation>false</require_confirmation>
+    <sys_domain>global</sys_domain>
+    <sys_domain_path>/</sys_domain_path>
+    <title>Skills</title>
+    <uncancelable>false</uncancelable>
+  </sys_app_module>
+<sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</application>
+        <file_path/>
+        <instance_id>1c67de94ffa00bd0c80bf8e4fc4fd92d</instance_id>
+        <instance_name>dev390969</instance_name>
+        <name>sys_app_module_b59a3612a4e14a7ab66dfdb4c192a050</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_app_module">
+  <sys_app_module action="INSERT_OR_UPDATE" apply_defaults="true">
+    <sys_id>b59a3612a4e14a7ab66dfdb4c192a050</sys_id>
+    <sys_scope display_value="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_scope>
+    <sys_update_name>sys_app_module_b59a3612a4e14a7ab66dfdb4c192a050</sys_update_name>
+    <active>false</active>
+    <application>1a556365feac46afbcaa45272531c44c</application>
+    <link_type>LIST</link_type>
+    <name>x_drtes_dts_tale_0_skill</name>
+    <order>9100</order>
+    <override_menu_roles>false</override_menu_roles>
+    <require_confirmation>false</require_confirmation>
+    <sys_domain>global</sys_domain>
+    <sys_domain_path>/</sys_domain_path>
+    <title>Skills</title>
+    <uncancelable>false</uncancelable>
+  </sys_app_module>
+</record_update>]]></payload>
+        <payload_hash>1935787881</payload_hash>
+        <record_name>Skills</record_name>
+        <reverted_from/>
+        <source>c420dfb4c37fcb50f3777addd4013143</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-05 22:12:39</sys_created_on>
+        <sys_id>9a201338c37fcb50f3777addd4013192</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a10e204b7e0000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-05 22:12:39</sys_updated_on>
+        <type>Module</type>
+        <update_guid>9a201338027fcb5029a051f613833891</update_guid>
+        <update_guid_history>9a201338027fcb5029a051f613833891:1935787881,33275e74e977cb50a84f8daca9e547e1:-1601274325</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="Skills">750a9770c3ffcb50f3777addd401317e</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-05 22:55:46</sys_created_on>
+        <sys_db_object display_value="" name="sys_app_module">sys_app_module</sys_db_object>
+        <sys_id>3112c1ff2fad42d39b60500caa281841</sys_id>
+        <sys_metadata>b59a3612a4e14a7ab66dfdb4c192a050</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Skills</sys_name>
+        <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
+        <sys_scope_delete display_value="">3d13689fa0ac4c54a3ca418907c8bec4</sys_scope_delete>
+        <sys_update_name>sys_app_module_b59a3612a4e14a7ab66dfdb4c192a050</sys_update_name>
+        <sys_update_version display_value="sys_app_module_b59a3612a4e14a7ab66dfdb4c192a050">9a201338c37fcb50f3777addd4013192</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-05 22:55:46</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>
