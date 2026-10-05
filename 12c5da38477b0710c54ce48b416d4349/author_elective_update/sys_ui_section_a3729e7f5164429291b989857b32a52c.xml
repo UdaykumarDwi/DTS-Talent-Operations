@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+  <sys_ui_section action="DELETE" caption="Manager Actions" section_id="a3729e7f5164429291b989857b32a52c" sys_domain="global" table="x_drtes_dts_tale_0_prof" view="">
+    <sys_ui_element action="INSERT_OR_UPDATE" apply_defaults="true">
+      <element>.begin_split</element>
+      <position>0</position>
+      <sys_id>4b666be397ba4f66b7a535dfb8ca6aca</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="Manager Actions" display_value="Manager Actions" name="x_drtes_dts_tale_0_prof" sys_domain="global" view="Default view">a3729e7f5164429291b989857b32a52c</sys_ui_section>
+      <sys_user/>
+      <type>.begin_split</type>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE" apply_defaults="true">
+      <element>adjustment_xp</element>
+      <position>1</position>
+      <sys_id>614385f014bd4e08840dea2f4f08d74d</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="Manager Actions" display_value="Manager Actions" name="x_drtes_dts_tale_0_prof" sys_domain="global" view="Default view">a3729e7f5164429291b989857b32a52c</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE" apply_defaults="true">
+      <element>converted_by</element>
+      <position>2</position>
+      <sys_id>062c0816a74243a6a0304fa0331e0509</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="Manager Actions" display_value="Manager Actions" name="x_drtes_dts_tale_0_prof" sys_domain="global" view="Default view">a3729e7f5164429291b989857b32a52c</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE" apply_defaults="true">
+      <element>.split</element>
+      <position>3</position>
+      <sys_id>07c6a32bdb564cf4be211b6dc66568de</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="Manager Actions" display_value="Manager Actions" name="x_drtes_dts_tale_0_prof" sys_domain="global" view="Default view">a3729e7f5164429291b989857b32a52c</sys_ui_section>
+      <sys_user/>
+      <type>.split</type>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE" apply_defaults="true">
+      <element>adjustment_reason</element>
+      <position>4</position>
+      <sys_id>e8b1e3586a0d4446aafe76e2a556be21</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="Manager Actions" display_value="Manager Actions" name="x_drtes_dts_tale_0_prof" sys_domain="global" view="Default view">a3729e7f5164429291b989857b32a52c</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE" apply_defaults="true">
+      <element>converted_on</element>
+      <position>5</position>
+      <sys_id>f50f5784859641bdb2a5848805b12559</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="Manager Actions" display_value="Manager Actions" name="x_drtes_dts_tale_0_prof" sys_domain="global" view="Default view">a3729e7f5164429291b989857b32a52c</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE" apply_defaults="true">
+      <element>.end_split</element>
+      <position>6</position>
+      <sys_id>ccc47b787ccb43ae8c3b1968181c9cdc</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="Manager Actions" display_value="Manager Actions" name="x_drtes_dts_tale_0_prof" sys_domain="global" view="Default view">a3729e7f5164429291b989857b32a52c</sys_ui_section>
+      <sys_user/>
+      <type>.end_split</type>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE" apply_defaults="true">
+      <element>conversion_comments</element>
+      <position>7</position>
+      <sys_id>dcbc063a43844a638c402ac28dc5b859</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="Manager Actions" display_value="Manager Actions" name="x_drtes_dts_tale_0_prof" sys_domain="global" view="Default view">a3729e7f5164429291b989857b32a52c</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_section action="DELETE" apply_defaults="true">
+      <caption>Manager Actions</caption>
+      <header>false</header>
+      <name>x_drtes_dts_tale_0_prof</name>
+      <roles/>
+      <sys_domain>global</sys_domain>
+      <sys_id>a3729e7f5164429291b989857b32a52c</sys_id>
+      <sys_scope display_value="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_scope>
+      <sys_user/>
+      <title>false</title>
+      <view_name/>
+      <view display_value="Default view" name="NULL">Default view</view>
+    </sys_ui_section>
+  </sys_ui_section>
+<sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</application>
+        <file_path/>
+        <instance_id>1c67de94ffa00bd0c80bf8e4fc4fd92d</instance_id>
+        <instance_name>dev390969</instance_name>
+        <name>sys_ui_section_a3729e7f5164429291b989857b32a52c</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update>
+  <sys_ui_section caption="Manager Actions" section_id="a3729e7f5164429291b989857b32a52c" sys_domain="global" table="x_drtes_dts_tale_0_prof" view="">
+    <sys_ui_element action="INSERT_OR_UPDATE" apply_defaults="true">
+      <element>.begin_split</element>
+      <position>0</position>
+      <sys_id>4b666be397ba4f66b7a535dfb8ca6aca</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="Manager Actions" display_value="Manager Actions" name="x_drtes_dts_tale_0_prof" sys_domain="global" view="Default view">a3729e7f5164429291b989857b32a52c</sys_ui_section>
+      <sys_user/>
+      <type>.begin_split</type>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE" apply_defaults="true">
+      <element>adjustment_xp</element>
+      <position>1</position>
+      <sys_id>614385f014bd4e08840dea2f4f08d74d</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="Manager Actions" display_value="Manager Actions" name="x_drtes_dts_tale_0_prof" sys_domain="global" view="Default view">a3729e7f5164429291b989857b32a52c</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE" apply_defaults="true">
+      <element>converted_by</element>
+      <position>2</position>
+      <sys_id>062c0816a74243a6a0304fa0331e0509</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="Manager Actions" display_value="Manager Actions" name="x_drtes_dts_tale_0_prof" sys_domain="global" view="Default view">a3729e7f5164429291b989857b32a52c</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE" apply_defaults="true">
+      <element>.split</element>
+      <position>3</position>
+      <sys_id>07c6a32bdb564cf4be211b6dc66568de</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="Manager Actions" display_value="Manager Actions" name="x_drtes_dts_tale_0_prof" sys_domain="global" view="Default view">a3729e7f5164429291b989857b32a52c</sys_ui_section>
+      <sys_user/>
+      <type>.split</type>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE" apply_defaults="true">
+      <element>adjustment_reason</element>
+      <position>4</position>
+      <sys_id>e8b1e3586a0d4446aafe76e2a556be21</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="Manager Actions" display_value="Manager Actions" name="x_drtes_dts_tale_0_prof" sys_domain="global" view="Default view">a3729e7f5164429291b989857b32a52c</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE" apply_defaults="true">
+      <element>converted_on</element>
+      <position>5</position>
+      <sys_id>f50f5784859641bdb2a5848805b12559</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="Manager Actions" display_value="Manager Actions" name="x_drtes_dts_tale_0_prof" sys_domain="global" view="Default view">a3729e7f5164429291b989857b32a52c</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE" apply_defaults="true">
+      <element>.end_split</element>
+      <position>6</position>
+      <sys_id>ccc47b787ccb43ae8c3b1968181c9cdc</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="Manager Actions" display_value="Manager Actions" name="x_drtes_dts_tale_0_prof" sys_domain="global" view="Default view">a3729e7f5164429291b989857b32a52c</sys_ui_section>
+      <sys_user/>
+      <type>.end_split</type>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE" apply_defaults="true">
+      <element>conversion_comments</element>
+      <position>7</position>
+      <sys_id>dcbc063a43844a638c402ac28dc5b859</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="Manager Actions" display_value="Manager Actions" name="x_drtes_dts_tale_0_prof" sys_domain="global" view="Default view">a3729e7f5164429291b989857b32a52c</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_section action="INSERT_OR_UPDATE" apply_defaults="true">
+      <caption>Manager Actions</caption>
+      <header>false</header>
+      <name>x_drtes_dts_tale_0_prof</name>
+      <roles/>
+      <sys_domain>global</sys_domain>
+      <sys_id>a3729e7f5164429291b989857b32a52c</sys_id>
+      <sys_scope display_value="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_scope>
+      <sys_user/>
+      <title>false</title>
+      <view_name/>
+      <view display_value="Default view" name="NULL">Default view</view>
+    </sys_ui_section>
+  </sys_ui_section>
+</record_update>]]></payload>
+        <payload_hash>962668130</payload_hash>
+        <record_name>Talent Profile</record_name>
+        <reverted_from/>
+        <source>124b9abcc377cb50f3777addd40131c2</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-05 18:22:12</sys_created_on>
+        <sys_id>ea6b9afcc377cb50f3777addd401319d</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a10d4d4f9f0000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-05 18:22:12</sys_updated_on>
+        <type>Form Layout</type>
+        <update_guid>2e6b9afc5877cb5016b817bb72eb009c</update_guid>
+        <update_guid_history>2e6b9afc5877cb5016b817bb72eb009c:962668130</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-05 22:37:56</sys_created_on>
+        <sys_db_object display_value="" name="sys_ui_section">sys_ui_section</sys_db_object>
+        <sys_id>013b1789730141008ca880c421b6d121</sys_id>
+        <sys_metadata>a3729e7f5164429291b989857b32a52c</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Manager Actions</sys_name>
+        <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
+        <sys_parent display_value="Talent Profile">4e8c5a2212ee41a795e85bdc3df662a7</sys_parent>
+        <sys_policy/>
+        <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
+        <sys_scope_delete display_value="">3d13689fa0ac4c54a3ca418907c8bec4</sys_scope_delete>
+        <sys_update_name>sys_ui_section_a3729e7f5164429291b989857b32a52c</sys_update_name>
+        <sys_update_version display_value="sys_ui_section_a3729e7f5164429291b989857b32a52c">ea6b9afcc377cb50f3777addd401319d</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-05 22:37:56</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

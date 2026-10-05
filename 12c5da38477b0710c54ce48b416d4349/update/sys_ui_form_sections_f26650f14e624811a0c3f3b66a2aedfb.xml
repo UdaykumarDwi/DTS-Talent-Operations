@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_ui_form_sections form_id="f26650f14e624811a0c3f3b66a2aedfb" sys_domain="global" table="x_drtes_dts_tale_0_asgn" version="3">
+        <sys_ui_form_section action="INSERT_OR_UPDATE">
+            <position>0</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-10-05 22:29:50</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>e3d6493dc7cb4ff097d719df4bb09d67</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_overrides/>
+            <sys_ui_form display_value="x_drtes_dts_tale_0_asgn" name="x_drtes_dts_tale_0_asgn" sys_domain="global" view="Default view">f26650f14e624811a0c3f3b66a2aedfb</sys_ui_form>
+            <sys_ui_section caption="Main" display_value="Main" name="x_drtes_dts_tale_0_asgn" sys_domain="global" view="Default view">81c41020f3824ab5a6d66428b8d040c7</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-10-05 22:29:50</sys_updated_on>
+        </sys_ui_form_section>
+        <sys_ui_form_section action="INSERT_OR_UPDATE">
+            <position>1</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-10-05 22:29:50</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>c7787681f5484b82ac168ee717c94e81</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_overrides/>
+            <sys_ui_form display_value="x_drtes_dts_tale_0_asgn" name="x_drtes_dts_tale_0_asgn" sys_domain="global" view="Default view">f26650f14e624811a0c3f3b66a2aedfb</sys_ui_form>
+            <sys_ui_section caption="Submission" display_value="Submission" name="x_drtes_dts_tale_0_asgn" sys_domain="global" view="Default view">dd9e22eef8544c0d88b977f773f4e66b</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-10-05 22:29:50</sys_updated_on>
+        </sys_ui_form_section>
+        <sys_ui_form_section action="INSERT_OR_UPDATE">
+            <position>2</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-10-05 22:29:50</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>e23b8f38fbee451b8ff1c231537eccaf</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_overrides/>
+            <sys_ui_form display_value="x_drtes_dts_tale_0_asgn" name="x_drtes_dts_tale_0_asgn" sys_domain="global" view="Default view">f26650f14e624811a0c3f3b66a2aedfb</sys_ui_form>
+            <sys_ui_section caption="Review" display_value="Review" name="x_drtes_dts_tale_0_asgn" sys_domain="global" view="Default view">f0d6a297f7fe4a3d85541a6c51c20b2f</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-10-05 22:29:50</sys_updated_on>
+        </sys_ui_form_section>
+        <sys_ui_form_section action="INSERT_OR_UPDATE">
+            <position>3</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-10-05 22:29:50</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>58623ecdb53046c2a5b360572da2fc7d</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_overrides/>
+            <sys_ui_form display_value="x_drtes_dts_tale_0_asgn" name="x_drtes_dts_tale_0_asgn" sys_domain="global" view="Default view">f26650f14e624811a0c3f3b66a2aedfb</sys_ui_form>
+            <sys_ui_section caption="Demo" display_value="Demo" name="x_drtes_dts_tale_0_asgn" sys_domain="global" view="Default view">73ab5bb11d7b432ca3f6521904ff7782</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-10-05 22:29:50</sys_updated_on>
+        </sys_ui_form_section>
+        <sys_ui_form_section action="INSERT_OR_UPDATE">
+            <position>4</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-10-05 22:29:50</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>a5f8d00dc73a417bbce540b3cc831231</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_overrides/>
+            <sys_ui_form display_value="x_drtes_dts_tale_0_asgn" name="x_drtes_dts_tale_0_asgn" sys_domain="global" view="Default view">f26650f14e624811a0c3f3b66a2aedfb</sys_ui_form>
+            <sys_ui_section caption="AI (advisory only)" display_value="AI (advisory only)" name="x_drtes_dts_tale_0_asgn" sys_domain="global" view="Default view">04c9d92d5a034ac2954e6389cb03d533</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-10-05 22:29:50</sys_updated_on>
+        </sys_ui_form_section>
+        <sys_ui_form_section action="INSERT_OR_UPDATE">
+            <position>5</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-10-05 22:29:50</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>fbefdba131db481a91a861a0717dd642</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_overrides/>
+            <sys_ui_form display_value="x_drtes_dts_tale_0_asgn" name="x_drtes_dts_tale_0_asgn" sys_domain="global" view="Default view">f26650f14e624811a0c3f3b66a2aedfb</sys_ui_form>
+            <sys_ui_section caption="Snapshot" display_value="Snapshot" name="x_drtes_dts_tale_0_asgn" sys_domain="global" view="Default view">ee1b271b8df64fce911911f5ecf00706</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-10-05 22:29:50</sys_updated_on>
+        </sys_ui_form_section>
+        <sys_ui_form_section action="INSERT_OR_UPDATE">
+            <position>6</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-10-05 22:29:50</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>ea3d60d104a54d6790923f35ea9a1fbb</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_overrides/>
+            <sys_ui_form display_value="x_drtes_dts_tale_0_asgn" name="x_drtes_dts_tale_0_asgn" sys_domain="global" view="Default view">f26650f14e624811a0c3f3b66a2aedfb</sys_ui_form>
+            <sys_ui_section caption="Activity" display_value="Activity" name="x_drtes_dts_tale_0_asgn" sys_domain="global" view="Default view">6465cf6eb0b34e1485fbee8dfb84d94f</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-10-05 22:29:50</sys_updated_on>
+        </sys_ui_form_section>
+        <sys_ui_form_section action="INSERT_OR_UPDATE">
+            <position>7</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-10-05 22:29:50</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>10f68d589a22414d8508ee3d9b53d50c</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_overrides/>
+            <sys_ui_form display_value="x_drtes_dts_tale_0_asgn" name="x_drtes_dts_tale_0_asgn" sys_domain="global" view="Default view">f26650f14e624811a0c3f3b66a2aedfb</sys_ui_form>
+            <sys_ui_section caption="XP Ledger" display_value="XP Ledger" name="x_drtes_dts_tale_0_asgn" sys_domain="global" view="Default view">83c7fad4bb7944f189cfc66c09d2b45b</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-10-05 22:29:50</sys_updated_on>
+        </sys_ui_form_section>
+        <sys_ui_form_section action="INSERT_OR_UPDATE">
+            <position>8</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-10-05 22:29:50</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>c922f303eb2c45a9b31fa6fa2ab53785</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_overrides/>
+            <sys_ui_form display_value="x_drtes_dts_tale_0_asgn" name="x_drtes_dts_tale_0_asgn" sys_domain="global" view="Default view">f26650f14e624811a0c3f3b66a2aedfb</sys_ui_form>
+            <sys_ui_section caption="Profile Skills" display_value="Profile Skills" name="x_drtes_dts_tale_0_asgn" sys_domain="global" view="Default view">365a85dc36e04ed385ec0a1c038149a9</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-10-05 22:29:50</sys_updated_on>
+        </sys_ui_form_section>
+        <sys_ui_form action="INSERT_OR_UPDATE">
+            <name>x_drtes_dts_tale_0_asgn</name>
+            <roles/>
+            <sys_class_name>sys_ui_form</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-10-05 18:31:11</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>f26650f14e624811a0c3f3b66a2aedfb</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>x_drtes_dts_tale_0_asgn</sys_name>
+            <sys_overrides/>
+            <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
+            <sys_update_name>sys_ui_form_sections_f26650f14e624811a0c3f3b66a2aedfb</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-10-05 18:31:11</sys_updated_on>
+            <sys_user/>
+            <view display_value="Default view" name="NULL">Default view</view>
+            <view_name/>
+        </sys_ui_form>
+    </sys_ui_form_sections>
+</record_update>

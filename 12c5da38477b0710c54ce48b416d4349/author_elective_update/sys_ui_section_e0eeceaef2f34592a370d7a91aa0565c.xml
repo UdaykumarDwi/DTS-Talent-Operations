@@ -1,0 +1,294 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+  <sys_ui_section action="DELETE" caption="Challenge Assignment" section_id="e0eeceaef2f34592a370d7a91aa0565c" sys_domain="global" table="x_drtes_dts_tale_0_asgn" view="">
+    <sys_ui_element action="INSERT_OR_UPDATE" apply_defaults="true">
+      <element>.begin_split</element>
+      <position>0</position>
+      <sys_id>73e651ff41c34412b1156a0e84349e8a</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="Challenge Assignment" display_value="Challenge Assignment" name="x_drtes_dts_tale_0_asgn" sys_domain="global" view="Default view">e0eeceaef2f34592a370d7a91aa0565c</sys_ui_section>
+      <sys_user/>
+      <type>.begin_split</type>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE" apply_defaults="true">
+      <element>number</element>
+      <position>1</position>
+      <sys_id>0d364fcfe42a4d40bea9f6977916baab</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="Challenge Assignment" display_value="Challenge Assignment" name="x_drtes_dts_tale_0_asgn" sys_domain="global" view="Default view">e0eeceaef2f34592a370d7a91aa0565c</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE" apply_defaults="true">
+      <element>challenge</element>
+      <position>2</position>
+      <sys_id>cc55746f658846738f4a2c9e0d30e6b8</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="Challenge Assignment" display_value="Challenge Assignment" name="x_drtes_dts_tale_0_asgn" sys_domain="global" view="Default view">e0eeceaef2f34592a370d7a91aa0565c</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE" apply_defaults="true">
+      <element>reviewer</element>
+      <position>3</position>
+      <sys_id>97c68e87f14741d7b1f5f923f979007b</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="Challenge Assignment" display_value="Challenge Assignment" name="x_drtes_dts_tale_0_asgn" sys_domain="global" view="Default view">e0eeceaef2f34592a370d7a91aa0565c</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE" apply_defaults="true">
+      <element>assigned_on</element>
+      <position>4</position>
+      <sys_id>e6fe211225ca4a5884a7585a24be2461</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="Challenge Assignment" display_value="Challenge Assignment" name="x_drtes_dts_tale_0_asgn" sys_domain="global" view="Default view">e0eeceaef2f34592a370d7a91aa0565c</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE" apply_defaults="true">
+      <element>.split</element>
+      <position>5</position>
+      <sys_id>81fa2c2f99c34f7d9bded3da439057e2</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="Challenge Assignment" display_value="Challenge Assignment" name="x_drtes_dts_tale_0_asgn" sys_domain="global" view="Default view">e0eeceaef2f34592a370d7a91aa0565c</sys_ui_section>
+      <sys_user/>
+      <type>.split</type>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE" apply_defaults="true">
+      <element>participant_profile</element>
+      <position>6</position>
+      <sys_id>5e0f2723705c461d8ec9729af90757e7</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="Challenge Assignment" display_value="Challenge Assignment" name="x_drtes_dts_tale_0_asgn" sys_domain="global" view="Default view">e0eeceaef2f34592a370d7a91aa0565c</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE" apply_defaults="true">
+      <element>state</element>
+      <position>7</position>
+      <sys_id>3d4225fdb3ae49ee9251318543051f77</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="Challenge Assignment" display_value="Challenge Assignment" name="x_drtes_dts_tale_0_asgn" sys_domain="global" view="Default view">e0eeceaef2f34592a370d7a91aa0565c</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE" apply_defaults="true">
+      <element>assigned_by</element>
+      <position>8</position>
+      <sys_id>6d2379835fa9480daf8fa6a1ea6aa1af</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="Challenge Assignment" display_value="Challenge Assignment" name="x_drtes_dts_tale_0_asgn" sys_domain="global" view="Default view">e0eeceaef2f34592a370d7a91aa0565c</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE" apply_defaults="true">
+      <element>due_date</element>
+      <position>9</position>
+      <sys_id>4ed03d0db8794795849664e3f6242f27</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="Challenge Assignment" display_value="Challenge Assignment" name="x_drtes_dts_tale_0_asgn" sys_domain="global" view="Default view">e0eeceaef2f34592a370d7a91aa0565c</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE" apply_defaults="true">
+      <element>.end_split</element>
+      <position>10</position>
+      <sys_id>59217a5fb0db4e6fad93de0764a50f44</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="Challenge Assignment" display_value="Challenge Assignment" name="x_drtes_dts_tale_0_asgn" sys_domain="global" view="Default view">e0eeceaef2f34592a370d7a91aa0565c</sys_ui_section>
+      <sys_user/>
+      <type>.end_split</type>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE" apply_defaults="true">
+      <element>last_meaningful_update</element>
+      <position>11</position>
+      <sys_id>3f347d6aa6d4487c97fca2944f5b5938</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="Challenge Assignment" display_value="Challenge Assignment" name="x_drtes_dts_tale_0_asgn" sys_domain="global" view="Default view">e0eeceaef2f34592a370d7a91aa0565c</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_section action="DELETE" apply_defaults="true">
+      <caption>Challenge Assignment</caption>
+      <header>false</header>
+      <name>x_drtes_dts_tale_0_asgn</name>
+      <roles/>
+      <sys_domain>global</sys_domain>
+      <sys_id>e0eeceaef2f34592a370d7a91aa0565c</sys_id>
+      <sys_scope display_value="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_scope>
+      <sys_user/>
+      <title>false</title>
+      <view_name/>
+      <view display_value="Default view" name="NULL">Default view</view>
+    </sys_ui_section>
+  </sys_ui_section>
+<sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</application>
+        <file_path/>
+        <instance_id>1c67de94ffa00bd0c80bf8e4fc4fd92d</instance_id>
+        <instance_name>dev390969</instance_name>
+        <name>sys_ui_section_e0eeceaef2f34592a370d7a91aa0565c</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update>
+  <sys_ui_section caption="Challenge Assignment" section_id="e0eeceaef2f34592a370d7a91aa0565c" sys_domain="global" table="x_drtes_dts_tale_0_asgn" view="">
+    <sys_ui_element action="INSERT_OR_UPDATE" apply_defaults="true">
+      <element>.begin_split</element>
+      <position>0</position>
+      <sys_id>73e651ff41c34412b1156a0e84349e8a</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="Challenge Assignment" display_value="Challenge Assignment" name="x_drtes_dts_tale_0_asgn" sys_domain="global" view="Default view">e0eeceaef2f34592a370d7a91aa0565c</sys_ui_section>
+      <sys_user/>
+      <type>.begin_split</type>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE" apply_defaults="true">
+      <element>number</element>
+      <position>1</position>
+      <sys_id>0d364fcfe42a4d40bea9f6977916baab</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="Challenge Assignment" display_value="Challenge Assignment" name="x_drtes_dts_tale_0_asgn" sys_domain="global" view="Default view">e0eeceaef2f34592a370d7a91aa0565c</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE" apply_defaults="true">
+      <element>challenge</element>
+      <position>2</position>
+      <sys_id>cc55746f658846738f4a2c9e0d30e6b8</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="Challenge Assignment" display_value="Challenge Assignment" name="x_drtes_dts_tale_0_asgn" sys_domain="global" view="Default view">e0eeceaef2f34592a370d7a91aa0565c</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE" apply_defaults="true">
+      <element>reviewer</element>
+      <position>3</position>
+      <sys_id>97c68e87f14741d7b1f5f923f979007b</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="Challenge Assignment" display_value="Challenge Assignment" name="x_drtes_dts_tale_0_asgn" sys_domain="global" view="Default view">e0eeceaef2f34592a370d7a91aa0565c</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE" apply_defaults="true">
+      <element>assigned_on</element>
+      <position>4</position>
+      <sys_id>e6fe211225ca4a5884a7585a24be2461</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="Challenge Assignment" display_value="Challenge Assignment" name="x_drtes_dts_tale_0_asgn" sys_domain="global" view="Default view">e0eeceaef2f34592a370d7a91aa0565c</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE" apply_defaults="true">
+      <element>.split</element>
+      <position>5</position>
+      <sys_id>81fa2c2f99c34f7d9bded3da439057e2</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="Challenge Assignment" display_value="Challenge Assignment" name="x_drtes_dts_tale_0_asgn" sys_domain="global" view="Default view">e0eeceaef2f34592a370d7a91aa0565c</sys_ui_section>
+      <sys_user/>
+      <type>.split</type>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE" apply_defaults="true">
+      <element>participant_profile</element>
+      <position>6</position>
+      <sys_id>5e0f2723705c461d8ec9729af90757e7</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="Challenge Assignment" display_value="Challenge Assignment" name="x_drtes_dts_tale_0_asgn" sys_domain="global" view="Default view">e0eeceaef2f34592a370d7a91aa0565c</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE" apply_defaults="true">
+      <element>state</element>
+      <position>7</position>
+      <sys_id>3d4225fdb3ae49ee9251318543051f77</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="Challenge Assignment" display_value="Challenge Assignment" name="x_drtes_dts_tale_0_asgn" sys_domain="global" view="Default view">e0eeceaef2f34592a370d7a91aa0565c</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE" apply_defaults="true">
+      <element>assigned_by</element>
+      <position>8</position>
+      <sys_id>6d2379835fa9480daf8fa6a1ea6aa1af</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="Challenge Assignment" display_value="Challenge Assignment" name="x_drtes_dts_tale_0_asgn" sys_domain="global" view="Default view">e0eeceaef2f34592a370d7a91aa0565c</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE" apply_defaults="true">
+      <element>due_date</element>
+      <position>9</position>
+      <sys_id>4ed03d0db8794795849664e3f6242f27</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="Challenge Assignment" display_value="Challenge Assignment" name="x_drtes_dts_tale_0_asgn" sys_domain="global" view="Default view">e0eeceaef2f34592a370d7a91aa0565c</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE" apply_defaults="true">
+      <element>.end_split</element>
+      <position>10</position>
+      <sys_id>59217a5fb0db4e6fad93de0764a50f44</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="Challenge Assignment" display_value="Challenge Assignment" name="x_drtes_dts_tale_0_asgn" sys_domain="global" view="Default view">e0eeceaef2f34592a370d7a91aa0565c</sys_ui_section>
+      <sys_user/>
+      <type>.end_split</type>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE" apply_defaults="true">
+      <element>last_meaningful_update</element>
+      <position>11</position>
+      <sys_id>3f347d6aa6d4487c97fca2944f5b5938</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="Challenge Assignment" display_value="Challenge Assignment" name="x_drtes_dts_tale_0_asgn" sys_domain="global" view="Default view">e0eeceaef2f34592a370d7a91aa0565c</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_section action="INSERT_OR_UPDATE" apply_defaults="true">
+      <caption>Challenge Assignment</caption>
+      <header>false</header>
+      <name>x_drtes_dts_tale_0_asgn</name>
+      <roles/>
+      <sys_domain>global</sys_domain>
+      <sys_id>e0eeceaef2f34592a370d7a91aa0565c</sys_id>
+      <sys_scope display_value="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_scope>
+      <sys_user/>
+      <title>false</title>
+      <view_name/>
+      <view display_value="Default view" name="NULL">Default view</view>
+    </sys_ui_section>
+  </sys_ui_section>
+</record_update>]]></payload>
+        <payload_hash>512858085</payload_hash>
+        <record_name>Challenge Assignment</record_name>
+        <reverted_from/>
+        <source>825d9af0c3b7cb50f3777addd4013164</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-05 18:31:17</sys_created_on>
+        <sys_id>a37dde34c3b7cb50f3777addd40131df</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a10d559ef90000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-05 18:31:17</sys_updated_on>
+        <type>Form Layout</type>
+        <update_guid>e37dde344eb7cb5020d71500dd6a44de</update_guid>
+        <update_guid_history>e37dde344eb7cb5020d71500dd6a44de:512858085</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-05 22:37:57</sys_created_on>
+        <sys_db_object display_value="" name="sys_ui_section">sys_ui_section</sys_db_object>
+        <sys_id>4d01423c7c10473497c967c505a21e01</sys_id>
+        <sys_metadata>e0eeceaef2f34592a370d7a91aa0565c</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Challenge Assignment</sys_name>
+        <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
+        <sys_parent display_value="Challenge Assignment">dc898b7f7974487ab8f09709f83db0b2</sys_parent>
+        <sys_policy/>
+        <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
+        <sys_scope_delete display_value="">3d13689fa0ac4c54a3ca418907c8bec4</sys_scope_delete>
+        <sys_update_name>sys_ui_section_e0eeceaef2f34592a370d7a91aa0565c</sys_update_name>
+        <sys_update_version display_value="sys_ui_section_e0eeceaef2f34592a370d7a91aa0565c">a37dde34c3b7cb50f3777addd40131df</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-05 22:37:57</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

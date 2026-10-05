@@ -1,0 +1,276 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+  <sys_ui_section action="DELETE" caption="XP Ledger" section_id="45d165714ecf4ee886d48bb5f378c105" sys_domain="global" table="x_drtes_dts_tale_0_xp" view="">
+    <sys_ui_element action="INSERT_OR_UPDATE" apply_defaults="true">
+      <element>.begin_split</element>
+      <position>0</position>
+      <sys_id>7155b49b9b9c43c7beb3037343c041aa</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="XP Ledger" display_value="XP Ledger" name="x_drtes_dts_tale_0_xp" sys_domain="global" view="Default view">45d165714ecf4ee886d48bb5f378c105</sys_ui_section>
+      <sys_user/>
+      <type>.begin_split</type>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE" apply_defaults="true">
+      <element>profile</element>
+      <position>1</position>
+      <sys_id>f9b66e1251324f44977c7bf8164b2ba1</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="XP Ledger" display_value="XP Ledger" name="x_drtes_dts_tale_0_xp" sys_domain="global" view="Default view">45d165714ecf4ee886d48bb5f378c105</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE" apply_defaults="true">
+      <element>xp_delta</element>
+      <position>2</position>
+      <sys_id>3eed2d94589742cea1dfe06ce6a6a632</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="XP Ledger" display_value="XP Ledger" name="x_drtes_dts_tale_0_xp" sys_domain="global" view="Default view">45d165714ecf4ee886d48bb5f378c105</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE" apply_defaults="true">
+      <element>source_table</element>
+      <position>3</position>
+      <sys_id>cb0df35635b942678ad79ac1faab5656</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="XP Ledger" display_value="XP Ledger" name="x_drtes_dts_tale_0_xp" sys_domain="global" view="Default view">45d165714ecf4ee886d48bb5f378c105</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE" apply_defaults="true">
+      <element>idempotency_key</element>
+      <position>4</position>
+      <sys_id>bc4a8f48c890491db432239ae6a9aff4</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="XP Ledger" display_value="XP Ledger" name="x_drtes_dts_tale_0_xp" sys_domain="global" view="Default view">45d165714ecf4ee886d48bb5f378c105</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE" apply_defaults="true">
+      <element>.split</element>
+      <position>5</position>
+      <sys_id>4745c9bbdbc24501a587dd37756e0365</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="XP Ledger" display_value="XP Ledger" name="x_drtes_dts_tale_0_xp" sys_domain="global" view="Default view">45d165714ecf4ee886d48bb5f378c105</sys_ui_section>
+      <sys_user/>
+      <type>.split</type>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE" apply_defaults="true">
+      <element>source_type</element>
+      <position>6</position>
+      <sys_id>4526fa3b6e25449e9593832b0beb44c5</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="XP Ledger" display_value="XP Ledger" name="x_drtes_dts_tale_0_xp" sys_domain="global" view="Default view">45d165714ecf4ee886d48bb5f378c105</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE" apply_defaults="true">
+      <element>reason</element>
+      <position>7</position>
+      <sys_id>c32112ca47284a4a847eb0dd3bacaf2c</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="XP Ledger" display_value="XP Ledger" name="x_drtes_dts_tale_0_xp" sys_domain="global" view="Default view">45d165714ecf4ee886d48bb5f378c105</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE" apply_defaults="true">
+      <element>source_record</element>
+      <position>8</position>
+      <sys_id>7448760a7efb4dc3ad82bd9c49b6e85b</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="XP Ledger" display_value="XP Ledger" name="x_drtes_dts_tale_0_xp" sys_domain="global" view="Default view">45d165714ecf4ee886d48bb5f378c105</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE" apply_defaults="true">
+      <element>source_assignment</element>
+      <position>9</position>
+      <sys_id>be695399e33149179936919fe54e557b</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="XP Ledger" display_value="XP Ledger" name="x_drtes_dts_tale_0_xp" sys_domain="global" view="Default view">45d165714ecf4ee886d48bb5f378c105</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE" apply_defaults="true">
+      <element>.end_split</element>
+      <position>10</position>
+      <sys_id>06265670383e4dc3b5f680cc7f4e6d8a</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="XP Ledger" display_value="XP Ledger" name="x_drtes_dts_tale_0_xp" sys_domain="global" view="Default view">45d165714ecf4ee886d48bb5f378c105</sys_ui_section>
+      <sys_user/>
+      <type>.end_split</type>
+    </sys_ui_element>
+    <sys_ui_section action="DELETE" apply_defaults="true">
+      <caption>XP Ledger</caption>
+      <header>false</header>
+      <name>x_drtes_dts_tale_0_xp</name>
+      <roles/>
+      <sys_domain>global</sys_domain>
+      <sys_id>45d165714ecf4ee886d48bb5f378c105</sys_id>
+      <sys_scope display_value="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_scope>
+      <sys_user/>
+      <title>false</title>
+      <view_name/>
+      <view display_value="Default view" name="NULL">Default view</view>
+    </sys_ui_section>
+  </sys_ui_section>
+<sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</application>
+        <file_path/>
+        <instance_id>1c67de94ffa00bd0c80bf8e4fc4fd92d</instance_id>
+        <instance_name>dev390969</instance_name>
+        <name>sys_ui_section_45d165714ecf4ee886d48bb5f378c105</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update>
+  <sys_ui_section caption="XP Ledger" section_id="45d165714ecf4ee886d48bb5f378c105" sys_domain="global" table="x_drtes_dts_tale_0_xp" view="">
+    <sys_ui_element action="INSERT_OR_UPDATE" apply_defaults="true">
+      <element>.begin_split</element>
+      <position>0</position>
+      <sys_id>7155b49b9b9c43c7beb3037343c041aa</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="XP Ledger" display_value="XP Ledger" name="x_drtes_dts_tale_0_xp" sys_domain="global" view="Default view">45d165714ecf4ee886d48bb5f378c105</sys_ui_section>
+      <sys_user/>
+      <type>.begin_split</type>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE" apply_defaults="true">
+      <element>profile</element>
+      <position>1</position>
+      <sys_id>f9b66e1251324f44977c7bf8164b2ba1</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="XP Ledger" display_value="XP Ledger" name="x_drtes_dts_tale_0_xp" sys_domain="global" view="Default view">45d165714ecf4ee886d48bb5f378c105</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE" apply_defaults="true">
+      <element>xp_delta</element>
+      <position>2</position>
+      <sys_id>3eed2d94589742cea1dfe06ce6a6a632</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="XP Ledger" display_value="XP Ledger" name="x_drtes_dts_tale_0_xp" sys_domain="global" view="Default view">45d165714ecf4ee886d48bb5f378c105</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE" apply_defaults="true">
+      <element>source_table</element>
+      <position>3</position>
+      <sys_id>cb0df35635b942678ad79ac1faab5656</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="XP Ledger" display_value="XP Ledger" name="x_drtes_dts_tale_0_xp" sys_domain="global" view="Default view">45d165714ecf4ee886d48bb5f378c105</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE" apply_defaults="true">
+      <element>idempotency_key</element>
+      <position>4</position>
+      <sys_id>bc4a8f48c890491db432239ae6a9aff4</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="XP Ledger" display_value="XP Ledger" name="x_drtes_dts_tale_0_xp" sys_domain="global" view="Default view">45d165714ecf4ee886d48bb5f378c105</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE" apply_defaults="true">
+      <element>.split</element>
+      <position>5</position>
+      <sys_id>4745c9bbdbc24501a587dd37756e0365</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="XP Ledger" display_value="XP Ledger" name="x_drtes_dts_tale_0_xp" sys_domain="global" view="Default view">45d165714ecf4ee886d48bb5f378c105</sys_ui_section>
+      <sys_user/>
+      <type>.split</type>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE" apply_defaults="true">
+      <element>source_type</element>
+      <position>6</position>
+      <sys_id>4526fa3b6e25449e9593832b0beb44c5</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="XP Ledger" display_value="XP Ledger" name="x_drtes_dts_tale_0_xp" sys_domain="global" view="Default view">45d165714ecf4ee886d48bb5f378c105</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE" apply_defaults="true">
+      <element>reason</element>
+      <position>7</position>
+      <sys_id>c32112ca47284a4a847eb0dd3bacaf2c</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="XP Ledger" display_value="XP Ledger" name="x_drtes_dts_tale_0_xp" sys_domain="global" view="Default view">45d165714ecf4ee886d48bb5f378c105</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE" apply_defaults="true">
+      <element>source_record</element>
+      <position>8</position>
+      <sys_id>7448760a7efb4dc3ad82bd9c49b6e85b</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="XP Ledger" display_value="XP Ledger" name="x_drtes_dts_tale_0_xp" sys_domain="global" view="Default view">45d165714ecf4ee886d48bb5f378c105</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE" apply_defaults="true">
+      <element>source_assignment</element>
+      <position>9</position>
+      <sys_id>be695399e33149179936919fe54e557b</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="XP Ledger" display_value="XP Ledger" name="x_drtes_dts_tale_0_xp" sys_domain="global" view="Default view">45d165714ecf4ee886d48bb5f378c105</sys_ui_section>
+      <sys_user/>
+      <type/>
+    </sys_ui_element>
+    <sys_ui_element action="INSERT_OR_UPDATE" apply_defaults="true">
+      <element>.end_split</element>
+      <position>10</position>
+      <sys_id>06265670383e4dc3b5f680cc7f4e6d8a</sys_id>
+      <sys_ui_formatter/>
+      <sys_ui_section caption="XP Ledger" display_value="XP Ledger" name="x_drtes_dts_tale_0_xp" sys_domain="global" view="Default view">45d165714ecf4ee886d48bb5f378c105</sys_ui_section>
+      <sys_user/>
+      <type>.end_split</type>
+    </sys_ui_element>
+    <sys_ui_section action="INSERT_OR_UPDATE" apply_defaults="true">
+      <caption>XP Ledger</caption>
+      <header>false</header>
+      <name>x_drtes_dts_tale_0_xp</name>
+      <roles/>
+      <sys_domain>global</sys_domain>
+      <sys_id>45d165714ecf4ee886d48bb5f378c105</sys_id>
+      <sys_scope display_value="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_scope>
+      <sys_user/>
+      <title>false</title>
+      <view_name/>
+      <view display_value="Default view" name="NULL">Default view</view>
+    </sys_ui_section>
+  </sys_ui_section>
+</record_update>]]></payload>
+        <payload_hash>-1315041428</payload_hash>
+        <record_name>XP Ledger</record_name>
+        <reverted_from/>
+        <source>825d9af0c3b7cb50f3777addd4013164</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-05 18:31:14</sys_created_on>
+        <sys_id>3a7d9e34c3b7cb50f3777addd40131d8</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a10d55944d0000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-05 18:31:14</sys_updated_on>
+        <type>Form Layout</type>
+        <update_guid>7a7d9e3409b7cb5062b0232e6fff8dd7</update_guid>
+        <update_guid_history>7a7d9e3409b7cb5062b0232e6fff8dd7:-1315041428</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-05 22:37:55</sys_created_on>
+        <sys_db_object display_value="" name="sys_ui_section">sys_ui_section</sys_db_object>
+        <sys_id>25fcb602a7074c6a9ec95fa814bf2211</sys_id>
+        <sys_metadata>45d165714ecf4ee886d48bb5f378c105</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>XP Ledger</sys_name>
+        <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
+        <sys_parent display_value="XP Ledger">9e622baadc874483a1c89eb4de36e87f</sys_parent>
+        <sys_policy/>
+        <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
+        <sys_scope_delete display_value="">3d13689fa0ac4c54a3ca418907c8bec4</sys_scope_delete>
+        <sys_update_name>sys_ui_section_45d165714ecf4ee886d48bb5f378c105</sys_update_name>
+        <sys_update_version display_value="sys_ui_section_45d165714ecf4ee886d48bb5f378c105">3a7d9e34c3b7cb50f3777addd40131d8</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-05 22:37:55</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script">
+    <sys_script action="INSERT_OR_UPDATE">
+        <abort_action>false</abort_action>
+        <access>package_private</access>
+        <action_delete>false</action_delete>
+        <action_insert>false</action_insert>
+        <action_query>false</action_query>
+        <action_update>true</action_update>
+        <active>true</active>
+        <add_message>false</add_message>
+        <advanced>true</advanced>
+        <change_fields>false</change_fields>
+        <client_callable>false</client_callable>
+        <collection>x_drtes_dts_tale_0_challenge</collection>
+        <condition/>
+        <description/>
+        <execute_function>false</execute_function>
+        <filter_condition/>
+        <is_rest>false</is_rest>
+        <message/>
+        <name>DTS Challenge - governance gate</name>
+        <order>100</order>
+        <priority>100</priority>
+        <rest_method/>
+        <rest_method_text/>
+        <rest_service/>
+        <rest_service_text/>
+        <rest_variables/>
+        <role_conditions/>
+        <script><![CDATA[(function(current, previous) {
+    var S = 'x_drtes_dts_tale_0';
+    var T = S + '_';
+    var policy = new x_drtes_dts_tale_0.DtsTalentAccessPolicy();
+    var oldState = String(previous.state);
+    var newState = String(current.state);
+    var stateChanged = oldState != newState;
+
+    // ── definition_approved_by validation ──
+    var approvalChanged = String(current.definition_approved_by) != String(previous.definition_approved_by);
+    if (approvalChanged && !current.definition_approved_by.nil()) {
+        if (oldState != 'governance_review') {
+            gs.addErrorMessage('The definition can only be approved while the challenge is In Governance Review.');
+            current.setAbortAction(true);
+            return;
+        }
+        if (!policy.isNamedValidator(current)) {
+            gs.addErrorMessage('Only the named challenge manager or governance reviewer can approve the definition. Admin publishes; it does not validate.');
+            current.setAbortAction(true);
+            return;
+        }
+    }
+
+    if (!stateChanged) return;
+
+    // draft → governance_review
+    if (oldState == 'draft' && newState == 'governance_review') {
+        if (!policy.isAuthor(current) && !policy.isAdmin()) {
+            gs.addErrorMessage('State change ' + oldState + ' to ' + newState + ' is not allowed.');
+            current.setAbortAction(true);
+        }
+        return;
+    }
+
+    // governance_review → draft (return to author)
+    if (oldState == 'governance_review' && newState == 'draft') {
+        if (!policy.isNamedValidator(current) && !policy.isAdmin()) { // DTS-FIX-RTA-GATE: admin may return to author
+            gs.addErrorMessage('State change ' + oldState + ' to ' + newState + ' is not allowed.');
+            current.setAbortAction(true);
+            return;
+        }
+        // governance_comments must have changed AND contain text
+        if (!current.governance_comments.changes()) {
+            gs.addErrorMessage('A comment is required to return a challenge to the author.');
+            current.setAbortAction(true);
+            return;
+        }
+        var comments = String(current.getValue('governance_comments') || '');
+        // Strip any leading "YYYY-MM-DD Name:" prefix
+        var stripped = comments.replace(/^\d{4}-\d{2}-\d{2}\s+[^:]+:\s*/, '');
+        if (stripped.trim() === '') {
+            gs.addErrorMessage('A comment is required to return a challenge to the author.');
+            current.setAbortAction(true);
+            return;
+        }
+        // Clear the definition approval
+        current.setValue('definition_approved_by', '');
+        current.setValue('definition_approved_on', '');
+        return;
+    }
+
+    // governance_review → published
+    if (oldState == 'governance_review' && newState == 'published') {
+        if (!policy.isAdmin()) {
+            gs.addErrorMessage('State change ' + oldState + ' to ' + newState + ' is not allowed.');
+            current.setAbortAction(true);
+            return;
+        }
+        if (current.definition_approved_by.nil()) {
+            gs.addErrorMessage('Publish blocked: the definition has not been approved by the challenge manager or governance reviewer.');
+            current.setAbortAction(true);
+            return;
+        }
+        current.setValue('published_by', gs.getUserID());
+        current.setValue('published_on', new GlideDateTime());
+        current.setValue('active', true);
+        return;
+    }
+
+    // published → draft (new revision)
+    if (oldState == 'published' && newState == 'draft') {
+        if (!policy.isAuthor(current) && !policy.isAdmin()) {
+            gs.addErrorMessage('State change ' + oldState + ' to ' + newState + ' is not allowed.');
+            current.setAbortAction(true);
+            return;
+        }
+        var ver = parseInt(current.getValue('version'), 10) || 1;
+        current.setValue('version', ver + 1);
+        current.setValue('definition_approved_by', '');
+        current.setValue('definition_approved_on', '');
+        return;
+    }
+
+    // published → retired
+    if (oldState == 'published' && newState == 'retired') {
+        if (!policy.isAdmin()) {
+            gs.addErrorMessage('State change ' + oldState + ' to ' + newState + ' is not allowed.');
+            current.setAbortAction(true);
+            return;
+        }
+        current.setValue('retired_by', gs.getUserID());
+        current.setValue('retired_on', new GlideDateTime());
+        current.setValue('active', false);
+        return;
+    }
+
+    // Anything else
+    gs.addErrorMessage('State change ' + oldState + ' to ' + newState + ' is not allowed.');
+    current.setAbortAction(true);
+})(current, previous);
+]]></script>
+        <sys_class_name>sys_script</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-05 19:35:13</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>df9cdf0132a34609a053eaacdf93bc58</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>DTS Challenge - governance gate</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
+        <sys_update_name>sys_script_df9cdf0132a34609a053eaacdf93bc58</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-05 22:47:47</sys_updated_on>
+        <template/>
+        <when>before</when>
+    </sys_script>
+    <sys_translated_text action="delete_multiple" query="documentkey=df9cdf0132a34609a053eaacdf93bc58"/>
+</record_update>

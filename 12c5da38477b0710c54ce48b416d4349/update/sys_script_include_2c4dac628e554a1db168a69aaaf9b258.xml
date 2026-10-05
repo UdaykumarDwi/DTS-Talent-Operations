@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <active>true</active>
+        <api_name>x_drtes_dts_tale_0.DtsAssignmentActions</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Assignment lifecycle action methods and can() visibility checks for UI actions.</description>
+        <mobile_callable>false</mobile_callable>
+        <name>DtsAssignmentActions</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var DtsAssignmentActions = Class.create();
+DtsAssignmentActions.prototype = {
+    initialize: function() {
+        this.T = 'x_drtes_dts_tale_0_';
+        this.policy = new x_drtes_dts_tale_0.DtsTalentAccessPolicy();
+    },
+
+    _load: function(id) {
+        var gr = new GlideRecord(this.T + 'asgn');
+        if (!gr.get(id)) return null;
+        return gr;
+    },
+
+    _refuse: function(msg) {
+        gs.addErrorMessage(msg);
+        return { ok: false, message: msg };
+    },
+
+    _result: function(id, field, expected) {
+        var gr = new GlideRecord(this.T + 'asgn');
+        gr.get(id);
+        var actual = gr.getValue(field);
+        var ok = (actual == expected);
+        return { ok: ok, message: ok ? '' : 'Update was blocked by a validation rule.' };
+    },
+
+    start: function(id) {
+        var gr = this._load(id);
+        if (!gr) return this._refuse('Assignment not found.');
+        if (!this.can('start', gr)) return this._refuse('You cannot start this assignment.');
+        gr.setValue('state', '20');
+        gr.update();
+        return this._result(id, 'state', '20');
+    },
+
+    submit: function(id, summary, url) {
+        var gr = this._load(id);
+        if (!gr) return this._refuse('Assignment not found.');
+        if (!this.can('submit', gr)) return this._refuse('You cannot submit this assignment.');
+        gr.setValue('submission_summary', summary);
+        if (url) gr.setValue('evidence_url', url);
+        gr.setValue('state', '30');
+        gr.update();
+        return this._result(id, 'state', '30');
+    },
+
+    claim: function(id) {
+        var gr = this._load(id);
+        if (!gr) return this._refuse('Assignment not found.');
+        if (this.policy.isParticipant(gr))
+            return this._refuse('A participant cannot claim their own assignment.');
+        var me = gs.getUserID();
+        if (!gr.reviewer.nil() && String(gr.reviewer) != me && !this.policy.isAdmin())
+            return this._refuse('This assignment is already claimed by another reviewer.');
+        if (!this.can('claim', gr)) return this._refuse('You cannot claim this assignment.');
+        if (gr.reviewer.nil()) gr.setValue('reviewer', me);
+        gr.setValue('state', '40');
+        gr.update();
+        return this._result(id, 'state', '40');
+    },
+
+    approve: function(id, score, notes) {
+        var gr = this._load(id);
+        if (!gr) return this._refuse('Assignment not found.');
+        if (!this.can('approve', gr)) return this._refuse('You cannot approve this assignment.');
+        gr.setValue('score', score);
+        if (notes) gr.setValue('review_notes', notes);
+        gr.setValue('state', '60');
+        gr.update();
+        return this._result(id, 'state', '60');
+    },
+
+    requestChanges: function(id, notes) {
+        var gr = this._load(id);
+        if (!gr) return this._refuse('Assignment not found.');
+        if (!this.can('requestChanges', gr)) return this._refuse('You cannot request changes.');
+        gr.setValue('review_notes', notes);
+        gr.setValue('state', '50');
+        gr.update();
+        return this._result(id, 'state', '50');
+    },
+
+    reject: function(id, notes) {
+        var gr = this._load(id);
+        if (!gr) return this._refuse('Assignment not found.');
+        if (!this.can('reject', gr)) return this._refuse('You cannot reject this assignment.');
+        gr.setValue('review_notes', notes);
+        gr.setValue('state', '70');
+        gr.update();
+        return this._result(id, 'state', '70');
+    },
+
+    scheduleDemo: function(id, dateTime, details) {
+        var gr = this._load(id);
+        if (!gr) return this._refuse('Assignment not found.');
+        if (!this.can('scheduleDemo', gr)) return this._refuse('You cannot schedule a demo.');
+        gr.setValue('demo_scheduled_on', dateTime);
+        if (details) gr.setValue('demo_meeting_details', details);
+        gr.setValue('demo_status', 'scheduled');
+        gr.update();
+        return this._result(id, 'demo_status', 'scheduled');
+    },
+
+    demoOutcome: function(id, passed, notes) {
+        var gr = this._load(id);
+        if (!gr) return this._refuse('Assignment not found.');
+        var act = passed ? 'demoPassed' : 'demoFailed';
+        if (!this.can(act, gr)) return this._refuse('You cannot record this demo outcome.');
+        if (notes) gr.setValue('demo_notes', notes);
+        var status = passed ? 'passed' : 'failed';
+        gr.setValue('demo_status', status);
+        gr.update();
+        return this._result(id, 'demo_status', status);
+    },
+
+    assignReviewer: function(id, userId) {
+        var gr = this._load(id);
+        if (!gr) return this._refuse('Assignment not found.');
+        if (!this.can('assignReviewer', gr)) return this._refuse('You cannot assign a reviewer.');
+        gr.setValue('reviewer', userId);
+        gr.update();
+        return this._result(id, 'reviewer', userId);
+    },
+
+    can: function(action, gr) {
+        var state = gr.getValue('state');
+        switch (action) {
+            case 'start':
+                return state == '10' && this.policy.isParticipant(gr);
+            case 'submit':
+                return (state == '20' || state == '50') && this.policy.isParticipant(gr);
+            case 'claim':
+                return state == '30' && !this.policy.isParticipant(gr) &&
+                    (String(gr.reviewer) == gs.getUserID() ||
+                        (gr.reviewer.nil() && this.policy.has('reviewer')));
+            case 'requestChanges':
+                return state == '40' && this.policy.canReviewAssignment(gr);
+            case 'reject':
+                return state == '40' && this.policy.canReviewAssignment(gr);
+            case 'approve':
+                if (state != '40' || !this.policy.canReviewAssignment(gr)) return false;
+                var ch = gr.challenge.getRefRecord();
+                return ch.getValue('demo_required') != '1' || gr.getValue('demo_status') == 'passed';
+            case 'scheduleDemo':
+                if (state != '40' || !this.policy.canReviewAssignment(gr)) return false;
+                var chD = gr.challenge.getRefRecord();
+                return chD.getValue('demo_required') == '1' &&
+                    (gr.getValue('demo_status') == 'none' || gr.getValue('demo_status') == 'failed');
+            case 'demoPassed':
+                return state == '40' && this.policy.canReviewAssignment(gr) &&
+                    gr.getValue('demo_status') == 'scheduled';
+            case 'demoFailed':
+                return state == '40' && this.policy.canReviewAssignment(gr) &&
+                    gr.getValue('demo_status') == 'scheduled';
+            case 'assignReviewer':
+                return (state == '10' || state == '20' || state == '30') &&
+                    this.policy.canAssignReviewer(gr);
+            default:
+                return false;
+        }
+    },
+
+    type: 'DtsAssignmentActions'
+};
+
+
+// DTS-FIX-ADMIN-OVERRIDE: admins may also run Start and Submit (participant steps)
+(function () {
+  var orig = DtsAssignmentActions.prototype.can;
+  DtsAssignmentActions.prototype.can = function (action, gr) {
+    if (orig.call(this, action, gr)) return true;
+    if (!gr || !new DtsTalentAccessPolicy().isAdmin()) return false;
+    var st = String(gr.getValue('state'));
+    if (action == 'start') return st == '10';
+    if (action == 'submit') return st == '20' || st == '50';
+    if (action == 'claim') return st == '30' && !this.policy.isParticipant(gr); // DTS-FIX-CLAIM-ADMIN
+    return false;
+  };
+})();
+]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-05 19:24:58</sys_created_on>
+        <sys_id>2c4dac628e554a1db168a69aaaf9b258</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_name>DtsAssignmentActions</sys_name>
+        <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
+        <sys_update_name>sys_script_include_2c4dac628e554a1db168a69aaaf9b258</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-05 22:47:47</sys_updated_on>
+    </sys_script_include>
+</record_update>

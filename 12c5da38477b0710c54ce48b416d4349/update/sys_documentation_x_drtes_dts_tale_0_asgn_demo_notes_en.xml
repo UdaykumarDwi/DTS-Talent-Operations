@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_documentation element="demo_notes" label="Demo Notes" language="en" table="x_drtes_dts_tale_0_asgn">
+        <sys_documentation action="INSERT_OR_UPDATE">
+            <element>demo_notes</element>
+            <help/>
+            <hint/>
+            <label>Demo Notes</label>
+            <language>en</language>
+            <name>x_drtes_dts_tale_0_asgn</name>
+            <plural>Demo Notes</plural>
+            <sys_class_name>sys_documentation</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-10-05 18:30:47</sys_created_on>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>Demo Notes</sys_name>
+            <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
+            <sys_update_name>sys_documentation_x_drtes_dts_tale_0_asgn_demo_notes_en</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-10-05 18:30:47</sys_updated_on>
+            <url/>
+            <url_target/>
+        </sys_documentation>
+    </sys_documentation>
+</record_update>

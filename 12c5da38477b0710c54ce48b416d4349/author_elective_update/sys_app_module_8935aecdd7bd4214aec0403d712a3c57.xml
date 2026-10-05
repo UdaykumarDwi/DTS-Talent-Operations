@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_app_module">
+  <sys_app_module action="DELETE" apply_defaults="true">
+    <sys_id>8935aecdd7bd4214aec0403d712a3c57</sys_id>
+    <sys_scope display_value="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_scope>
+    <sys_update_name>sys_app_module_8935aecdd7bd4214aec0403d712a3c57</sys_update_name>
+    <active>false</active>
+    <application>1a556365feac46afbcaa45272531c44c</application>
+    <filter>participant_profile.user=javascript:gs.getUserID()</filter>
+    <link_type>FILTER</link_type>
+    <name>x_drtes_dts_tale_0_asgn</name>
+    <order>9700</order>
+    <title>My Assignments</title>
+  </sys_app_module>
+<sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</application>
+        <file_path/>
+        <instance_id>1c67de94ffa00bd0c80bf8e4fc4fd92d</instance_id>
+        <instance_name>dev390969</instance_name>
+        <name>sys_app_module_8935aecdd7bd4214aec0403d712a3c57</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_app_module">
+  <sys_app_module action="INSERT_OR_UPDATE" apply_defaults="true">
+    <sys_id>8935aecdd7bd4214aec0403d712a3c57</sys_id>
+    <sys_scope display_value="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_scope>
+    <sys_update_name>sys_app_module_8935aecdd7bd4214aec0403d712a3c57</sys_update_name>
+    <active>false</active>
+    <application>1a556365feac46afbcaa45272531c44c</application>
+    <filter>participant_profile.user=javascript:gs.getUserID()</filter>
+    <link_type>FILTER</link_type>
+    <name>x_drtes_dts_tale_0_asgn</name>
+    <order>9700</order>
+    <title>My Assignments</title>
+  </sys_app_module>
+</record_update>]]></payload>
+        <payload_hash>171285833</payload_hash>
+        <record_name>My Assignments</record_name>
+        <reverted_from/>
+        <source>c420dfb4c37fcb50f3777addd4013143</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-05 22:12:38</sys_created_on>
+        <sys_id>ce201338c37fcb50f3777addd4013107</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a10e20474f0000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-05 22:12:38</sys_updated_on>
+        <type>Module</type>
+        <update_guid>ce2013381b7fcb50a8cb25e7b5610d06</update_guid>
+        <update_guid_history>ce2013381b7fcb50a8cb25e7b5610d06:171285833,225d123427b7cb50cdf1c79cf8b9e184:1824157526</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="My Assignments">650a9770c3ffcb50f3777addd401315f</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-05 22:55:45</sys_created_on>
+        <sys_db_object display_value="" name="sys_app_module">sys_app_module</sys_db_object>
+        <sys_id>238a0f8bafea49fd96f9f865dca9b699</sys_id>
+        <sys_metadata>8935aecdd7bd4214aec0403d712a3c57</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>My Assignments</sys_name>
+        <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
+        <sys_scope_delete display_value="">3d13689fa0ac4c54a3ca418907c8bec4</sys_scope_delete>
+        <sys_update_name>sys_app_module_8935aecdd7bd4214aec0403d712a3c57</sys_update_name>
+        <sys_update_version display_value="sys_app_module_8935aecdd7bd4214aec0403d712a3c57">ce201338c37fcb50f3777addd4013107</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-05 22:55:45</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>
