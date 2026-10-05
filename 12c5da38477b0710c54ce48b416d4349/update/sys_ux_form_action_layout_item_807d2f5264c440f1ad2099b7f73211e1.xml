@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_form_action_layout_item">
+    <sys_ux_form_action_layout_item action="INSERT_OR_UPDATE">
+        <action display_value="Create Revision">b954b6af6c2941aab1562d177c53b94a</action>
+        <active>true</active>
+        <animate_icon>false</animate_icon>
+        <color>secondary</color>
+        <description/>
+        <icon/>
+        <item_type>action</item_type>
+        <label>Create Revision</label>
+        <layout_group/>
+        <name>Create Revision</name>
+        <order>600</order>
+        <overflow>false</overflow>
+        <sys_class_name>sys_ux_form_action_layout_item</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-05 19:35:28</sys_created_on>
+        <sys_id>807d2f5264c440f1ad2099b7f73211e1</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Create Revision</sys_name>
+        <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
+        <sys_update_name>sys_ux_form_action_layout_item_807d2f5264c440f1ad2099b7f73211e1</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-05 19:35:28</sys_updated_on>
+        <table>x_drtes_dts_tale_0_challenge</table>
+    </sys_ux_form_action_layout_item>
+</record_update>

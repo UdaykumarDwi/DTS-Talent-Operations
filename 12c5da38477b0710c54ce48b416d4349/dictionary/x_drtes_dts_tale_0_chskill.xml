@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="85496bc0c8414a1a82d8bb1bdfceaaff" label="Challenge Skill" name="x_drtes_dts_tale_0_chskill" type="collection">
+        <element label="Proficiency Level" name="proficiency_level" type="integer"/>
+        <element label="Challenge" name="challenge" reference="x_drtes_dts_tale_0_challenge" type="reference"/>
+        <element label="Skill" name="skill" reference="x_drtes_dts_tale_0_skill" type="reference"/>
+        <index name="index">
+            <element name="challenge"/>
+        </index>
+        <index name="index2">
+            <element name="skill"/>
+        </index>
+    </element>
+</database>

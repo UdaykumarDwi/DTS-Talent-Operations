@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ui_page">
+    <sys_ui_page action="INSERT_OR_UPDATE">
+        <category/>
+        <client_script/>
+        <description>Lists the current user's recent DTS notifications</description>
+        <direct>true</direct>
+        <endpoint>x_drtes_dts_tale_0_dts_my_notifications.do</endpoint>
+        <html><![CDATA[<?xml version="1.0" encoding="utf-8" ?>
+<j:jelly trim="false" xmlns:j="jelly:core" xmlns:g="glide" xmlns:j2="null" xmlns:g2="null">
+<html>
+<head>
+    <title>My DTS Notifications</title>
+    <style type="text/css">
+        body { font-family: SourceSansPro, Arial, sans-serif; margin: 20px; background-color: #f5f5f5; }
+        .dts-n-ctr { max-width: 960px; margin: 0 auto; }
+        .dts-n-hdr { font-size: 20px; font-weight: 600; margin-bottom: 16px; color: #333333; }
+        table.dts-n-tbl { width: 100%; border-collapse: collapse; background-color: #ffffff; }
+        table.dts-n-tbl th { background-color: #364B5F; color: #ffffff; padding: 10px 12px; text-align: left; font-size: 13px; }
+        table.dts-n-tbl td { padding: 8px 12px; border-bottom: 1px solid #e0e0e0; font-size: 13px; }
+        table.dts-n-tbl tr:hover td { background-color: #f0f7ff; }
+        .dts-n-empty { color: #888888; font-style: italic; padding: 20px; text-align: center; }
+        a.dts-lnk { color: #0066cc; text-decoration: none; }
+        a.dts-lnk:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="dts-n-ctr">
+        <div class="dts-n-hdr">My DTS Notifications</div>
+        <g:evaluate var="jvar_html" expression="
+            var si = new x_drtes_dts_tale_0.DtsMyNotifications();
+            var items = si.list(50);
+            var h = '';
+            if (items.length == 0) {
+                h = '&lt;div class=&quot;dts-n-empty&quot;&gt;No DTS notifications yet.&lt;/div&gt;';
+            } else {
+                h += '&lt;table class=&quot;dts-n-tbl&quot;&gt;';
+                h += '&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Subject&lt;/th&gt;&lt;th&gt;Date sent&lt;/th&gt;&lt;th&gt;Related record&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;';
+                h += '&lt;tbody&gt;';
+                for (var i = 0; i &lt; items.length; i++) {
+                    var it = items[i];
+                    h += '&lt;tr&gt;';
+                    h += '&lt;td&gt;' + gs.xmlEncode(it.subject) + '&lt;/td&gt;';
+                    h += '&lt;td&gt;' + gs.xmlEncode(it.sent) + '&lt;/td&gt;';
+                    h += '&lt;td&gt;&lt;a class=&quot;dts-lnk&quot; href=&quot;' + it.link + '&quot;&gt;View&lt;/a&gt;&lt;/td&gt;';
+                    h += '&lt;/tr&gt;';
+                }
+                h += '&lt;/tbody&gt;&lt;/table&gt;';
+            }
+            h;
+        "></g:evaluate>
+        <g:no_escape>${jvar_html}</g:no_escape>
+    </div>
+</body>
+</html>
+</j:jelly>
+]]></html>
+        <name>dts_my_notifications</name>
+        <processing_script/>
+        <sys_class_name>sys_ui_page</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-05 19:48:32</sys_created_on>
+        <sys_id>56a78d18889d4b9487976c9d616c879d</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>dts_my_notifications</sys_name>
+        <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
+        <sys_update_name>sys_ui_page_56a78d18889d4b9487976c9d616c879d</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-05 19:48:32</sys_updated_on>
+    </sys_ui_page>
+</record_update>

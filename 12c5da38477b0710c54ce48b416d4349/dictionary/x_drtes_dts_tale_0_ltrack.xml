@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="e8fad5e66ab84dbb8f0c6de8040e34ad" label="Learning Track" name="x_drtes_dts_tale_0_ltrack" type="collection">
+        <element label="Owner" name="owner" reference="sys_user" type="reference"/>
+        <element label="Status" name="status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Retired" sequence="3" value="retired"/>
+                <element inactive_on_update="false" label="Draft" sequence="1" value="draft"/>
+                <element inactive_on_update="false" label="Active" sequence="2" value="active"/>
+            </choice>
+        </element>
+        <element display="true" label="Name" max_length="100" name="name" type="string"/>
+        <element label="Description" max_length="1000" name="description" type="string"/>
+        <element default="true" label="Active" name="active" type="boolean"/>
+        <element label="Code" mandatory="true" max_length="40" name="code" type="string" unique="true"/>
+        <index name="index" unique="true">
+            <element name="code"/>
+        </index>
+        <index name="index2">
+            <element name="owner"/>
+        </index>
+    </element>
+</database>

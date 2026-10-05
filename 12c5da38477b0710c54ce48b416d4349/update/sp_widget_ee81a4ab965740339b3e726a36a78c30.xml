@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function() {
+    var c = this;
+    c.viewProfile = function(id) {
+        window.location.href = '?id=x_drtes_dts_tale_0_my_profile&sys_id=' + id;
+    };
+};
+]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.dts-team .dts-card { transition: box-shadow 0.2s; }
+.dts-team .dts-card:hover { box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+.dts-team .progress { height: 10px; }
+</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>x_drtes_dts_tale_0_team_widget</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+}]]></link>
+        <name>DTS My Team</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+    var svc = new x_drtes_dts_tale_0.DtsPortalService();
+    data.team = svc.getMyTeam();
+})();
+]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-05 20:28:26</sys_created_on>
+        <sys_id>ee81a4ab965740339b3e726a36a78c30</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>DTS My Team</sys_name>
+        <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
+        <sys_update_name>sp_widget_ee81a4ab965740339b3e726a36a78c30</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-05 20:28:26</sys_updated_on>
+        <template><![CDATA[<div class="dts-team">
+  <h3><i class="fa fa-users"></i> My Team</h3>
+  <div ng-if="!c.data.team.length" class="text-center text-muted" style="padding:30px 0">
+    <i class="fa fa-users fa-2x"></i><p class="m-t-sm">No team members found.</p>
+  </div>
+  <div class="row" ng-if="c.data.team.length">
+    <div class="col-md-4 col-sm-6 col-xs-12" ng-repeat="m in c.data.team track by m.sys_id">
+      <div class="panel panel-default dts-card" ng-click="c.viewProfile(m.sys_id)" style="cursor:pointer">
+        <div class="panel-body">
+          <h4>{{m.user_display}}</h4>
+          <p><strong>Level:</strong> {{m.current_level}} | <strong>XP:</strong> {{m.total_xp}}</p>
+          <p><strong>Track:</strong> {{m.primary_track}}</p>
+          <p><strong>Status:</strong> {{m.status}}</p>
+          <div class="progress" style="margin-bottom:0">
+            <div class="progress-bar" role="progressbar"
+              style="width:{{m.readiness_required > 0 ? (m.readiness_met / m.readiness_required * 100) : 0}}%">
+              {{m.readiness_met}}/{{m.readiness_required}}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+]]></template>
+    </sp_widget>
+</record_update>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_ux_list_category">
+    <sys_ux_list_category action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <configuration display_value="DTS Talent List Config">c57a7fc3145f4316bfb8901a39c33fcc</configuration>
+        <description/>
+        <order>20</order>
+        <sys_class_name>sys_ux_list_category</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-05 20:29:06</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>e7ba278820be4267922e269a39dbb556</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Challenges</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
+        <sys_update_name>sys_ux_list_category_e7ba278820be4267922e269a39dbb556</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-05 20:29:06</sys_updated_on>
+        <title>Challenges</title>
+    </sys_ux_list_category>
+</record_update>

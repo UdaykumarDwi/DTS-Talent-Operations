@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_form_action">
+    <sys_ux_form_action action="INSERT_OR_UPDATE">
+        <action_type>ui_action</action_type>
+        <active>true</active>
+        <declarative_action/>
+        <description/>
+        <name>Confirm Conversion</name>
+        <specificity/>
+        <sys_class_name>sys_ux_form_action</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-05 19:48:38</sys_created_on>
+        <sys_id>d9ea8e98f464472cb6b705af57989309</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Confirm Conversion</sys_name>
+        <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
+        <sys_update_name>sys_ux_form_action_d9ea8e98f464472cb6b705af57989309</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-05 19:48:38</sys_updated_on>
+        <table>x_drtes_dts_tale_0_prof</table>
+        <ui_action display_value="Confirm Conversion">a9b87f04e33f498db8bf208891839790</ui_action>
+    </sys_ux_form_action>
+    <sys_translated_text action="delete_multiple" query="documentkey=d9ea8e98f464472cb6b705af57989309"/>
+</record_update>

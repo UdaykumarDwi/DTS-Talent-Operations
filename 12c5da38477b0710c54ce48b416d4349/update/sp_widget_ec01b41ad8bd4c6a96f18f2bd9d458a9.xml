@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function() {
+    var c = this;
+    c.viewAssignment = function(id) {
+        window.location.href = '?id=x_drtes_dts_tale_0_assignment&sys_id=' + id;
+    };
+};
+]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.dts-my-assignments table tr:hover { background-color: rgba(0,0,0,0.04); }
+</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>x_drtes_dts_tale_0_my_assignments_widget</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+}]]></link>
+        <name>DTS My Assignments</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+    var svc = new x_drtes_dts_tale_0.DtsPortalService();
+    data.assignments = svc.getMyAssignments();
+    var STATE_CLASS = { '10': 'label-default', '20': 'label-primary', '30': 'label-info', '40': 'label-warning', '50': 'label-danger', '60': 'label-success', '70': 'label-danger' };
+    for (var i = 0; i < data.assignments.length; i++) {
+        data.assignments[i].stateClass = STATE_CLASS[data.assignments[i].state_val] || 'label-default';
+    }
+})();
+]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-05 20:28:25</sys_created_on>
+        <sys_id>ec01b41ad8bd4c6a96f18f2bd9d458a9</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>DTS My Assignments</sys_name>
+        <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
+        <sys_update_name>sp_widget_ec01b41ad8bd4c6a96f18f2bd9d458a9</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-05 20:28:25</sys_updated_on>
+        <template><![CDATA[<div class="dts-my-assignments">
+  <h3><i class="fa fa-tasks"></i> My Assignments</h3>
+  <div ng-if="!c.data.assignments.length" class="text-center text-muted" style="padding:30px 0">
+    <i class="fa fa-inbox fa-2x"></i><p class="m-t-sm">No assignments found.</p>
+  </div>
+  <table class="table table-hover" ng-if="c.data.assignments.length">
+    <thead><tr><th>Number</th><th>Description</th><th>Challenge</th><th>State</th><th>Score</th></tr></thead>
+    <tbody>
+      <tr ng-repeat="a in c.data.assignments track by a.sys_id" ng-click="c.viewAssignment(a.sys_id)" style="cursor:pointer">
+        <td>{{a.number}}</td>
+        <td>{{a.short_description}}</td>
+        <td>{{a.challenge}}</td>
+        <td><span class="label" ng-class="a.stateClass">{{a.state}}</span></td>
+        <td>{{a.score || '-'}}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+]]></template>
+    </sp_widget>
+</record_update>

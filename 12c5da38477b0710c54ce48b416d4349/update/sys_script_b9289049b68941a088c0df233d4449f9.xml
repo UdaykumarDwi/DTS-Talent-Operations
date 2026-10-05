@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script">
+    <sys_script action="INSERT_OR_UPDATE">
+        <abort_action>false</abort_action>
+        <access>package_private</access>
+        <action_delete>false</action_delete>
+        <action_insert>false</action_insert>
+        <action_query>false</action_query>
+        <action_update>true</action_update>
+        <active>true</active>
+        <add_message>false</add_message>
+        <advanced>true</advanced>
+        <change_fields>false</change_fields>
+        <client_callable>false</client_callable>
+        <collection>x_drtes_dts_tale_0_asgn</collection>
+        <condition/>
+        <description/>
+        <execute_function>false</execute_function>
+        <filter_condition table="x_drtes_dts_tale_0_asgn">stateVALCHANGES^state=30^ai_state=running<item endquery="false" field="state" goto="false" newquery="false" operator="VALCHANGES" or="false" value=""/>
+            <item display_value="Submitted" endquery="false" field="state" goto="false" newquery="false" operator="=" or="false" value="30"/>
+            <item endquery="false" field="ai_state" goto="false" newquery="false" operator="=" or="false" value="running"/>
+        </filter_condition>
+        <is_rest>false</is_rest>
+        <message/>
+        <name>DTS Assignment - AI review</name>
+        <order>400</order>
+        <priority>100</priority>
+        <rest_method/>
+        <rest_method_text/>
+        <rest_service/>
+        <rest_service_text/>
+        <rest_variables/>
+        <role_conditions/>
+        <script><![CDATA[(function(current, previous) {
+    var S = 'x_drtes_dts_tale_0';
+    var T = S + '_';
+
+    // Guard: only when state changes to 30 (Submitted) and ai_state is running
+    if (String(current.state) != '30' || String(previous.state) == '30') return;
+    if (current.getValue('ai_state') != 'running') return;
+
+    // Generate correlation ID
+    var corrId = gs.generateGUID();
+    current.setValue('ai_correlation_id', corrId);
+    // Need to persist the correlation_id BEFORE the async call
+    // But this is an after-update rule, so current is already saved. We need to update it.
+    var upd = new GlideRecord(T + 'asgn');
+    if (upd.get(current.getUniqueValue())) {
+        upd.setValue('ai_correlation_id', corrId);
+        upd.update();
+    }
+
+    // Build payload — NEVER include sys_ids, emails, or names
+    var payload = JSON.stringify({
+        correlation_id: corrId,
+        challenge_code: String(current.challenge.code || ''),
+        submission_summary: current.getValue('submission_summary') || '',
+        acceptance_criteria: current.getValue('acceptance_criteria_snapshot') || '',
+        pass_score: parseInt(current.getValue('pass_score_snapshot'), 10) || 0
+    });
+
+    try {
+        var rm = new sn_ws.RESTMessageV2('DTS AI Review', 'review');
+        rm.setStringParameterNoEscape('payload', payload);
+        rm.setHttpTimeout(30000);
+        var resp = rm.execute();
+        var httpStatus = resp.getStatusCode();
+        var body = resp.getBody();
+
+        if (httpStatus == 202) {
+            // Accepted — leave ai_state as running, wait for callback
+            return;
+        }
+
+        var asgnUpd = new GlideRecord(T + 'asgn');
+        if (!asgnUpd.get(current.getUniqueValue())) return;
+
+        if (httpStatus == 200 && body) {
+            // Apply the same rules as aiCallback
+            var data = JSON.parse(body);
+            var confidence = parseFloat(data.confidence);
+            if (isNaN(confidence) || confidence < 0.5) {
+                asgnUpd.setValue('ai_state', 'error');
+                asgnUpd.setValue('ai_summary', 'Low confidence - human review required');
+            } else {
+                var score = parseInt(data.score, 10);
+                if (!isNaN(score) && score >= 0 && score <= 100) {
+                    asgnUpd.setValue('ai_score', score);
+                }
+                asgnUpd.setValue('ai_summary', 'ADVISORY ONLY - ' + (data.summary || ''));
+                asgnUpd.setValue('ai_state', 'completed');
+                asgnUpd.setValue('ai_completed_on', new GlideDateTime());
+            }
+        } else {
+            asgnUpd.setValue('ai_state', 'error');
+            asgnUpd.setValue('ai_summary', 'AI review failed - human review required');
+            gs.error('DTS Integration: AI review failed for ' + current.getValue('number') + ': HTTP ' + httpStatus);
+        }
+        asgnUpd.update();
+    } catch (e) {
+        var errUpd = new GlideRecord(T + 'asgn');
+        if (errUpd.get(current.getUniqueValue())) {
+            errUpd.setValue('ai_state', 'error');
+            errUpd.setValue('ai_summary', 'AI review failed - human review required');
+            errUpd.update();
+        }
+        gs.error('DTS Integration: AI review failed for ' + current.getValue('number') + ': ' + (e.getMessage ? e.getMessage() : String(e)));
+    }
+})(current, previous);
+]]></script>
+        <sys_class_name>sys_script</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-05 22:13:14</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>b9289049b68941a088c0df233d4449f9</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>DTS Assignment - AI review</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
+        <sys_update_name>sys_script_b9289049b68941a088c0df233d4449f9</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-05 22:13:14</sys_updated_on>
+        <template/>
+        <when>async_always</when>
+    </sys_script>
+    <sys_translated_text action="delete_multiple" query="documentkey=b9289049b68941a088c0df233d4449f9"/>
+</record_update>

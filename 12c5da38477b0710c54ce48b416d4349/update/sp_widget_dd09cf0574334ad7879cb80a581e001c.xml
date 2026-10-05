@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function() {
+    var c = this;
+};
+]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.dts-challenge-detail dl dt { font-weight: bold; margin-top: 8px; }
+</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>x_drtes_dts_tale_0_challenge_detail_widg</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+}]]></link>
+        <name>DTS Challenge Detail</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+    var svc = new x_drtes_dts_tale_0.DtsPortalService();
+    var id = $sp.getParameter('sys_id') || '';
+    data.challenge = null;
+    if (id) data.challenge = svc.getChallenge(id);
+})();
+]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-05 20:28:25</sys_created_on>
+        <sys_id>dd09cf0574334ad7879cb80a581e001c</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>DTS Challenge Detail</sys_name>
+        <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
+        <sys_update_name>sp_widget_dd09cf0574334ad7879cb80a581e001c</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-05 20:28:25</sys_updated_on>
+        <template><![CDATA[<div class="dts-challenge-detail">
+  <div ng-if="!c.data.challenge" class="text-center text-muted" style="padding:40px 0">
+    <i class="fa fa-exclamation-circle fa-2x"></i><p>Challenge not found.</p>
+  </div>
+  <div ng-if="c.data.challenge">
+    <h3>{{c.data.challenge.name}}</h3>
+    <p class="text-muted">{{c.data.challenge.number}} — by {{c.data.challenge.author}}</p>
+    <div class="row">
+      <div class="col-md-8 col-xs-12">
+        <div class="panel panel-default">
+          <div class="panel-heading"><h4 class="panel-title">Description</h4></div>
+          <div class="panel-body"><p>{{c.data.challenge.description || c.data.challenge.short_description}}</p></div>
+        </div>
+        <div class="panel panel-default" ng-if="c.data.challenge.acceptance_criteria">
+          <div class="panel-heading"><h4 class="panel-title">Acceptance Criteria</h4></div>
+          <div class="panel-body"><p>{{c.data.challenge.acceptance_criteria}}</p></div>
+        </div>
+      </div>
+      <div class="col-md-4 col-xs-12">
+        <div class="panel panel-default">
+          <div class="panel-heading"><h4 class="panel-title">Details</h4></div>
+          <div class="panel-body">
+            <dl>
+              <dt>Difficulty</dt><dd>{{c.data.challenge.difficulty}}</dd>
+              <dt>XP Reward</dt><dd>{{c.data.challenge.xp_reward}}</dd>
+              <dt>Demo Required</dt><dd>{{c.data.challenge.demo_required ? 'Yes' : 'No'}}</dd>
+              <dt>Max Attempts</dt><dd>{{c.data.challenge.max_attempts || 'Unlimited'}}</dd>
+              <dt>Time Limit</dt><dd>{{c.data.challenge.time_limit_days ? c.data.challenge.time_limit_days + ' days' : 'None'}}</dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+]]></template>
+    </sp_widget>
+</record_update>

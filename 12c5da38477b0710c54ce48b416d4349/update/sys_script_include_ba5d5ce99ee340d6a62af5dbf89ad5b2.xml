@@ -1,0 +1,265 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <active>true</active>
+        <api_name>x_drtes_dts_tale_0.DtsTalentProgress</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Recalculates profile progress (total_xp, level, CSA, readiness, conversion). Methods: recalc, skillGaps.</description>
+        <mobile_callable>false</mobile_callable>
+        <name>DtsTalentProgress</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[/* eslint-disable no-undef */
+var DtsTalentProgress = Class.create();
+DtsTalentProgress.prototype = {
+    initialize: function() {
+        this.T = 'x_drtes_dts_tale_0_';
+        this.S = 'x_drtes_dts_tale_0.';
+    },
+
+    /**
+     * Returns a GlideRecord with workflow disabled.
+     * This is the ONLY place setWorkflow(false) is used – it bypasses
+     * query business rules so the engine can reach all rows it needs.
+     */
+    _q: function(t) {
+        var g = new GlideRecord(this.T + t);
+        g.setWorkflow(false);
+        return g;
+    },
+
+    /**
+     * Recalculate total_xp, current_level, csa_eligible, readiness,
+     * and conversion eligibility for a Talent Profile.
+     * Fires events when level_up, csa_eligible, or conversion_eligible change.
+     */
+    recalc: function(profileId) {
+        var prof = this._q('prof');
+        if (!prof.get(profileId)) return;
+
+        // ── Snapshot previous state ──
+        var oldLevel  = parseInt(prof.getValue('current_level'), 10) || 1;
+        var oldCsa    = prof.getValue('csa_eligible') == '1' || prof.getValue('csa_eligible') == 'true';
+        var oldStatus = prof.getValue('status');
+
+        // ── Total XP — row-by-row sum (never GlideAggregate SUM) ──
+        var total = 0;
+        var xpRows = this._q('xp');
+        xpRows.addQuery('profile', profileId);
+        xpRows.query();
+        while (xpRows.next()) {
+            total += parseInt(xpRows.getValue('xp_delta'), 10) || 0;
+        }
+
+        // ── Current level from level.thresholds property ──
+        var threshStr  = gs.getProperty(this.S + 'level.thresholds', '0,600,1200,2000');
+        var thresholds = threshStr.split(',');
+        var level = 1;
+        for (var i = 0; i < thresholds.length; i++) {
+            if (total >= parseInt(thresholds[i], 10)) {
+                level = i + 1;
+            }
+        }
+
+        // ── CSA eligibility ──
+        var csaThresh   = parseInt(gs.getProperty(this.S + 'xp.csa_threshold', '500'), 10);
+        var csaEligible = total >= csaThresh;
+
+        // ── CSA foundation milestone (insert once the first time threshold is reached) ──
+        if (csaEligible && !oldCsa) {
+            var milestoneKey = 'milestone:foundation:' + profileId;
+            var mCheck = this._q('xp');
+            mCheck.addQuery('idempotency_key', milestoneKey);
+            mCheck.setLimit(1);
+            mCheck.query();
+            if (!mCheck.hasNext()) {
+                var m = this._q('xp');
+                m.initialize();
+                m.setValue('profile', profileId);
+                m.setValue('source_type', 'milestone');
+                m.setValue('xp_delta', 0);
+                m.setValue('reason', 'CSA Foundation milestone reached');
+                m.setValue('idempotency_key', milestoneKey);
+                m.insert();
+            }
+        }
+
+        // Stamp csa_eligible_on first time
+        if (csaEligible && !oldCsa) {
+            prof.setValue('csa_eligible_on', new GlideDateTime());
+        }
+
+        // ── Conversion eligibility ──
+        var convThresh = parseInt(gs.getProperty(this.S + 'xp.conversion_threshold', '1000'), 10);
+        var talentType = prof.getValue('talent_type');
+        var newStatus  = oldStatus;
+        if (talentType == 'trainee' && total >= convThresh && oldStatus == 'active') {
+            newStatus = 'conversion_eligible';
+        }
+        // Never overwrite 'converted'
+
+        if (newStatus == 'conversion_eligible' && oldStatus != 'conversion_eligible') {
+            prof.setValue('conversion_eligible_on', new GlideDateTime());
+        }
+
+        // ── Readiness: mandatory track challenges vs approved assignments ──
+        var primaryTrack     = prof.getValue('primary_track');
+        var readinessRequired = 0;
+        var readinessMet      = 0;
+
+        if (primaryTrack) {
+            var ct = this._q('chall_trk');
+            ct.addQuery('track', primaryTrack);
+            ct.addQuery('mandatory', true);
+            ct.addQuery('challenge.state', 'published');
+            ct.query();
+            while (ct.next()) {
+                readinessRequired++;
+                var a = this._q('asgn');
+                a.addQuery('participant_profile', profileId);
+                a.addQuery('challenge', ct.getValue('challenge'));
+                a.addQuery('state', '60'); // 60 = Approved
+                a.setLimit(1);
+                a.query();
+                if (a.hasNext()) {
+                    readinessMet++;
+                }
+            }
+        }
+
+        // Build readiness_gaps text
+        var gapNames = [];
+        if (primaryTrack) {
+            var ctGap = this._q('chall_trk');
+            ctGap.addQuery('track', primaryTrack);
+            ctGap.addQuery('mandatory', true);
+            ctGap.addQuery('challenge.state', 'published');
+            ctGap.query();
+            while (ctGap.next()) {
+                var aGap = this._q('asgn');
+                aGap.addQuery('participant_profile', profileId);
+                aGap.addQuery('challenge', ctGap.getValue('challenge'));
+                aGap.addQuery('state', '60');
+                aGap.setLimit(1);
+                aGap.query();
+                if (!aGap.hasNext()) {
+                    gapNames.push(String(ctGap.challenge.code) + ' ' + String(ctGap.challenge.title));
+                }
+            }
+        }
+        prof.setValue('readiness_gaps', gapNames.join(', '));
+
+        // ── Persist changes ──
+        prof.setValue('total_xp', total);
+        prof.setValue('current_level', level);
+        prof.setValue('csa_eligible', csaEligible);
+        prof.setValue('readiness_met', readinessMet);
+        prof.setValue('readiness_required', readinessRequired);
+        if (newStatus != oldStatus) {
+            prof.setValue('status', newStatus);
+        }
+        prof.update();
+
+        // ── Fire events on state changes ──
+        if (level > oldLevel) {
+            gs.eventQueue(this.S + 'prof.level_up', prof,
+                String(level), String(oldLevel));
+        }
+        if (csaEligible && !oldCsa) {
+            gs.eventQueue(this.S + 'prof.csa_eligible', prof,
+                String(total), '');
+        }
+        if (newStatus == 'conversion_eligible' && oldStatus != 'conversion_eligible') {
+            gs.eventQueue(this.S + 'prof.conv_eligible', prof,
+                String(total), '');
+        }
+    },
+
+    /**
+     * Return skill gaps for a profile: skills required by published, active
+     * challenges on the primary track (where the skill is active) that the
+     * profile has no verified pskill row for.
+     *
+     * @returns {Array<{code:string, name:string, closedBy:string[]}>}
+     */
+    skillGaps: function(profileId) {
+        var prof = this._q('prof');
+        if (!prof.get(profileId)) return [];
+
+        var primaryTrack = prof.getValue('primary_track');
+        if (!primaryTrack) return [];
+
+        // Step 1: collect challenge sys_ids on the primary track
+        //         where challenge is published AND active
+        var challengeIds = [];
+        var ct = this._q('chall_trk');
+        ct.addQuery('track', primaryTrack);
+        ct.addQuery('challenge.state', 'published');
+        ct.addQuery('challenge.active', true);
+        ct.query();
+        while (ct.next()) {
+            var cId = ct.getValue('challenge');
+            if (challengeIds.indexOf(cId) == -1) {
+                challengeIds.push(cId);
+            }
+        }
+        if (challengeIds.length === 0) return [];
+
+        // Step 2: build skill map from chskill rows for those challenges
+        //         where skill.status = 'active'
+        var skillMap = {}; // skill sys_id → { code, name, closedBy: [] }
+        for (var i = 0; i < challengeIds.length; i++) {
+            var cs = this._q('chskill');
+            cs.addQuery('challenge', challengeIds[i]);
+            cs.addQuery('skill.status', 'active');
+            cs.query();
+            while (cs.next()) {
+                var skillId = cs.getValue('skill');
+                if (!skillMap[skillId]) {
+                    skillMap[skillId] = {
+                        code: String(cs.skill.code),
+                        name: String(cs.skill.name),
+                        closedBy: []
+                    };
+                }
+                var chCode = String(cs.challenge.code);
+                if (skillMap[skillId].closedBy.indexOf(chCode) == -1) {
+                    skillMap[skillId].closedBy.push(chCode);
+                }
+            }
+        }
+
+        // Step 3: exclude skills that already have a verified pskill row
+        var gaps = [];
+        for (var sid in skillMap) {
+            if (!skillMap.hasOwnProperty(sid)) continue;
+            var ps = this._q('pskill');
+            ps.addQuery('profile', profileId);
+            ps.addQuery('skill', sid);
+            ps.addQuery('verified', true);
+            ps.setLimit(1);
+            ps.query();
+            if (!ps.hasNext()) {
+                gaps.push(skillMap[sid]);
+            }
+        }
+        return gaps;
+    },
+
+    type: 'DtsTalentProgress'
+};
+]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-05 19:03:35</sys_created_on>
+        <sys_id>ba5d5ce99ee340d6a62af5dbf89ad5b2</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>DtsTalentProgress</sys_name>
+        <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
+        <sys_update_name>sys_script_include_ba5d5ce99ee340d6a62af5dbf89ad5b2</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-05 19:03:35</sys_updated_on>
+    </sys_script_include>
+</record_update>

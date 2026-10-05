@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function() {
+    var c = this;
+    c.viewAssignment = function(id) {
+        window.location.href = '?id=x_drtes_dts_tale_0_assignment&sys_id=' + id;
+    };
+};
+]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.dts-review-queue table tr:hover { background-color: rgba(0,0,0,0.04); }
+</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>x_drtes_dts_tale_0_review_queue_widget</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+}]]></link>
+        <name>DTS Review Queue</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+    var svc = new x_drtes_dts_tale_0.DtsPortalService();
+    data.queue = svc.getReviewQueue();
+    var STATE_CLASS = { '30': 'label-info', '40': 'label-warning' };
+    for (var i = 0; i < data.queue.length; i++) {
+        data.queue[i].stateClass = STATE_CLASS[data.queue[i].state_val] || 'label-default';
+    }
+})();
+]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-05 20:28:25</sys_created_on>
+        <sys_id>1c376ca241664e80bd27960dc46413ab</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>DTS Review Queue</sys_name>
+        <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
+        <sys_update_name>sp_widget_1c376ca241664e80bd27960dc46413ab</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-05 20:28:25</sys_updated_on>
+        <template><![CDATA[<div class="dts-review-queue">
+  <h3><i class="fa fa-clipboard"></i> Review Queue</h3>
+  <div ng-if="!c.data.queue.length" class="text-center text-muted" style="padding:30px 0">
+    <i class="fa fa-inbox fa-2x"></i><p class="m-t-sm">No items awaiting review.</p>
+  </div>
+  <table class="table table-hover" ng-if="c.data.queue.length">
+    <thead><tr><th>Number</th><th>Description</th><th>Challenge</th><th>Participant</th><th>State</th><th>Reviewer</th></tr></thead>
+    <tbody>
+      <tr ng-repeat="q in c.data.queue track by q.sys_id" ng-click="c.viewAssignment(q.sys_id)" style="cursor:pointer">
+        <td>{{q.number}}</td>
+        <td>{{q.short_description}}</td>
+        <td>{{q.challenge}}</td>
+        <td>{{q.participant}}</td>
+        <td><span class="label" ng-class="q.stateClass">{{q.state}}</span></td>
+        <td>{{q.reviewer || 'Unclaimed'}}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+]]></template>
+    </sp_widget>
+</record_update>

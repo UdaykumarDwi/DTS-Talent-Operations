@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_app_module">
+    <sys_app_module action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <application display_value="DTS Talent Operations">1a556365feac46afbcaa45272531c44c</application>
+        <assessment/>
+        <device_type/>
+        <filter table="x_drtes_dts_tale_0_asgn">participant_profile.user=javascript:gs.getUserID()^stateIN30,40^ORDERBYDESCsubmitted_on<item endquery="false" field="participant_profile.user" goto="false" newquery="false" operator="=" or="false" value="javascript:gs.getUserID()"/>
+            <item display_value="30,40" endquery="false" field="state" goto="false" newquery="false" operator="IN" or="false" value="30,40"/>
+            <item endquery="false" field="" goto="false" newquery="false" operator="ORDERBYDESC" or="false" value="submitted_on"/>
+        </filter>
+        <hint/>
+        <homepage/>
+        <image/>
+        <link_type>FILTER</link_type>
+        <map_page/>
+        <mobile_title/>
+        <mobile_view_name/>
+        <name>x_drtes_dts_tale_0_asgn</name>
+        <order>130</order>
+        <override_menu_roles>false</override_menu_roles>
+        <query/>
+        <report/>
+        <require_confirmation>false</require_confirmation>
+        <roles>x_drtes_dts_tale_0.participant,x_drtes_dts_tale_0.author,x_drtes_dts_tale_0.reviewer</roles>
+        <route/>
+        <screen/>
+        <sys_class_name>sys_app_module</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-05 22:12:37</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>21f858e604a84d68a53078fb760b0b49</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>My Submissions</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
+        <sys_update_name>sys_app_module_21f858e604a84d68a53078fb760b0b49</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-05 22:12:37</sys_updated_on>
+        <timeline_page/>
+        <title>My Submissions</title>
+        <uncancelable>false</uncancelable>
+        <ux_list/>
+        <view_name/>
+        <window_name/>
+    </sys_app_module>
+</record_update>
