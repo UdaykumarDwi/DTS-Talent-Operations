@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script">
+    <sys_script action="INSERT_OR_UPDATE">
+        <abort_action>false</abort_action>
+        <access>package_private</access>
+        <action_delete>false</action_delete>
+        <action_insert>true</action_insert>
+        <action_query>false</action_query>
+        <action_update>false</action_update>
+        <active>true</active>
+        <add_message>false</add_message>
+        <advanced>true</advanced>
+        <change_fields>false</change_fields>
+        <client_callable>false</client_callable>
+        <collection>x_drtes_dts_tale_0_asgn</collection>
+        <condition/>
+        <description/>
+        <execute_function>false</execute_function>
+        <filter_condition/>
+        <is_rest>false</is_rest>
+        <message/>
+        <name>DTS Assignment - create</name>
+        <order>100</order>
+        <priority>100</priority>
+        <rest_method/>
+        <rest_method_text/>
+        <rest_service/>
+        <rest_service_text/>
+        <rest_variables/>
+        <role_conditions/>
+        <script><![CDATA[(function (current, previous) {
+    var S = 'x_drtes_dts_tale_0';
+    var T = S + '_';
+
+    // ── Validate challenge is published and active ──
+    var ch = new GlideRecord(T + 'challenge');
+    if (!ch.get(String(current.challenge)) ||
+        ch.getValue('state') != 'published' ||
+        ch.getValue('active') != '1') {
+        gs.addErrorMessage('Only a Published, active challenge can be assigned.');
+        current.setAbortAction(true);
+        return;
+    }
+
+    // ── Validate profile is active ──
+    var prof = new GlideRecord(T + 'prof');
+    if (!prof.get(String(current.participant_profile)) ||
+        prof.getValue('active') != '1') {
+        gs.addErrorMessage('The talent profile is not active.');
+        current.setAbortAction(true);
+        return;
+    }
+
+    // ── Check for existing open assignment (not Approved 60 / Rejected 70) ──
+    var dup = new GlideRecord(T + 'asgn');
+    dup.addQuery('participant_profile', String(current.participant_profile));
+    dup.addQuery('challenge', String(current.challenge));
+    dup.addQuery('state', '!=', '60');
+    dup.addQuery('state', '!=', '70');
+    dup.setLimit(1);
+    dup.query();
+    if (dup.next()) {
+        gs.addErrorMessage('This participant already has an open assignment for this challenge: ' + dup.getValue('number'));
+        current.setAbortAction(true);
+        return;
+    }
+
+    // ── Check prerequisites ──
+    if (current.getValue('prerequisite_override') != '1') {
+        var ct = new GlideRecord(T + 'chall_trk');
+        ct.addQuery('challenge', String(current.challenge));
+        ct.addQuery('prerequisite_challenge', '!=', '');
+        ct.query();
+        while (ct.next()) {
+            var prereqId = ct.getValue('prerequisite_challenge');
+            var approved = new GlideRecord(T + 'asgn');
+            approved.addQuery('participant_profile', String(current.participant_profile));
+            approved.addQuery('challenge', prereqId);
+            approved.addQuery('state', '60');
+            approved.setLimit(1);
+            approved.query();
+            if (!approved.hasNext()) {
+                var prereq = new GlideRecord(T + 'challenge');
+                prereq.get(prereqId);
+                gs.addErrorMessage('Missing prerequisite: ' + prereq.getValue('code') + ' ' + prereq.getValue('title') + ' must be Approved first.');
+                current.setAbortAction(true);
+                return;
+            }
+        }
+    }
+
+    // ── Reviewer cannot be the participant ──
+    if (!current.reviewer.nil() && String(current.reviewer) == String(prof.user)) {
+        gs.addErrorMessage('A participant cannot review their own work.');
+        current.setAbortAction(true);
+        return;
+    }
+
+    // ── Prerequisite override ──
+    if (current.getValue('prerequisite_override') == '1') {
+        if (!gs.hasRole(S + '.admin')) {
+            gs.addErrorMessage('Only an admin can override prerequisites.');
+            current.setAbortAction(true);
+            return;
+        }
+        if (!current.getValue('override_reason') || String(current.getValue('override_reason')).trim() === '') {
+            gs.addErrorMessage('An override reason is required.');
+            current.setAbortAction(true);
+            return;
+        }
+    }
+
+    // ── Defaults ──
+    if (current.assigned_by.nil()) {
+        current.setValue('assigned_by', gs.getUserID());
+    }
+    if (current.assigned_on.nil()) {
+        current.setValue('assigned_on', new GlideDateTime());
+    }
+    if (current.due_date.nil()) {
+        var days = parseInt(ch.getValue('default_due_days'), 10) || 14;
+        var due = new GlideDateTime();
+        due.addDaysUTC(days);
+        current.setValue('due_date', due);
+    }
+    current.setValue('state', '10');
+    current.setValue('demo_status', 'none');
+    current.setValue('participant_manager', String(prof.manager));
+    current.setValue('challenge_version', ch.getValue('version'));
+    current.setValue('awarded_xp_snapshot', ch.getValue('base_xp'));
+    current.setValue('pass_score_snapshot', ch.getValue('pass_score'));
+    current.setValue('acceptance_criteria_snapshot', ch.getValue('acceptance_criteria'));
+    current.setValue('demo_required', ch.getValue('demo_required'));
+
+    // ── Fire event ──
+    gs.eventQueue(S + '.asgn.assigned', current,
+        String(current.participant_profile), String(current.challenge));
+
+})(current, previous);
+]]></script>
+        <sys_class_name>sys_script</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-05 19:12:54</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>21c3c6e671f04b17b1b351e044426963</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>DTS Assignment - create</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
+        <sys_update_name>sys_script_21c3c6e671f04b17b1b351e044426963</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-05 19:12:54</sys_updated_on>
+        <template/>
+        <when>before</when>
+    </sys_script>
+    <sys_translated_text action="delete_multiple" query="documentkey=21c3c6e671f04b17b1b351e044426963"/>
+</record_update>

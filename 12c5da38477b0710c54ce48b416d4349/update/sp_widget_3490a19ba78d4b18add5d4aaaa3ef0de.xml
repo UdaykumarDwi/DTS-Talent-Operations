@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function() {
+    var c = this;
+    c.submitting = false;
+    c.form = { summary: '', url: '', notes: '', score: '' };
+
+    c.doAction = function(action) {
+        c.submitting = true;
+        c.data.action = action;
+        c.data.summary = c.form.summary;
+        c.data.url = c.form.url;
+        c.data.notes = c.form.notes;
+        c.data.score = c.form.score;
+        c.data.sys_id = c.data.assignment.sys_id;
+        c.server.update().then(function() {
+            c.submitting = false;
+            c.data.action = null;
+        });
+    };
+};
+]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.dts-assignment-detail .dl-horizontal dt { width: 140px; }
+.dts-assignment-detail .dl-horizontal dd { margin-left: 160px; }
+</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>x_drtes_dts_tale_0_assignment_detail_wid</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+}]]></link>
+        <name>DTS Assignment Detail</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+    var svc = new x_drtes_dts_tale_0.DtsPortalService();
+    var id = input ? input.sys_id : ($sp.getParameter('sys_id') || '');
+    data.assignment = null;
+    data.actionResult = null;
+    if (input && input.action) {
+        var actions = new x_drtes_dts_tale_0.DtsAssignmentActions();
+        var act = input.action;
+        var result;
+        if (act === 'start') result = actions.start(input.sys_id);
+        else if (act === 'submit') result = actions.submit(input.sys_id, input.summary || '', input.url || '');
+        else if (act === 'claim') result = actions.claim(input.sys_id);
+        else if (act === 'approve') result = actions.approve(input.sys_id, input.score || 0, input.notes || '');
+        else if (act === 'requestChanges') result = actions.requestChanges(input.sys_id, input.notes || '');
+        else if (act === 'reject') result = actions.reject(input.sys_id, input.notes || '');
+        data.actionResult = result;
+        id = input.sys_id;
+    }
+    if (id) data.assignment = svc.getAssignment(id);
+})();
+]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-05 20:28:25</sys_created_on>
+        <sys_id>3490a19ba78d4b18add5d4aaaa3ef0de</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>DTS Assignment Detail</sys_name>
+        <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
+        <sys_update_name>sp_widget_3490a19ba78d4b18add5d4aaaa3ef0de</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-05 20:28:25</sys_updated_on>
+        <template><![CDATA[<div class="dts-assignment-detail">
+  <div ng-if="!c.data.assignment" class="text-center text-muted" style="padding:40px 0">
+    <i class="fa fa-exclamation-circle fa-2x"></i><p>Assignment not found.</p>
+  </div>
+  <div ng-if="c.data.assignment">
+    <div class="alert alert-success" ng-if="c.data.actionResult && c.data.actionResult.ok"><i class="fa fa-check"></i> Action completed successfully.</div>
+    <div class="alert alert-danger" ng-if="c.data.actionResult && !c.data.actionResult.ok">{{c.data.actionResult.message}}</div>
+    <h3>{{c.data.assignment.number}} — {{c.data.assignment.short_description}}</h3>
+    <div class="row">
+      <div class="col-md-8 col-xs-12">
+        <div class="panel panel-default">
+          <div class="panel-heading"><h4 class="panel-title">Details</h4></div>
+          <div class="panel-body">
+            <dl class="dl-horizontal">
+              <dt>State</dt><dd>{{c.data.assignment.state}}</dd>
+              <dt>Challenge</dt><dd>{{c.data.assignment.challenge}}</dd>
+              <dt>Participant</dt><dd>{{c.data.assignment.participant_profile}}</dd>
+              <dt>Reviewer</dt><dd>{{c.data.assignment.reviewer || 'Unassigned'}}</dd>
+              <dt>Score</dt><dd>{{c.data.assignment.score || '-'}}</dd>
+              <dt>Demo Status</dt><dd>{{c.data.assignment.demo_status || '-'}}</dd>
+            </dl>
+            <div ng-if="c.data.assignment.submission_summary">
+              <strong>Submission Summary:</strong><p>{{c.data.assignment.submission_summary}}</p>
+            </div>
+            <div ng-if="c.data.assignment.review_notes">
+              <strong>Review Notes:</strong><p>{{c.data.assignment.review_notes}}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 col-xs-12">
+        <div class="panel panel-default">
+          <div class="panel-heading"><h4 class="panel-title">Actions</h4></div>
+          <div class="panel-body">
+            <button type="button" class="btn btn-primary btn-block m-b-xs" ng-if="c.data.assignment.can_start" ng-click="c.doAction('start')" ng-disabled="c.submitting">
+              <i class="fa fa-play"></i> Start
+            </button>
+            <div ng-if="c.data.assignment.can_submit">
+              <div class="form-group"><label>Summary</label><textarea class="form-control" ng-model="c.form.summary" rows="2"></textarea></div>
+              <div class="form-group"><label>Evidence URL</label><input type="text" class="form-control" ng-model="c.form.url" /></div>
+              <button type="button" class="btn btn-success btn-block m-b-xs" ng-click="c.doAction('submit')" ng-disabled="c.submitting"><i class="fa fa-paper-plane"></i> Submit</button>
+            </div>
+            <button type="button" class="btn btn-info btn-block m-b-xs" ng-if="c.data.assignment.can_claim" ng-click="c.doAction('claim')" ng-disabled="c.submitting">
+              <i class="fa fa-hand-rock-o"></i> Claim for Review
+            </button>
+            <div ng-if="c.data.assignment.can_approve">
+              <div class="form-group"><label>Score</label><input type="number" class="form-control" ng-model="c.form.score" /></div>
+              <div class="form-group"><label>Notes</label><textarea class="form-control" ng-model="c.form.notes" rows="2"></textarea></div>
+              <button type="button" class="btn btn-success btn-block m-b-xs" ng-click="c.doAction('approve')" ng-disabled="c.submitting"><i class="fa fa-check"></i> Approve</button>
+            </div>
+            <div ng-if="c.data.assignment.can_request_changes">
+              <div class="form-group"><label>Change Notes</label><textarea class="form-control" ng-model="c.form.notes" rows="2"></textarea></div>
+              <button type="button" class="btn btn-warning btn-block m-b-xs" ng-click="c.doAction('requestChanges')" ng-disabled="c.submitting"><i class="fa fa-pencil"></i> Request Changes</button>
+            </div>
+            <div ng-if="c.data.assignment.can_reject">
+              <div class="form-group"><label>Rejection Notes</label><textarea class="form-control" ng-model="c.form.notes" rows="2"></textarea></div>
+              <button type="button" class="btn btn-danger btn-block m-b-xs" ng-click="c.doAction('reject')" ng-disabled="c.submitting"><i class="fa fa-times"></i> Reject</button>
+            </div>
+            <button type="button" class="btn btn-default btn-block m-b-xs" ng-if="c.data.assignment.can_schedule_demo" ng-click="c.doAction('scheduleDemo')" ng-disabled="c.submitting">
+              <i class="fa fa-calendar"></i> Schedule Demo
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+]]></template>
+    </sp_widget>
+</record_update>

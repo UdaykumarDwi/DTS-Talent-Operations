@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_drtes_dts_tale_0.DtsTalentApi</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>REST API handler for DTS Talent Operations integration endpoints. Provides listAssignments, listProfiles, listXp, and aiCallback methods.</description>
+        <mobile_callable>false</mobile_callable>
+        <name>DtsTalentApi</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var DtsTalentApi = Class.create();
+DtsTalentApi.prototype = {
+    initialize: function() {
+        this.T = 'x_drtes_dts_tale_0_';
+    },
+
+    listAssignments: function(request, response) {
+        gs.info('DTS Integration: GET /assignments by ' + gs.getUserName());
+        var state = request.queryParams.state ? String(request.queryParams.state) : '';
+        var updatedSince = request.queryParams.updated_since ? String(request.queryParams.updated_since) : '';
+        var limit = parseInt(request.queryParams.limit || '100', 10);
+        if (limit > 500) limit = 500;
+
+        var gr = new GlideRecordSecure(this.T + 'asgn');
+        var eq = '';
+        if (state) eq += 'state=' + state;
+        if (updatedSince) eq += (eq ? '^' : '') + 'sys_updated_on>=' + updatedSince;
+        if (eq) gr.addEncodedQuery(eq);
+        gr.setLimit(limit);
+        gr.query();
+        var results = [];
+        while (gr.next()) {
+            results.push({
+                number: gr.getValue('number'),
+                state: gr.getDisplayValue('state'),
+                challenge_code: String(gr.challenge.code || ''),
+                participant: String(gr.participant_profile.user.user_name || ''),
+                reviewer: gr.reviewer.nil() ? '' : String(gr.reviewer.user_name || ''),
+                submitted_on: gr.getValue('submitted_on') || '',
+                completed_on: gr.getValue('completed_on') || '',
+                score: gr.getValue('score') || '',
+                ai_state: gr.getDisplayValue('ai_state')
+            });
+        }
+        response.setBody({ result: results });
+    },
+
+    listProfiles: function(request, response) {
+        gs.info('DTS Integration: GET /profiles by ' + gs.getUserName());
+        var gr = new GlideRecordSecure(this.T + 'prof');
+        gr.addEncodedQuery('active=true');
+        gr.setLimit(500);
+        gr.query();
+        var results = [];
+        while (gr.next()) {
+            results.push({
+                number: gr.getValue('number'),
+                user_name: String(gr.user.user_name || ''),
+                talent_type: gr.getDisplayValue('talent_type'),
+                primary_track: String(gr.primary_track.code || ''),
+                total_xp: parseInt(gr.getValue('total_xp') || '0', 10),
+                current_level: parseInt(gr.getValue('current_level') || '1', 10),
+                csa_eligible: gr.getValue('csa_eligible') == '1',
+                status: gr.getDisplayValue('status')
+            });
+        }
+        response.setBody({ result: results });
+    },
+
+    listXp: function(request, response) {
+        gs.info('DTS Integration: GET /xp-ledger by ' + gs.getUserName());
+        var profNumber = request.queryParams.profile ? String(request.queryParams.profile) : '';
+        if (!profNumber) {
+            response.setStatus(400);
+            response.setBody({ error: 'profile parameter is required (TPRF number)' });
+            gs.error('DTS Integration: GET /xp-ledger missing profile parameter');
+            return;
+        }
+        var prof = new GlideRecordSecure(this.T + 'prof');
+        prof.addQuery('number', profNumber);
+        prof.setLimit(1);
+        prof.query();
+        if (!prof.next()) {
+            response.setStatus(404);
+            response.setBody({ error: 'Profile not found: ' + profNumber });
+            gs.error('DTS Integration: GET /xp-ledger profile not found: ' + profNumber);
+            return;
+        }
+        var gr = new GlideRecordSecure(this.T + 'xp');
+        gr.addEncodedQuery('profile=' + prof.getUniqueValue() + '^ORDERBYDESCsys_created_on');
+        gr.setLimit(500);
+        gr.query();
+        var results = [];
+        while (gr.next()) {
+            results.push({
+                source_type: gr.getDisplayValue('source_type'),
+                xp_delta: parseInt(gr.getValue('xp_delta') || '0', 10),
+                reason: gr.getValue('reason') || '',
+                created: gr.getDisplayValue('sys_created_on')
+            });
+        }
+        response.setBody({ result: results });
+    },
+
+    aiCallback: function(request, response) {
+        gs.info('DTS Integration: POST /ai-callback by ' + gs.getUserName());
+        var body = request.body ? request.body.data : null;
+        if (!body) {
+            response.setStatus(400);
+            response.setBody({ error: 'Request body is required' });
+            gs.error('DTS Integration: POST /ai-callback missing body');
+            return;
+        }
+        if (!body.correlation_id) {
+            response.setStatus(400);
+            response.setBody({ error: 'correlation_id is required' });
+            gs.error('DTS Integration: POST /ai-callback missing correlation_id');
+            return;
+        }
+        if (body.score === undefined || body.score === null || body.score < 0 || body.score > 100) {
+            response.setStatus(400);
+            response.setBody({ error: 'score must be 0-100' });
+            gs.error('DTS Integration: POST /ai-callback invalid score');
+            return;
+        }
+        if (!body.summary) {
+            response.setStatus(400);
+            response.setBody({ error: 'summary is required' });
+            gs.error('DTS Integration: POST /ai-callback missing summary');
+            return;
+        }
+        if (body.confidence === undefined || body.confidence === null || body.confidence < 0 || body.confidence > 1) {
+            response.setStatus(400);
+            response.setBody({ error: 'confidence must be 0-1' });
+            gs.error('DTS Integration: POST /ai-callback invalid confidence');
+            return;
+        }
+
+        var gr = new GlideRecord(this.T + 'asgn');
+        gr.addEncodedQuery('ai_correlation_id=' + body.correlation_id);
+        gr.setLimit(1);
+        gr.query();
+        if (!gr.next()) {
+            response.setStatus(404);
+            response.setBody({ error: 'Assignment not found for correlation_id' });
+            gs.error('DTS Integration: POST /ai-callback assignment not found for ' + body.correlation_id);
+            return;
+        }
+        if (gr.getValue('ai_state') != 'running') {
+            response.setStatus(409);
+            response.setBody({ error: 'ai_state is not running (current: ' + gr.getValue('ai_state') + ')' });
+            gs.error('DTS Integration: POST /ai-callback ai_state conflict for ' + body.correlation_id);
+            return;
+        }
+
+        if (body.confidence < 0.5) {
+            gr.setValue('ai_state', 'error');
+            gr.setValue('ai_summary', 'Low confidence - human review required');
+        } else {
+            gr.setValue('ai_score', body.score);
+            gr.setValue('ai_summary', 'ADVISORY ONLY - ' + body.summary);
+            gr.setValue('ai_state', 'completed');
+            gr.setValue('ai_completed_on', new GlideDateTime());
+        }
+        gr.update();
+
+        response.setBody({ result: { number: gr.getValue('number'), ai_state: gr.getValue('ai_state') } });
+    },
+
+    type: 'DtsTalentApi'
+};
+]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-05 22:13:15</sys_created_on>
+        <sys_id>fb879fa953fe4fd286c7f7dc175eabcc</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>DtsTalentApi</sys_name>
+        <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
+        <sys_update_name>sys_script_include_fb879fa953fe4fd286c7f7dc175eabcc</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-05 22:13:15</sys_updated_on>
+    </sys_script_include>
+</record_update>

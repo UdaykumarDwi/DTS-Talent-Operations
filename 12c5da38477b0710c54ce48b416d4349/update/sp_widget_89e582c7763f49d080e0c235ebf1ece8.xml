@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function() {
+    var c = this;
+};
+]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.dts-leaderboard tr.success td { font-weight: bold; }
+</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>x_drtes_dts_tale_0_leaderboard_widget</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+}]]></link>
+        <name>DTS Leaderboard</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+    var svc = new x_drtes_dts_tale_0.DtsPortalService();
+    data.leaders = svc.getLeaderboard();
+})();
+]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-05 20:28:25</sys_created_on>
+        <sys_id>89e582c7763f49d080e0c235ebf1ece8</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>DTS Leaderboard</sys_name>
+        <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
+        <sys_update_name>sp_widget_89e582c7763f49d080e0c235ebf1ece8</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-05 20:28:25</sys_updated_on>
+        <template><![CDATA[<div class="dts-leaderboard">
+  <h3><i class="fa fa-trophy"></i> XP Leaderboard</h3>
+  <div ng-if="!c.data.leaders.length" class="text-center text-muted" style="padding:30px 0">
+    <p>No leaderboard data.</p>
+  </div>
+  <table class="table table-hover" ng-if="c.data.leaders.length">
+    <thead><tr><th>#</th><th>Talent</th><th>Track</th><th>Level</th><th>XP</th></tr></thead>
+    <tbody>
+      <tr ng-repeat="l in c.data.leaders track by l.sys_id" ng-class="{'success': $index < 3}">
+        <td><strong>{{l.rank}}</strong></td>
+        <td>{{l.user_display}}</td>
+        <td>{{l.primary_track}}</td>
+        <td>{{l.current_level}}</td>
+        <td><strong>{{l.total_xp}}</strong></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+]]></template>
+    </sp_widget>
+</record_update>

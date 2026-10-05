@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function() {
+    var c = this;
+    c.viewChallenge = function(id) {
+        window.location.href = '?id=x_drtes_dts_tale_0_challenge&sys_id=' + id;
+    };
+};
+]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.dts-challenges .dts-card { transition: box-shadow 0.2s; }
+.dts-challenges .dts-card:hover { box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>x_drtes_dts_tale_0_challenges_widget</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+}]]></link>
+        <name>DTS Challenges List</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+    var svc = new x_drtes_dts_tale_0.DtsPortalService();
+    data.challenges = svc.getChallenges('');
+})();
+]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-05 20:28:25</sys_created_on>
+        <sys_id>43b45cc2b7384a84a2ac5a6a82c585ef</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>DTS Challenges List</sys_name>
+        <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
+        <sys_update_name>sp_widget_43b45cc2b7384a84a2ac5a6a82c585ef</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-05 20:28:25</sys_updated_on>
+        <template><![CDATA[<div class="dts-challenges">
+  <h3><i class="fa fa-puzzle-piece"></i> Challenges</h3>
+  <div ng-if="!c.data.challenges.length" class="text-center text-muted" style="padding:30px 0">
+    <i class="fa fa-inbox fa-2x"></i><p class="m-t-sm">No published challenges.</p>
+  </div>
+  <div class="row">
+    <div class="col-md-4 col-sm-6 col-xs-12" ng-repeat="ch in c.data.challenges track by ch.sys_id">
+      <div class="panel panel-default dts-card" ng-click="c.viewChallenge(ch.sys_id)" style="cursor:pointer">
+        <div class="panel-heading"><h4 class="panel-title">{{ch.name}}</h4></div>
+        <div class="panel-body">
+          <p>{{ch.short_description}}</p>
+          <span class="label label-info">{{ch.difficulty}}</span>
+          <span class="label label-success">{{ch.xp_reward}} XP</span>
+          <span class="label label-warning" ng-if="ch.demo_required"><i class="fa fa-video-camera"></i> Demo</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+]]></template>
+    </sp_widget>
+</record_update>

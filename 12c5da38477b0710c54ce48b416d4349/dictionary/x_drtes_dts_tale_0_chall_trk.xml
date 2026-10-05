@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="2680e0b4284647b59eb8961c76319951" label="Challenge Track" name="x_drtes_dts_tale_0_chall_trk" type="collection">
+        <element label="Challenge" mandatory="true" name="challenge" reference="x_drtes_dts_tale_0_challenge" type="reference"/>
+        <element label="Mandatory" name="mandatory" type="boolean"/>
+        <element label="Track" mandatory="true" name="track" reference="x_drtes_dts_tale_0_ltrack" type="reference"/>
+        <element label="Sequence" name="sequence" type="integer"/>
+        <element label="Prerequisite Challenge" name="prerequisite_challenge" reference="x_drtes_dts_tale_0_challenge" type="reference"/>
+        <element label="Level" name="level" type="integer"/>
+        <index name="index">
+            <element name="challenge"/>
+        </index>
+        <index name="index2">
+            <element name="prerequisite_challenge"/>
+        </index>
+        <index name="index3">
+            <element name="track"/>
+        </index>
+    </element>
+</database>
