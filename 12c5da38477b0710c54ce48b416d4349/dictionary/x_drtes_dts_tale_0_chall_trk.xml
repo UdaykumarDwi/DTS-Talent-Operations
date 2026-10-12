@@ -1,7 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?><database>
     <element db_object_id="2680e0b4284647b59eb8961c76319951" label="Challenge Track" name="x_drtes_dts_tale_0_chall_trk" type="collection">
-        <element label="Level" max_length="40" name="level" type="integer">
-            <choice/>
+        <element choice="1" label="Level" max_length="40" name="level" type="integer">
+            <choice>
+                <element inactive_on_update="false" label="Level 3" sequence="30" value="3"/>
+                <element inactive_on_update="false" label="Level 4" sequence="40" value="4"/>
+                <element inactive_on_update="false" label="Level 5" sequence="50" value="5"/>
+                <element inactive_on_update="false" label="Level 1" sequence="10" value="1"/>
+                <element inactive_on_update="false" label="Level 2" sequence="20" value="2"/>
+            </choice>
         </element>
         <element label="Challenge" mandatory="true" max_length="32" name="challenge" reference="x_drtes_dts_tale_0_challenge" type="reference"/>
         <element label="Sequence" max_length="40" name="sequence" type="integer"/>

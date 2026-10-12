@@ -28,7 +28,7 @@
 }]]></link>
         <name>DTS Home Dashboard</name>
         <option_schema/>
-        <public>false</public>
+        <public>true</public>
         <roles/>
         <script><![CDATA[(function() {
     var svc = new x_drtes_dts_tale_0.DtsPortalService();
@@ -46,60 +46,109 @@
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-10-05 20:28:25</sys_created_on>
         <sys_id>806be09b10c54c00a31d74ef3581df0a</sys_id>
-        <sys_mod_count>0</sys_mod_count>
+        <sys_mod_count>1</sys_mod_count>
         <sys_name>DTS Home Dashboard</sys_name>
         <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
         <sys_policy/>
         <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
         <sys_update_name>sp_widget_806be09b10c54c00a31d74ef3581df0a</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-10-05 20:28:25</sys_updated_on>
-        <template><![CDATA[<div class="dts-home">
-  <div ng-if="!c.data.hasProfile" class="text-center" style="padding:40px 0">
-    <i class="fa fa-user-circle fa-3x"></i>
-    <p class="m-t-sm">No talent profile found for your account.</p>
+        <sys_updated_on>2026-10-12 07:49:35</sys_updated_on>
+        <template><![CDATA[<div class="dts-console">
+  <div class="scan"></div>
+
+  <div ng-if="!data.ok" class="panel empty">
+    <div class="glitch">NO PLAYER FOUND</div>
+    <p>You don't have a Talent Profile yet. Ask your manager to set one up.</p>
   </div>
-  <div ng-if="c.data.hasProfile">
-    <div class="row">
-      <div class="col-md-4 col-xs-12">
-        <div class="panel panel-default dts-card">
-          <div class="panel-body text-center">
-            <h2 class="dts-xp">{{c.data.profile.total_xp}} XP</h2>
-            <p>Level {{c.data.profile.current_level}}</p>
-            <div class="progress">
-              <div class="progress-bar" role="progressbar" style="width:{{c.data.progress}}%">{{c.data.progress}}%</div>
-            </div>
-            <small class="text-muted">Next level at {{c.data.nextLevelXp}} XP</small>
-          </div>
+
+  <div ng-if="data.ok">
+    <!-- HUD -->
+    <section class="hud panel">
+      <div class="avatar">
+        <div class="ring" style="--pct: {{data.player.pct}}">
+          <span class="initials">{{data.player.initials}}</span>
         </div>
+        <span class="lv">LV {{data.player.level}}</span>
       </div>
-      <div class="col-md-4 col-xs-12">
-        <div class="panel panel-default dts-card">
-          <div class="panel-heading"><h4 class="panel-title"><i class="fa fa-trophy"></i> Milestones</h4></div>
-          <div class="panel-body">
-            <ul class="list-unstyled" ng-if="c.data.milestones.length">
-              <li ng-repeat="m in c.data.milestones track by $index"><i class="fa fa-check text-success"></i> {{m}}</li>
-            </ul>
-            <p ng-if="!c.data.milestones.length" class="text-muted">No milestones yet.</p>
-          </div>
+      <div class="who">
+        <div class="tag">PLAYER 1</div>
+        <h1>{{data.player.name}}</h1>
+        <div class="sub">{{data.player.type}} &middot; {{data.player.track}}</div>
+        <div class="xpbar" role="progressbar" aria-valuenow="{{data.player.pct}}" aria-valuemin="0" aria-valuemax="100">
+          <div class="fill" style="width: {{data.player.pct}}%"></div>
         </div>
+        <div class="xptext"><b>{{data.player.into}}</b> / 1000 XP &nbsp;&middot;&nbsp; {{data.player.toNext}} XP to LV {{data.player.level + 1}}</div>
       </div>
-      <div class="col-md-4 col-xs-12">
-        <div class="panel panel-default dts-card">
-          <div class="panel-heading"><h4 class="panel-title"><i class="fa fa-bolt"></i> Next Actions</h4></div>
-          <div class="panel-body">
-            <ul class="list-unstyled" ng-if="c.data.nextActions.length">
-              <li ng-repeat="a in c.data.nextActions track by $index" class="m-b-xs">
-                <a href="javascript:void(0)" ng-click="c.navigateTo('assignment', a.id)">{{a.label}}</a>
-              </li>
-            </ul>
-            <p ng-if="!c.data.nextActions.length" class="text-muted">You're all caught up!</p>
-          </div>
-        </div>
+      <div class="badge" ng-class="{on: data.player.csa}">
+        <div class="ico">&#9733;</div>
+        <div class="t">CSA</div>
+        <div class="s">{{data.player.csa ? 'UNLOCKED' : 'LOCKED · ' + data.player.csaAt + ' XP'}}</div>
       </div>
-    </div>
+    </section>
+
+    <!-- stats -->
+    <section class="stats">
+      <div class="stat c1"><div class="v">{{data.player.xp}}</div><div class="k">TOTAL XP</div></div>
+      <div class="stat c2"><div class="v">{{data.player.cleared}}</div><div class="k">MISSIONS CLEARED</div></div>
+      <div class="stat c3"><div class="v">{{data.player.skills}}</div><div class="k">SKILLS UNLOCKED</div></div>
+      <div class="stat c4"><div class="v">#{{data.player.rank}}<small ng-if="data.player.players">/{{data.player.players}}</small></div><div class="k">RANK</div></div>
+    </section>
+
+    <!-- quest lanes -->
+    <section class="lanes">
+      <div class="lane up">
+        <h2><span class="dot"></span>UPCOMING <em>{{data.upcoming.length + (data.nextMission ? 1 : 0)}}</em></h2>
+        <a class="quest" ng-repeat="q in data.upcoming" ng-href="?id=x_drtes_dts_tale_0_assignment&sys_id={{q.id}}">
+          <div class="row1"><span class="code">{{q.code}}</span><span class="reward">+{{q.xp}} XP</span></div>
+          <div class="title">{{q.title}}</div>
+          <div class="row2"><span class="diff">{{q.difficulty}}</span><span class="due" ng-class="{late: q.overdue}" ng-if="q.days !== null">{{q.overdue ? 'OVERDUE ' + (-q.days) + 'd' : 'DUE IN ' + q.days + 'd'}}</span></div>
+          <div class="cta">&#9654; PRESS START</div>
+        </a>
+        <a class="quest new" ng-if="data.nextMission" ng-href="?id=x_drtes_dts_tale_0_challenge&sys_id={{data.nextMission.id}}">
+          <div class="row1"><span class="code">{{data.nextMission.code}}</span><span class="reward">+{{data.nextMission.xp}} XP</span></div>
+          <div class="title">{{data.nextMission.title}}</div>
+          <div class="row2"><span class="diff">NEXT ON YOUR TRACK &middot; {{data.nextMission.level}}</span></div>
+          <div class="cta ghost">VIEW QUEST</div>
+        </a>
+        <div class="none" ng-if="!data.upcoming.length && !data.nextMission">No quests queued.</div>
+      </div>
+
+      <div class="lane go">
+        <h2><span class="dot"></span>IN PROGRESS <em>{{data.ongoing.length}}</em></h2>
+        <a class="quest" ng-repeat="q in data.ongoing" ng-href="?id=x_drtes_dts_tale_0_assignment&sys_id={{q.id}}">
+          <div class="row1"><span class="code">{{q.code}}</span><span class="reward">+{{q.xp}} XP</span></div>
+          <div class="title">{{q.title}}</div>
+          <div class="row2"><span class="diff" ng-class="{warn: q.state == '50'}">{{q.state == '50' ? 'REVISION REQUESTED' : 'IN PROGRESS'}}</span><span class="due" ng-class="{late: q.overdue}" ng-if="q.days !== null">{{q.overdue ? 'OVERDUE ' + (-q.days) + 'd' : q.days + 'd LEFT'}}</span></div>
+          <div class="cta">&#9654; CONTINUE</div>
+        </a>
+        <div class="none" ng-if="!data.ongoing.length">Nothing in progress. Start a quest!</div>
+      </div>
+
+      <div class="lane wait">
+        <h2><span class="dot"></span>AWAITING REVIEW <em>{{data.pending.length}}</em></h2>
+        <a class="quest" ng-repeat="q in data.pending" ng-href="?id=x_drtes_dts_tale_0_assignment&sys_id={{q.id}}">
+          <div class="row1"><span class="code">{{q.code}}</span><span class="reward">+{{q.xp}} XP</span></div>
+          <div class="title">{{q.title}}</div>
+          <div class="row2"><span class="diff">{{q.stateLabel | uppercase}}</span><span class="rev" ng-if="q.reviewer">&#9673; {{q.reviewer}}</span></div>
+          <div class="cta ghost" ng-if="q.demo == 'scheduled'">DEMO SCHEDULED</div>
+          <div class="cta ghost" ng-if="q.state == '45' && q.demo != 'scheduled'">&#9654; SCHEDULE DEMO</div>
+          <div class="cta ghost" ng-if="q.state != '45' && q.demo != 'scheduled'">WAITING FOR REVIEWER</div>
+        </a>
+        <div class="none" ng-if="!data.pending.length">Nothing waiting on a reviewer.</div>
+      </div>
+    </section>
+
+    <!-- loot -->
+    <section class="loot panel" ng-if="data.loot.length">
+      <h2>RECENT LOOT</h2>
+      <div class="item" ng-repeat="l in data.loot">
+        <span class="amt" ng-class="{neg: l.delta < 0}">{{l.delta > 0 ? '+' : ''}}{{l.delta}} XP</span>
+        <span class="what">{{l.source}}<span ng-if="l.code"> &middot; {{l.code}}</span></span>
+        <span class="when">{{l.when}}</span>
+      </div>
+    </section>
   </div>
-</div>
-]]></template>
+</div>]]></template>
     </sp_widget>
 </record_update>

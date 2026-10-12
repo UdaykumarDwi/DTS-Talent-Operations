@@ -112,6 +112,34 @@
             <sys_user/>
             <type/>
         </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>parent_track</element>
+            <position>8</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-10-12 15:10:19</sys_created_on>
+            <sys_id>ff92bdcf93370f904096fb97dd03d69e</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Learning Track" display_value="Learning Track" name="x_drtes_dts_tale_0_ltrack" sys_domain="global" view="Default view">188b22212c924d3fa221486d0d8b982d</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-10-12 15:10:19</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>track_level</element>
+            <position>9</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-10-12 15:10:29</sys_created_on>
+            <sys_id>1aa2310393770f904096fb97dd03d685</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Learning Track" display_value="Learning Track" name="x_drtes_dts_tale_0_ltrack" sys_domain="global" view="Default view">188b22212c924d3fa221486d0d8b982d</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-10-12 15:10:29</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
         <sys_ui_section action="INSERT_OR_UPDATE">
             <caption>Learning Track</caption>
             <header>false</header>

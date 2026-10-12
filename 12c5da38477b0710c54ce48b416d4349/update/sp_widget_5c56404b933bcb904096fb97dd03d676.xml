@@ -1,0 +1,365 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function () {
+  /* DTS Player Console - all data comes from the server script; cards are plain links. */
+  var c = this;
+};
+]]></client_script>
+        <controller_as>c</controller_as>
+        <css>@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&amp;family=Rajdhani:wght@500;600;700&amp;display=swap');&#13;
+&#13;
+.dts-console {&#13;
+  --bg: #070b16; --panel: #0e1424; --line: #1d2a44; --text: #e6ecff; --muted: #8a96b8;&#13;
+  --cyan: #22e3ff; --magenta: #ff3dcd; --lime: #7dff5a; --amber: #ffc53d; --red: #ff4d6a;&#13;
+  position: relative; overflow: hidden;&#13;
+  background: radial-gradient(1200px 500px at 15% -10%, rgba(34,227,255,.14), transparent 60%),&#13;
+              radial-gradient(900px 500px at 110% 10%, rgba(255,61,205,.12), transparent 60%),&#13;
+              linear-gradient(rgba(29,42,68,.35) 1px, transparent 1px) 0 0 / 100% 32px,&#13;
+              linear-gradient(90deg, rgba(29,42,68,.35) 1px, transparent 1px) 0 0 / 32px 100%,&#13;
+              var(--bg);&#13;
+  color: var(--text); font-family: 'Rajdhani', 'Segoe UI', sans-serif; font-size: 16px;&#13;
+  padding: 24px; border-radius: 18px; min-height: 100%;&#13;
+}&#13;
+.dts-console .scan { pointer-events: none; position: absolute; inset: 0;&#13;
+  background: repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 1px, transparent 1px 3px); }&#13;
+.dts-console h1, .dts-console h2, .dts-console .tag, .dts-console .lv, .dts-console .cta, .dts-console .glitch {&#13;
+  font-family: 'Orbitron', 'Segoe UI', sans-serif; letter-spacing: .06em; }&#13;
+.dts-console a, .dts-console a:hover { color: inherit; text-decoration: none; }&#13;
+&#13;
+.dts-console .panel { position: relative; background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,0)), var(--panel);&#13;
+  border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 0 0 1px rgba(34,227,255,.06), 0 20px 50px rgba(0,0,0,.45); }&#13;
+&#13;
+/* HUD */&#13;
+.dts-console .hud { display: grid; grid-template-columns: auto 1fr auto; gap: 24px; align-items: center; padding: 22px 26px; }&#13;
+.dts-console .avatar { display: flex; flex-direction: column; align-items: center; gap: 8px; }&#13;
+.dts-console .ring { --pct: 0; width: 104px; height: 104px; border-radius: 50%; display: grid; place-items: center;&#13;
+  background: conic-gradient(var(--cyan) calc(var(--pct) * 1%), var(--line) 0); box-shadow: 0 0 24px rgba(34,227,255,.35); }&#13;
+.dts-console .initials { width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; background: #0a1020;&#13;
+  font-family: 'Orbitron', sans-serif; font-weight: 800; font-size: 28px; color: var(--cyan); text-shadow: 0 0 12px rgba(34,227,255,.7); }&#13;
+.dts-console .lv { font-size: 13px; font-weight: 800; padding: 3px 10px; border-radius: 999px; color: #04121a; background: var(--cyan); }&#13;
+.dts-console .tag { font-size: 11px; color: var(--magenta); text-shadow: 0 0 10px rgba(255,61,205,.6); }&#13;
+.dts-console h1 { margin: 4px 0 2px; font-size: 26px; font-weight: 800; }&#13;
+.dts-console .sub { color: var(--muted); font-weight: 600; margin-bottom: 12px; }&#13;
+.dts-console .xpbar { height: 14px; border-radius: 999px; background: #0a1020; border: 1px solid var(--line); overflow: hidden; }&#13;
+.dts-console .xpbar .fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--cyan), var(--magenta));&#13;
+  box-shadow: 0 0 16px rgba(34,227,255,.6); transition: width .8s ease; }&#13;
+.dts-console .xptext { margin-top: 6px; color: var(--muted); font-weight: 600; }&#13;
+.dts-console .xptext b { color: var(--text); }&#13;
+.dts-console .badge { text-align: center; padding: 14px 18px; border-radius: 14px; border: 1px dashed var(--line); color: var(--muted); min-width: 120px; }&#13;
+.dts-console .badge .ico { font-size: 30px; line-height: 1; }&#13;
+.dts-console .badge .t { font-family: 'Orbitron', sans-serif; font-weight: 800; margin-top: 4px; }&#13;
+.dts-console .badge .s { font-size: 12px; font-weight: 700; }&#13;
+.dts-console .badge.on { border: 1px solid var(--amber); color: var(--amber); box-shadow: 0 0 22px rgba(255,197,61,.35); }&#13;
+&#13;
+/* stats */&#13;
+.dts-console .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 16px 0; }&#13;
+.dts-console .stat { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; border-top: 3px solid; }&#13;
+.dts-console .stat .v { font-family: 'Rajdhani', 'Segoe UI', sans-serif; font-size: 34px; font-weight: 700; line-height: 1; letter-spacing: .02em; }&#13;
+.dts-console .stat .v small { font-size: 13px; color: var(--muted); }&#13;
+.dts-console .stat .k { font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: .1em; }&#13;
+.dts-console .stat.c1 { border-top-color: var(--cyan); } .dts-console .stat.c1 .v { color: var(--cyan); }&#13;
+.dts-console .stat.c2 { border-top-color: var(--lime); } .dts-console .stat.c2 .v { color: var(--lime); }&#13;
+.dts-console .stat.c3 { border-top-color: var(--magenta); } .dts-console .stat.c3 .v { color: var(--magenta); }&#13;
+.dts-console .stat.c4 { border-top-color: var(--amber); } .dts-console .stat.c4 .v { color: var(--amber); }&#13;
+&#13;
+/* lanes */&#13;
+.dts-console .lanes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }&#13;
+.dts-console .lane { background: rgba(14,20,36,.75); border: 1px solid var(--line); border-radius: 16px; padding: 14px; min-height: 220px; }&#13;
+.dts-console .lane h2 { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; margin: 2px 4px 12px; }&#13;
+.dts-console .lane h2 em { margin-left: auto; font-style: normal; font-family: 'Rajdhani', 'Segoe UI', sans-serif; font-size: 12px; padding: 1px 9px; border-radius: 999px; background: #0a1020; border: 1px solid var(--line); }&#13;
+.dts-console .dot { width: 9px; height: 9px; border-radius: 50%; }&#13;
+.dts-console .up .dot { background: var(--cyan); box-shadow: 0 0 10px var(--cyan); }&#13;
+.dts-console .go .dot { background: var(--lime); box-shadow: 0 0 10px var(--lime); animation: dts-pulse 1.6s infinite; }&#13;
+.dts-console .wait .dot { background: var(--amber); box-shadow: 0 0 10px var(--amber); }&#13;
+@keyframes dts-pulse { 50% { opacity: .35; } }&#13;
+&#13;
+.dts-console .quest { display: block; margin-bottom: 12px; padding: 12px 14px; border-radius: 12px; background: #0b1121; border: 1px solid var(--line);&#13;
+  transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease; }&#13;
+.dts-console .quest:hover, .dts-console .quest:focus { transform: translateY(-2px); outline: none; }&#13;
+.dts-console .up .quest:hover, .dts-console .up .quest:focus { border-color: var(--cyan); box-shadow: 0 0 18px rgba(34,227,255,.25); }&#13;
+.dts-console .go .quest:hover, .dts-console .go .quest:focus { border-color: var(--lime); box-shadow: 0 0 18px rgba(125,255,90,.22); }&#13;
+.dts-console .wait .quest:hover, .dts-console .wait .quest:focus { border-color: var(--amber); box-shadow: 0 0 18px rgba(255,197,61,.22); }&#13;
+.dts-console .quest.new { border-style: dashed; }&#13;
+.dts-console .row1, .dts-console .row2 { display: flex; justify-content: space-between; gap: 8px; align-items: center; }&#13;
+.dts-console .code { font-size: 12px; font-weight: 700; color: var(--muted); }&#13;
+.dts-console .reward { font-family: 'Rajdhani', sans-serif; font-size: 14px; font-weight: 800; color: var(--lime); }&#13;
+.dts-console .title { font-size: 17px; font-weight: 700; margin: 4px 0 6px; line-height: 1.2; }&#13;
+.dts-console .diff, .dts-console .due, .dts-console .rev { font-size: 12px; font-weight: 700; color: var(--muted); }&#13;
+.dts-console .diff.warn { color: var(--amber); }&#13;
+.dts-console .due.late { color: var(--red); }&#13;
+.dts-console .cta { margin-top: 10px; font-size: 12px; font-weight: 800; text-align: center; padding: 7px; border-radius: 8px; color: #04121a; background: var(--cyan); }&#13;
+.dts-console .go .cta { background: var(--lime); }&#13;
+.dts-console .cta.ghost { background: transparent; color: var(--muted); border: 1px solid var(--line); }&#13;
+.dts-console .none { color: var(--muted); text-align: center; padding: 30px 10px; font-weight: 600; }&#13;
+&#13;
+/* loot */&#13;
+.dts-console .loot { margin-top: 16px; padding: 14px 18px; }&#13;
+.dts-console .loot h2 { font-size: 13px; font-weight: 800; margin: 0 0 8px; color: var(--magenta); }&#13;
+.dts-console .loot .item { display: grid; grid-template-columns: 110px 1fr auto; gap: 12px; padding: 7px 0; border-top: 1px solid var(--line); font-weight: 600; }&#13;
+.dts-console .loot .amt { font-family: 'Rajdhani', sans-serif; font-weight: 800; color: var(--lime); }&#13;
+.dts-console .loot .amt.neg { color: var(--red); }&#13;
+.dts-console .loot .when { color: var(--muted); }&#13;
+.dts-console .empty { padding: 40px; text-align: center; }&#13;
+.dts-console .glitch { font-size: 22px; color: var(--magenta); margin-bottom: 8px; }&#13;
+&#13;
+@media (max-width: 991px) {&#13;
+  .dts-console .hud { grid-template-columns: auto 1fr; }&#13;
+  .dts-console .badge { grid-column: 1 / -1; }&#13;
+  .dts-console .stats { grid-template-columns: repeat(2, 1fr); }&#13;
+  .dts-console .lanes { grid-template-columns: 1fr; }&#13;
+}&#13;
+@media (max-width: 560px) {&#13;
+  .dts-console { padding: 14px; }&#13;
+  .dts-console .hud { grid-template-columns: 1fr; text-align: center; padding: 18px; }&#13;
+  .dts-console .ring { width: 84px; height: 84px; } .dts-console .initials { width: 68px; height: 68px; font-size: 22px; }&#13;
+  .dts-console h1 { font-size: 22px; }&#13;
+  .dts-console .loot .item { grid-template-columns: 76px 1fr; } .dts-console .loot .when { grid-column: 2; font-size: 13px; }&#13;
+}&#13;
+@media (prefers-reduced-motion: reduce) { .dts-console * { animation: none !important; transition: none !important; } }</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>x_drtes_dts_tale_0_console_home</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>DTS Player Console</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function () {
+  /* DTS Player Console - server script. Reads ONLY the logged-in person's data (GlideRecordSecure + query rules). */
+  var T = 'x_drtes_dts_tale_0_';
+  var LEVEL_XP = 1000;            // XP per level (CSA unlocks at 500, conversion at 1000)
+  var me = gs.getUserID();
+  data.ok = false;
+
+  var p = new GlideRecordSecure(T + 'prof');
+  p.addQuery('user', me);
+  p.query();
+  if (!p.next()) { data.noProfile = true; return; }
+  data.ok = true;
+  var pid = p.getUniqueValue();
+
+  function n(v) { return parseInt(v, 10) || 0; }
+  var xp = n(p.getValue('total_xp'));
+  var name = gs.getUserDisplayName() || '';
+  var parts = name.split(' ');
+  var lvl = n(p.getValue('current_level')) || (Math.floor(xp / LEVEL_XP) + 1);
+  data.player = {
+    name: name,
+    initials: ((parts[0] || '').charAt(0) + (parts.length > 1 ? parts[parts.length - 1].charAt(0) : '')).toUpperCase(),
+    level: lvl,
+    xp: xp,
+    into: xp % LEVEL_XP,
+    toNext: LEVEL_XP - (xp % LEVEL_XP),
+    pct: Math.round((xp % LEVEL_XP) * 100 / LEVEL_XP),
+    track: p.primary_track.getDisplayValue() || 'No track yet',
+    type: p.getDisplayValue('talent_type'),
+    status: p.getDisplayValue('status'),
+    csa: p.getValue('csa_eligible') == '1',
+    csaAt: 500
+  };
+
+  // rank among active players (a count only - no one else's data is returned)
+  var ga = new GlideAggregate(T + 'prof');
+  ga.setWorkflow(false);
+  ga.addQuery('active', true);
+  ga.addQuery('total_xp', '>', xp);
+  ga.addAggregate('COUNT');
+  ga.query();
+  data.player.rank = (ga.next() ? n(ga.getAggregate('COUNT')) : 0) + 1;
+  var gt = new GlideAggregate(T + 'prof'); gt.setWorkflow(false); gt.addQuery('active', true); gt.addAggregate('COUNT'); gt.query();
+  data.player.players = gt.next() ? n(gt.getAggregate('COUNT')) : 0;
+
+  // skills unlocked
+  var sk = new GlideRecordSecure(T + 'pskill');
+  sk.addQuery('profile', pid);
+  sk.addQuery('verified', true);
+  sk.query();
+  data.player.skills = sk.getRowCount();
+
+  // quests
+  var now = new GlideDateTime().getNumericValue();
+  function card(a) {
+    var due = a.getValue('due_date'), days = null;
+    if (due) days = Math.ceil((new GlideDateTime(due).getNumericValue() - now) / 86400000);
+    return {
+      id: a.getUniqueValue(),
+      number: a.getValue('number'),
+      code: a.challenge.code + '',
+      title: a.challenge.title + '',
+      xp: n(a.challenge.base_xp + ''),
+      difficulty: a.challenge.difficulty.getDisplayValue(),
+      state: a.getValue('state'),
+      stateLabel: a.getDisplayValue('state'),
+      reviewer: a.reviewer.getDisplayValue(),
+      demo: a.getValue('demo_status'),
+      demoLabel: a.getDisplayValue('demo_status'),
+      days: days,
+      overdue: days !== null && days < 0
+    };
+  }
+  data.upcoming = []; data.ongoing = []; data.pending = [];
+  var taken = {}, cleared = 0;
+  var a = new GlideRecordSecure(T + 'asgn');
+  a.addQuery('participant_profile', pid);
+  a.orderBy('due_date');
+  a.query();
+  while (a.next()) {
+    var s = a.getValue('state');
+    if (s != '70') taken[a.getValue('challenge')] = true;
+    if (s == '60') { cleared++; continue; }
+    if (s == '10') data.upcoming.push(card(a));
+    else if (s == '20' || s == '50') data.ongoing.push(card(a));
+    else if (s == '30' || s == '40' || s == '45') data.pending.push(card(a));
+  }
+  data.player.cleared = cleared;
+
+  // next mission on the track (not assigned yet)
+  data.nextMission = null;
+  if (!p.primary_track.nil()) {
+    var ct = new GlideRecordSecure(T + 'chall_trk');
+    ct.addQuery('track', p.getValue('primary_track'));
+    ct.addQuery('challenge.state', 'published');
+    ct.orderBy('level');
+    ct.orderBy('sequence');
+    ct.query();
+    while (ct.next()) {
+      if (taken[ct.getValue('challenge')]) continue;
+      data.nextMission = { id: ct.getValue('challenge'), code: ct.challenge.code + '', title: ct.challenge.title + '', xp: n(ct.challenge.base_xp + ''), level: ct.getDisplayValue('level') };
+      break;
+    }
+  }
+
+  // recent loot
+  data.loot = [];
+  var x = new GlideRecordSecure(T + 'xp');
+  x.addQuery('profile', pid);
+  x.orderByDesc('sys_created_on');
+  x.setLimit(5);
+  x.query();
+  while (x.next()) {
+    data.loot.push({
+      delta: n(x.getValue('xp_delta')),
+      source: x.getDisplayValue('source_type'),
+      code: x.source_assignment.nil() ? '' : x.source_assignment.challenge.code + '',
+      when: x.getDisplayValue('sys_created_on').split(' ')[0]
+    });
+  }
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-12 07:17:07</sys_created_on>
+        <sys_id>5c56404b933bcb904096fb97dd03d676</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>DTS Player Console</sys_name>
+        <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
+        <sys_update_name>sp_widget_5c56404b933bcb904096fb97dd03d676</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-12 08:06:08</sys_updated_on>
+        <template><![CDATA[<div class="dts-console">
+  <div class="scan"></div>
+
+  <div ng-if="!data.ok" class="panel empty">
+    <div class="glitch">NO PLAYER FOUND</div>
+    <p>You don't have a Talent Profile yet. Ask your manager to set one up.</p>
+  </div>
+
+  <div ng-if="data.ok">
+    <!-- HUD -->
+    <section class="hud panel">
+      <div class="avatar">
+        <div class="ring" style="--pct: {{data.player.pct}}">
+          <span class="initials">{{data.player.initials}}</span>
+        </div>
+        <span class="lv">LV {{data.player.level}}</span>
+      </div>
+      <div class="who">
+        <div class="tag">PLAYER 1</div>
+        <h1>{{data.player.name}}</h1>
+        <div class="sub">{{data.player.type}} &middot; {{data.player.track}}</div>
+        <div class="xpbar" role="progressbar" aria-valuenow="{{data.player.pct}}" aria-valuemin="0" aria-valuemax="100">
+          <div class="fill" style="width: {{data.player.pct}}%"></div>
+        </div>
+        <div class="xptext"><b>{{data.player.into}}</b> / 1000 XP &nbsp;&middot;&nbsp; {{data.player.toNext}} XP to LV {{data.player.level + 1}}</div>
+      </div>
+      <div class="badge" ng-class="{on: data.player.csa}">
+        <div class="ico">&#9733;</div>
+        <div class="t">CSA</div>
+        <div class="s">{{data.player.csa ? 'UNLOCKED' : 'LOCKED · ' + data.player.csaAt + ' XP'}}</div>
+      </div>
+    </section>
+
+    <!-- stats -->
+    <section class="stats">
+      <div class="stat c1"><div class="v">{{data.player.xp}}</div><div class="k">TOTAL XP</div></div>
+      <div class="stat c2"><div class="v">{{data.player.cleared}}</div><div class="k">MISSIONS CLEARED</div></div>
+      <div class="stat c3"><div class="v">{{data.player.skills}}</div><div class="k">SKILLS UNLOCKED</div></div>
+      <div class="stat c4"><div class="v">#{{data.player.rank}}<small ng-if="data.player.players">/{{data.player.players}}</small></div><div class="k">RANK</div></div>
+    </section>
+
+    <!-- quest lanes -->
+    <section class="lanes">
+      <div class="lane up">
+        <h2><span class="dot"></span>UPCOMING <em>{{data.upcoming.length + (data.nextMission ? 1 : 0)}}</em></h2>
+        <a class="quest" ng-repeat="q in data.upcoming" ng-href="?id=x_drtes_dts_tale_0_assignment&sys_id={{q.id}}">
+          <div class="row1"><span class="code">{{q.code}}</span><span class="reward">+{{q.xp}} XP</span></div>
+          <div class="title">{{q.title}}</div>
+          <div class="row2"><span class="diff">{{q.difficulty}}</span><span class="due" ng-class="{late: q.overdue}" ng-if="q.days !== null">{{q.overdue ? 'OVERDUE ' + (-q.days) + 'd' : 'DUE IN ' + q.days + 'd'}}</span></div>
+          <div class="cta">&#9654; PRESS START</div>
+        </a>
+        <a class="quest new" ng-if="data.nextMission" ng-href="?id=x_drtes_dts_tale_0_challenge&sys_id={{data.nextMission.id}}">
+          <div class="row1"><span class="code">{{data.nextMission.code}}</span><span class="reward">+{{data.nextMission.xp}} XP</span></div>
+          <div class="title">{{data.nextMission.title}}</div>
+          <div class="row2"><span class="diff">NEXT ON YOUR TRACK &middot; {{data.nextMission.level}}</span></div>
+          <div class="cta ghost">VIEW QUEST</div>
+        </a>
+        <div class="none" ng-if="!data.upcoming.length && !data.nextMission">No quests queued.</div>
+      </div>
+
+      <div class="lane go">
+        <h2><span class="dot"></span>IN PROGRESS <em>{{data.ongoing.length}}</em></h2>
+        <a class="quest" ng-repeat="q in data.ongoing" ng-href="?id=x_drtes_dts_tale_0_assignment&sys_id={{q.id}}">
+          <div class="row1"><span class="code">{{q.code}}</span><span class="reward">+{{q.xp}} XP</span></div>
+          <div class="title">{{q.title}}</div>
+          <div class="row2"><span class="diff" ng-class="{warn: q.state == '50'}">{{q.state == '50' ? 'REVISION REQUESTED' : 'IN PROGRESS'}}</span><span class="due" ng-class="{late: q.overdue}" ng-if="q.days !== null">{{q.overdue ? 'OVERDUE ' + (-q.days) + 'd' : q.days + 'd LEFT'}}</span></div>
+          <div class="cta">&#9654; CONTINUE</div>
+        </a>
+        <div class="none" ng-if="!data.ongoing.length">Nothing in progress. Start a quest!</div>
+      </div>
+
+      <div class="lane wait">
+        <h2><span class="dot"></span>AWAITING REVIEW <em>{{data.pending.length}}</em></h2>
+        <a class="quest" ng-repeat="q in data.pending" ng-href="?id=x_drtes_dts_tale_0_assignment&sys_id={{q.id}}">
+          <div class="row1"><span class="code">{{q.code}}</span><span class="reward">+{{q.xp}} XP</span></div>
+          <div class="title">{{q.title}}</div>
+          <div class="row2"><span class="diff">{{q.stateLabel | uppercase}}</span><span class="rev" ng-if="q.reviewer">&#9673; {{q.reviewer}}</span></div>
+          <div class="cta ghost" ng-if="q.demo == 'scheduled'">DEMO SCHEDULED</div>
+          <div class="cta ghost" ng-if="q.state == '45' && q.demo != 'scheduled'">&#9654; SCHEDULE DEMO</div>
+          <div class="cta ghost" ng-if="q.state != '45' && q.demo != 'scheduled'">WAITING FOR REVIEWER</div>
+        </a>
+        <div class="none" ng-if="!data.pending.length">Nothing waiting on a reviewer.</div>
+      </div>
+    </section>
+
+    <!-- loot -->
+    <section class="loot panel" ng-if="data.loot.length">
+      <h2>RECENT LOOT</h2>
+      <div class="item" ng-repeat="l in data.loot">
+        <span class="amt" ng-class="{neg: l.delta < 0}">{{l.delta > 0 ? '+' : ''}}{{l.delta}} XP</span>
+        <span class="what">{{l.source}}<span ng-if="l.code"> &middot; {{l.code}}</span></span>
+        <span class="when">{{l.when}}</span>
+      </div>
+    </section>
+  </div>
+</div>
+]]></template>
+    </sp_widget>
+</record_update>

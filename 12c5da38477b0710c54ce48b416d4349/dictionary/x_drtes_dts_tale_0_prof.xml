@@ -11,8 +11,14 @@
             </choice>
         </element>
         <element label="CSA Eligible On" max_length="40" name="csa_eligible_on" read_only="true" read_only_option="instance_configured" type="glide_date_time"/>
-        <element default="1" label="Current Level" max_length="40" name="current_level" read_only="true" read_only_option="instance_configured" type="integer">
-            <choice/>
+        <element choice="1" default="1" label="Current Level" max_length="40" name="current_level" read_only="true" read_only_option="instance_configured" type="integer">
+            <choice>
+                <element inactive_on_update="false" label="Level 3" sequence="30" value="3"/>
+                <element inactive_on_update="false" label="Level 4" sequence="40" value="4"/>
+                <element inactive_on_update="false" label="Level 5" sequence="50" value="5"/>
+                <element inactive_on_update="false" label="Level 1" sequence="10" value="1"/>
+                <element inactive_on_update="false" label="Level 2" sequence="20" value="2"/>
+            </choice>
         </element>
         <element label="Converted By" max_length="32" name="converted_by" reference="sys_user" type="reference"/>
         <element label="CSA Eligible" max_length="40" name="csa_eligible" read_only="true" read_only_option="instance_configured" type="boolean"/>

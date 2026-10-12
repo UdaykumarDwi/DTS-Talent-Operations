@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script">
+    <sys_script action="INSERT_OR_UPDATE">
+        <abort_action>false</abort_action>
+        <access>package_private</access>
+        <action_delete>true</action_delete>
+        <action_insert>true</action_insert>
+        <action_query>false</action_query>
+        <action_update>true</action_update>
+        <active>true</active>
+        <add_message>false</add_message>
+        <advanced>true</advanced>
+        <change_fields>false</change_fields>
+        <client_callable>false</client_callable>
+        <collection>x_drtes_dts_tale_0_qnr_a</collection>
+        <condition/>
+        <description/>
+        <execute_function>false</execute_function>
+        <filter_condition/>
+        <is_rest>false</is_rest>
+        <message/>
+        <name>DTS Answer - recalc score</name>
+        <order>100</order>
+        <priority>100</priority>
+        <rest_method/>
+        <rest_method_text/>
+        <rest_service/>
+        <rest_service_text/>
+        <rest_variables/>
+        <role_conditions/>
+        <script><![CDATA[(function executeRule(current, previous) {
+  // DTS-P1 keeps review_score_pct / demo_score_pct in step with the answers (field update only)
+  var T = 'x_drtes_dts_tale_0_', aid = current.getValue('assignment'), type = current.getValue('type') || 'review';
+  if (!aid) return;
+  var tot = 0, got = 0, any = false, an = new GlideRecord(T + 'qnr_a'); an.addQuery('assignment', aid); an.addQuery('type', type); an.query();
+  while (an.next()) { var q = an.question.getRefRecord(); if (!q.isValidRecord()) continue; var w = parseInt(q.getValue('weight'), 10) || 1, t = q.getValue('answer_type');
+    if (t == 'text') continue; tot += w * 100;
+    if (t == 'score_1_5' && an.getValue('score')) { any = true; got += w * (parseInt(an.getValue('score'), 10) - 1) * 25; }
+    if (t == 'yes_no') { any = true; got += w * (an.getValue('yes_no') == '1' ? 100 : 0); } }
+  var a = new GlideRecord(T + 'asgn'); if (!a.get(aid)) return;
+  a.setValue(type == 'demo' ? 'demo_score_pct' : 'review_score_pct', any && tot ? Math.round(got * 100 / tot) : '');
+  a.setWorkflow(false); a.update();
+})(current, previous);]]></script>
+        <sys_class_name>sys_script</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-12 15:13:09</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>d943394393770f904096fb97dd03d692</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>DTS Answer - recalc score</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
+        <sys_update_name>sys_script_d943394393770f904096fb97dd03d692</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-12 15:13:09</sys_updated_on>
+        <template/>
+        <when>after</when>
+    </sys_script>
+    <sys_translated_text action="delete_multiple" query="documentkey=d943394393770f904096fb97dd03d692"/>
+</record_update>
