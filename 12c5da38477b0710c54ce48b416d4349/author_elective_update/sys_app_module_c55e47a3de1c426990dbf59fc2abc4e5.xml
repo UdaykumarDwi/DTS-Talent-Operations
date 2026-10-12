@@ -58,7 +58,7 @@
         <update_guid_history>12201338cc7fcb50628e551d91ae8d9c:694028442,ee4b1ebcd277cb50408b350f836ee488:58072383</update_guid_history>
     </sys_update_version>
     <sys_metadata_delete action="INSERT_OR_UPDATE">
-        <sys_audit_delete display_value="XP Ledger">7d0a9770c3ffcb50f3777addd401318d</sys_audit_delete>
+        <sys_audit_delete display_value="">7d0a9770c3ffcb50f3777addd401318d</sys_audit_delete>
         <sys_class_name>sys_metadata_delete</sys_class_name>
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-10-05 22:55:46</sys_created_on>

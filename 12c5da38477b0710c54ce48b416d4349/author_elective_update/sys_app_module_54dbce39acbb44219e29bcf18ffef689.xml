@@ -60,7 +60,7 @@
         <update_guid_history>4e20dff4197fcb50669864e5f4b7aaa5:-57681873,97091e78a177cb503a5e9ef69052da72:-318358140</update_guid_history>
     </sys_update_version>
     <sys_metadata_delete action="INSERT_OR_UPDATE">
-        <sys_audit_delete display_value="Published Challenges">210a9770c3ffcb50f3777addd401311b</sys_audit_delete>
+        <sys_audit_delete display_value="">210a9770c3ffcb50f3777addd401311b</sys_audit_delete>
         <sys_class_name>sys_metadata_delete</sys_class_name>
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-10-05 22:55:45</sys_created_on>

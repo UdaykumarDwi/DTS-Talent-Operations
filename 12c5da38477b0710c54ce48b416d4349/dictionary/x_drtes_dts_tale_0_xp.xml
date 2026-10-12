@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?><database>
     <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="9e622baadc874483a1c89eb4de36e87f" label="XP Ledger" name="x_drtes_dts_tale_0_xp" type="collection">
-        <element label="Adjusts Transaction" name="adjusts_transaction" reference="x_drtes_dts_tale_0_xp" type="reference"/>
-        <element label="Source Type" name="source_type" type="choice">
+        <element label="Reason" max_length="255" name="reason" type="string"/>
+        <element label="Adjusts Transaction" max_length="32" name="adjusts_transaction" reference="x_drtes_dts_tale_0_xp" type="reference"/>
+        <element label="Source Table" max_length="80" name="source_table" type="table_name"/>
+        <element label="Source Assignment" max_length="32" name="source_assignment" reference="x_drtes_dts_tale_0_asgn" type="reference"/>
+        <element label="Idempotency Key" max_length="200" name="idempotency_key" type="string" unique="true"/>
+        <element label="Profile" mandatory="true" max_length="32" name="profile" reference="x_drtes_dts_tale_0_prof" type="reference"/>
+        <element label="Source Type" max_length="40" name="source_type" type="choice">
             <choice>
-                <element inactive_on_update="false" label="Milestone" sequence="3" value="milestone"/>
                 <element inactive_on_update="false" label="Assignment" sequence="1" value="assignment"/>
                 <element inactive_on_update="false" label="Demo" sequence="2" value="demo"/>
+                <element inactive_on_update="false" label="Milestone" sequence="3" value="milestone"/>
                 <element inactive_on_update="false" label="Adjustment" sequence="4" value="adjustment"/>
             </choice>
         </element>
-        <element label="Reason" max_length="255" name="reason" type="string"/>
-        <element label="Profile" name="profile" reference="x_drtes_dts_tale_0_prof" type="reference"/>
-        <element label="Source Table" name="source_table" type="table_name"/>
-        <element label="Idempotency Key" max_length="200" name="idempotency_key" type="string" unique="true"/>
-        <element label="XP Delta" name="xp_delta" type="integer"/>
-        <element label="Source Assignment" name="source_assignment" reference="x_drtes_dts_tale_0_asgn" type="reference"/>
-        <element dependent="source_table" dependent_on_field="source_table" label="Source Record" name="source_record" type="document_id" use_dependent_field="true"/>
+        <element dependent="source_table" dependent_on_field="source_table" label="Source Record" max_length="32" name="source_record" type="document_id" use_dependent_field="true"/>
+        <element label="XP Delta" max_length="40" name="xp_delta" type="integer"/>
         <index name="index">
             <element name="adjusts_transaction"/>
         </index>

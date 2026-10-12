@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="one_api_feature_provider">
+    <one_api_feature_provider action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <feature display_value="b45dbe93ff4832107a28ffffffffff7b">c354ba0647bb0f10c54ce48b416d434b</feature>
+        <feature_service display_value="OneExtendGenericProvider">5233278353111110c271ddeeff7b129b</feature_service>
+        <feature_service_factory><![CDATA[(function() { return new global.OneExtendGenericProvider(); })()]]></feature_service_factory>
+        <name>Dashboard Facts Generator provider</name>
+        <short_description>Auto Generated </short_description>
+        <sys_class_name>one_api_feature_provider</sys_class_name>
+        <sys_created_by>havisharma@druthion.com</sys_created_by>
+        <sys_created_on>2026-10-09 17:23:36</sys_created_on>
+        <sys_id>0f54ba0647bb0f10c54ce48b416d434c</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Dashboard Facts Generator provider</sys_name>
+        <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
+        <sys_update_name>one_api_feature_provider_0f54ba0647bb0f10c54ce48b416d434c</sys_update_name>
+        <sys_updated_by>havisharma@druthion.com</sys_updated_by>
+        <sys_updated_on>2026-10-09 17:23:36</sys_updated_on>
+        <type>FDIH Subflow</type>
+        <type_document display_value="Google Cloud Chat Completions - Vertex AI">9666f54b2dca7110f877b951e3e5bf53</type_document>
+    </one_api_feature_provider>
+</record_update>

@@ -1,75 +1,75 @@
 <?xml version="1.0" encoding="UTF-8"?><database>
     <element db_object_id="dc898b7f7974487ab8f09709f83db0b2" extends="task" label="Challenge Assignment" name="x_drtes_dts_tale_0_asgn" type="collection">
-        <element label="AI Correlation ID" max_length="100" name="ai_correlation_id" read_only="true" read_only_option="instance_configured" type="string"/>
-        <element default="none" label="Demo Status" name="demo_status" type="choice">
+        <element label="Completed On" max_length="40" name="completed_on" type="glide_date_time"/>
+        <element default="none" label="Demo Status" max_length="40" name="demo_status" type="choice">
             <choice>
-                <element inactive_on_update="false" label="Passed" sequence="3" value="passed"/>
                 <element inactive_on_update="false" label="Scheduled" sequence="2" value="scheduled"/>
+                <element inactive_on_update="false" label="Passed" sequence="3" value="passed"/>
                 <element inactive_on_update="false" label="Failed" sequence="4" value="failed"/>
                 <element inactive_on_update="false" label="None" sequence="1" value="none"/>
             </choice>
         </element>
-        <element label="Submitted On" name="submitted_on" type="glide_date_time"/>
-        <element label="AI Completed On" name="ai_completed_on" type="glide_date_time"/>
-        <element label="Assigned By" name="assigned_by" reference="sys_user" type="reference"/>
-        <element label="Submission Summary" max_length="4000" name="submission_summary" type="string"/>
-        <element label="Prerequisite Override" name="prerequisite_override" type="boolean"/>
-        <element label="Decision" name="decision" type="choice">
+        <element label="Last Meaningful Update" max_length="40" name="last_meaningful_update" type="glide_date_time"/>
+        <element label="Participant Profile" mandatory="true" max_length="32" name="participant_profile" reference="x_drtes_dts_tale_0_prof" type="reference"/>
+        <element default="0" label="Reminder Stage" max_length="40" name="reminder_stage" type="integer"/>
+        <element default="pending" label="Review State" max_length="40" name="review_state" type="choice">
             <choice>
-                <element inactive_on_update="false" label="Reject" sequence="3" value="reject"/>
-                <element inactive_on_update="false" label="Approve" sequence="1" value="approve"/>
-                <element inactive_on_update="false" label="Request Changes" sequence="2" value="request_changes"/>
-            </choice>
-        </element>
-        <element label="AI Score" name="ai_score" read_only="true" read_only_option="instance_configured" type="integer"/>
-        <element default="pending" label="Review State" name="review_state" type="choice">
-            <choice>
-                <element inactive_on_update="false" label="Changes Requested" sequence="3" value="changes_requested"/>
-                <element inactive_on_update="false" label="In Review" sequence="2" value="in_review"/>
                 <element inactive_on_update="false" label="Approved" sequence="4" value="approved"/>
-                <element inactive_on_update="false" label="Rejected" sequence="5" value="rejected"/>
                 <element inactive_on_update="false" label="Pending" sequence="1" value="pending"/>
+                <element inactive_on_update="false" label="Rejected" sequence="5" value="rejected"/>
+                <element inactive_on_update="false" label="In Review" sequence="2" value="in_review"/>
+                <element inactive_on_update="false" label="Changes Requested" sequence="3" value="changes_requested"/>
             </choice>
         </element>
-        <element label="AI Summary" max_length="4000" name="ai_summary" read_only="true" read_only_option="instance_configured" type="string"/>
-        <element label="Demo Required" name="demo_required" type="boolean"/>
-        <element label="Last Meaningful Update" name="last_meaningful_update" type="glide_date_time"/>
-        <element label="Reviewed By" name="reviewed_by" reference="sys_user" type="reference"/>
         <element label="Acceptance Criteria Snapshot" max_length="4000" name="acceptance_criteria_snapshot" type="string"/>
-        <element default="not_requested" label="AI State" name="ai_state" type="choice">
-            <choice>
-                <element inactive_on_update="false" label="Error" sequence="4" value="error"/>
-                <element inactive_on_update="false" label="Completed" sequence="3" value="completed"/>
-                <element inactive_on_update="false" label="Running" sequence="2" value="running"/>
-                <element inactive_on_update="false" label="Not Requested" sequence="1" value="not_requested"/>
-            </choice>
-        </element>
+        <element label="Score" max_length="40" name="score" type="integer"/>
+        <element label="Challenge Version" max_length="40" name="challenge_version" type="integer"/>
+        <element label="Demo Required" max_length="40" name="demo_required" type="boolean"/>
         <element label="Demo Notes" max_length="4000" name="demo_notes" type="string"/>
-        <element label="Completed On" name="completed_on" type="glide_date_time"/>
         <element label="Evidence URL" max_length="1024" name="evidence_url" type="url"/>
-        <element label="Override Reason" max_length="1000" name="override_reason" type="string"/>
-        <element label="Reviewer" name="reviewer" reference="sys_user" type="reference"/>
-        <element label="Score" name="score" type="integer"/>
-        <element default="none" label="Escalation State" name="escalation_state" type="choice">
+        <element default="none" label="Escalation State" max_length="40" name="escalation_state" type="choice">
             <choice>
-                <element inactive_on_update="false" label="Reviewer Reminded" sequence="2" value="reviewer_reminded"/>
                 <element inactive_on_update="false" label="None" sequence="1" value="none"/>
+                <element inactive_on_update="false" label="Reviewer Reminded" sequence="2" value="reviewer_reminded"/>
                 <element inactive_on_update="false" label="Escalated" sequence="3" value="escalated"/>
             </choice>
         </element>
-        <element label="Demo XP Awarded" name="demo_xp_awarded" read_only="true" read_only_option="instance_configured" type="integer"/>
-        <element label="Assigned On" name="assigned_on" type="glide_date_time"/>
+        <element label="Prerequisite Override" max_length="40" name="prerequisite_override" type="boolean"/>
+        <element label="Reviewer" max_length="32" name="reviewer" reference="sys_user" type="reference"/>
+        <element label="AI Score" max_length="40" name="ai_score" read_only="true" read_only_option="instance_configured" type="integer"/>
+        <element label="AI Summary" max_length="4000" name="ai_summary" read_only="true" read_only_option="instance_configured" type="string"/>
+        <element label="Submitted On" max_length="40" name="submitted_on" type="glide_date_time"/>
+        <element default="not_requested" label="AI State" max_length="40" name="ai_state" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Completed" sequence="3" value="completed"/>
+                <element inactive_on_update="false" label="Error" sequence="4" value="error"/>
+                <element inactive_on_update="false" label="Not Requested" sequence="1" value="not_requested"/>
+                <element inactive_on_update="false" label="Running" sequence="2" value="running"/>
+            </choice>
+        </element>
+        <element label="Assigned By" max_length="32" name="assigned_by" reference="sys_user" type="reference"/>
+        <element label="Awarded XP Snapshot" max_length="40" name="awarded_xp_snapshot" type="integer"/>
+        <element label="Demo Scheduled On" max_length="40" name="demo_scheduled_on" type="glide_date_time"/>
         <element label="Demo Meeting Details" max_length="1000" name="demo_meeting_details" type="string"/>
-        <element label="Demo Scheduled On" name="demo_scheduled_on" type="glide_date_time"/>
-        <element label="Challenge" mandatory="true" name="challenge" reference="x_drtes_dts_tale_0_challenge" type="reference"/>
-        <element default="0" label="Reminder Stage" name="reminder_stage" type="integer"/>
-        <element label="Participant Manager" name="participant_manager" reference="sys_user" type="reference"/>
-        <element label="Pass Score Snapshot" name="pass_score_snapshot" type="integer"/>
+        <element label="Participant Manager" max_length="32" name="participant_manager" reference="sys_user" type="reference"/>
+        <element label="Pass Score Snapshot" max_length="40" name="pass_score_snapshot" type="integer"/>
+        <element label="AI Correlation ID" max_length="100" name="ai_correlation_id" read_only="true" read_only_option="instance_configured" type="string"/>
+        <element label="Reviewed On" max_length="40" name="reviewed_on" type="glide_date_time"/>
+        <element label="AI Completed On" max_length="40" name="ai_completed_on" type="glide_date_time"/>
+        <element label="Submission Summary" max_length="4000" name="submission_summary" type="string"/>
+        <element label="Decision" max_length="40" name="decision" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Approve" sequence="1" value="approve"/>
+                <element inactive_on_update="false" label="Request Changes" sequence="2" value="request_changes"/>
+                <element inactive_on_update="false" label="Reject" sequence="3" value="reject"/>
+            </choice>
+        </element>
+        <element label="Override Reason" max_length="1000" name="override_reason" type="string"/>
+        <element label="Demo XP Awarded" max_length="40" name="demo_xp_awarded" read_only="true" read_only_option="instance_configured" type="integer"/>
         <element label="Review Notes" max_length="4000" name="review_notes" type="string"/>
-        <element label="Awarded XP Snapshot" name="awarded_xp_snapshot" type="integer"/>
-        <element label="Participant Profile" mandatory="true" name="participant_profile" reference="x_drtes_dts_tale_0_prof" type="reference"/>
-        <element label="Started On" name="started_on" type="glide_date_time"/>
-        <element label="Reviewed On" name="reviewed_on" type="glide_date_time"/>
-        <element label="Challenge Version" name="challenge_version" type="integer"/>
+        <element label="Reviewed By" max_length="32" name="reviewed_by" reference="sys_user" type="reference"/>
+        <element label="Assigned On" max_length="40" name="assigned_on" type="glide_date_time"/>
+        <element label="Started On" max_length="40" name="started_on" type="glide_date_time"/>
+        <element label="Challenge" mandatory="true" max_length="32" name="challenge" reference="x_drtes_dts_tale_0_challenge" type="reference"/>
     </element>
 </database>
