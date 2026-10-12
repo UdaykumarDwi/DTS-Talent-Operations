@@ -1,59 +1,59 @@
 <?xml version="1.0" encoding="UTF-8"?><database>
     <element db_object_id="1aace88a848f41398996e3b7b79b8ad0" label="Challenge" name="x_drtes_dts_tale_0_challenge" type="collection">
-        <element label="Demo Required" name="demo_required" type="boolean"/>
-        <element label="Short Description" max_length="160" name="short_description" type="string"/>
-        <element label="Active" name="active" type="boolean"/>
-        <element label="Evidence URL Required" name="evidence_url_required" type="boolean"/>
-        <element label="Instructions" max_length="4000" name="instructions" type="string"/>
-        <element label="Governance Comments" max_length="4000" name="governance_comments" type="string"/>
-        <element label="Estimated Effort (hours)" name="estimated_effort" type="integer"/>
-        <element label="Difficulty" name="difficulty" type="choice">
-            <choice>
-                <element inactive_on_update="false" label="Hard" sequence="3" value="hard"/>
-                <element inactive_on_update="false" label="Medium" sequence="2" value="medium"/>
-                <element inactive_on_update="false" label="Easy" sequence="1" value="easy"/>
-            </choice>
-        </element>
-        <element default="javascript:global.getNextObjNumberPadded();" label="Number" max_length="40" name="number" type="string"/>
-        <element label="AI Review Enabled" name="ai_review_enabled" type="boolean"/>
-        <element label="Retired By" name="retired_by" reference="sys_user" type="reference"/>
-        <element label="Base XP" name="base_xp" type="integer"/>
         <element label="Review Criteria" max_length="4000" name="review_criteria" type="string"/>
-        <element label="Definition Approved On" name="definition_approved_on" type="glide_date_time"/>
-        <element default="draft" label="State" name="state" type="choice">
-            <choice>
-                <element inactive_on_update="false" label="Draft" sequence="1" value="draft"/>
-                <element inactive_on_update="false" label="Published" sequence="3" value="published"/>
-                <element inactive_on_update="false" label="Retired" sequence="4" value="retired"/>
-                <element inactive_on_update="false" label="Governance Review" sequence="2" value="governance_review"/>
-            </choice>
-        </element>
-        <element default="14" label="Default Due Days" name="default_due_days" type="integer"/>
+        <element default="true" label="Attachment Required" max_length="40" name="attachment_required" type="boolean"/>
+        <element label="Author" max_length="32" name="author" reference="sys_user" type="reference"/>
+        <element label="Retired By" max_length="32" name="retired_by" reference="sys_user" type="reference"/>
+        <element default="70" label="Pass Score" max_length="40" name="pass_score" type="integer"/>
+        <element default="true" label="Human Approval Required" max_length="40" name="human_approval_required" type="boolean"/>
+        <element label="Demo Required" max_length="40" name="demo_required" type="boolean"/>
         <element label="Category" name="category" type="choice">
             <choice>
                 <element inactive_on_update="false" label="ServiceNow" sequence="1" value="servicenow"/>
-                <element inactive_on_update="false" label="Leadership" sequence="3" value="leadership"/>
-                <element inactive_on_update="false" label="Domain" sequence="5" value="domain"/>
                 <element inactive_on_update="false" label="Technical" sequence="2" value="technical"/>
+                <element inactive_on_update="false" label="Leadership" sequence="3" value="leadership"/>
                 <element inactive_on_update="false" label="AI" sequence="4" value="ai"/>
+                <element inactive_on_update="false" label="Domain" sequence="5" value="domain"/>
             </choice>
         </element>
-        <element label="Retired On" name="retired_on" type="glide_date_time"/>
-        <element default="70" label="Pass Score" name="pass_score" type="integer"/>
-        <element display="true" label="Title" max_length="160" name="title" type="string"/>
-        <element default="true" label="Attachment Required" name="attachment_required" type="boolean"/>
-        <element label="Governance Reviewer" name="governance_reviewer" reference="sys_user" type="reference"/>
-        <element label="Published On" name="published_on" type="glide_date_time"/>
-        <element label="Definition Approved By" name="definition_approved_by" reference="sys_user" type="reference"/>
-        <element label="Code" max_length="40" name="code" type="string" unique="true"/>
-        <element label="Published By" name="published_by" reference="sys_user" type="reference"/>
-        <element default="true" label="Human Approval Required" name="human_approval_required" type="boolean"/>
-        <element label="Description" max_length="4000" name="description" type="string"/>
-        <element label="Author" name="author" reference="sys_user" type="reference"/>
-        <element label="Evidence Requirements" max_length="4000" name="evidence_requirements" type="string"/>
-        <element label="Challenge Manager" name="challenge_manager" reference="sys_user" type="reference"/>
+        <element label="Code" mandatory="true" max_length="40" name="code" type="string" unique="true"/>
+        <element default="1" label="Version" max_length="40" name="version" type="integer"/>
+        <element default="draft" label="State" name="state" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Draft" sequence="1" value="draft"/>
+                <element inactive_on_update="false" label="Governance Review" sequence="2" value="governance_review"/>
+                <element inactive_on_update="false" label="Published" sequence="3" value="published"/>
+                <element inactive_on_update="false" label="Retired" sequence="4" value="retired"/>
+            </choice>
+        </element>
+        <element label="Published On" max_length="40" name="published_on" type="glide_date_time"/>
+        <element label="Challenge Manager" max_length="32" name="challenge_manager" reference="sys_user" type="reference"/>
+        <element label="Evidence URL Required" max_length="40" name="evidence_url_required" type="boolean"/>
+        <element label="Short Description" max_length="160" name="short_description" type="string"/>
+        <element default="javascript:global.getNextObjNumberPadded();" label="Number" max_length="40" name="number" type="string"/>
+        <element label="Difficulty" max_length="40" name="difficulty" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Easy" sequence="1" value="easy"/>
+                <element inactive_on_update="false" label="Medium" sequence="2" value="medium"/>
+                <element inactive_on_update="false" label="Hard" sequence="3" value="hard"/>
+            </choice>
+        </element>
+        <element label="Governance Comments" max_length="4000" name="governance_comments" type="string"/>
+        <element default="14" label="Default Due Days" max_length="40" name="default_due_days" type="integer"/>
+        <element label="Definition Approved By" max_length="32" name="definition_approved_by" reference="sys_user" type="reference"/>
         <element label="Acceptance Criteria" max_length="4000" name="acceptance_criteria" type="string"/>
-        <element default="1" label="Version" name="version" type="integer"/>
+        <element label="Definition Approved On" max_length="40" name="definition_approved_on" type="glide_date_time"/>
+        <element label="Governance Reviewer" max_length="32" name="governance_reviewer" reference="sys_user" type="reference"/>
+        <element label="Evidence Requirements" max_length="4000" name="evidence_requirements" type="string"/>
+        <element label="Base XP" max_length="40" name="base_xp" type="integer"/>
+        <element display="true" label="Title" mandatory="true" max_length="160" name="title" type="string"/>
+        <element label="Description" max_length="4000" name="description" type="string"/>
+        <element label="AI Review Enabled" max_length="40" name="ai_review_enabled" type="boolean"/>
+        <element label="Retired On" max_length="40" name="retired_on" type="glide_date_time"/>
+        <element label="Published By" max_length="32" name="published_by" reference="sys_user" type="reference"/>
+        <element label="Estimated Effort (hours)" max_length="40" name="estimated_effort" type="integer"/>
+        <element label="Instructions" max_length="4000" name="instructions" type="string"/>
+        <element label="Active" max_length="40" name="active" type="boolean"/>
         <index name="index">
             <element name="author"/>
         </index>

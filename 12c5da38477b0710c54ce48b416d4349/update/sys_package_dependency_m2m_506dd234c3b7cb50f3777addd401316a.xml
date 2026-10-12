@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update table="sys_package_dependency_m2m">
     <sys_package_dependency_m2m action="INSERT_OR_UPDATE">
-        <dependency display_value="Task table schema" source="com.glide.task">a8f89235086003100a22e9371c04a485</dependency>
+        <dependency display_value="Task table schema" source="com.glide.task">23eac1af2b3103100047f76dce91bf81</dependency>
         <min_version>1.0.0</min_version>
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-10-05 18:30:47</sys_created_on>

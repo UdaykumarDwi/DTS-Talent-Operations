@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_ui_section action="DELETE" caption="Skills" section_id="324ac3ddebbb4b10021bf0840bd0cdf0" sys_domain="global" table="x_drtes_dts_tale_0_challenge" version="3" view="">
+        <sys_ui_section action="DELETE">
+            <caption>Skills</caption>
+            <header>false</header>
+            <name>x_drtes_dts_tale_0_challenge</name>
+            <roles/>
+            <sys_class_name>sys_ui_section</sys_class_name>
+            <sys_created_by>udayavpsb@druthion.com</sys_created_by>
+            <sys_created_on>2026-10-07 11:04:00</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>324ac3ddebbb4b10021bf0840bd0cdf0</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>x_drtes_dts_tale_0_challenge</sys_name>
+            <sys_overrides/>
+            <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
+            <sys_update_name>sys_ui_section_324ac3ddebbb4b10021bf0840bd0cdf0</sys_update_name>
+            <sys_updated_by>udayavpsb@druthion.com</sys_updated_by>
+            <sys_updated_on>2026-10-07 11:04:00</sys_updated_on>
+            <sys_user/>
+            <title>false</title>
+            <view display_value="Default view" name="NULL">Default view</view>
+            <view_name/>
+        </sys_ui_section>
+    </sys_ui_section>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</application>
+        <file_path/>
+        <instance_id>d9e2c56f3bfd4710986d048aa4e45a89</instance_id>
+        <instance_name>druthiondev</instance_name>
+        <name>sys_ui_section_324ac3ddebbb4b10021bf0840bd0cdf0</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update><sys_ui_section caption="Skills" section_id="324ac3ddebbb4b10021bf0840bd0cdf0" sys_domain="global" table="x_drtes_dts_tale_0_challenge" version="3" view=""><sys_ui_section action="INSERT_OR_UPDATE"><caption>Skills</caption><header>false</header><name>x_drtes_dts_tale_0_challenge</name><roles/><sys_class_name>sys_ui_section</sys_class_name><sys_created_by>udayavpsb@druthion.com</sys_created_by><sys_created_on>2026-10-07 11:04:00</sys_created_on><sys_domain>global</sys_domain><sys_domain_path>/</sys_domain_path><sys_id>324ac3ddebbb4b10021bf0840bd0cdf0</sys_id><sys_mod_count>0</sys_mod_count><sys_name>x_drtes_dts_tale_0_challenge</sys_name><sys_overrides/><sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package><sys_policy/><sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope><sys_update_name>sys_ui_section_324ac3ddebbb4b10021bf0840bd0cdf0</sys_update_name><sys_updated_by>udayavpsb@druthion.com</sys_updated_by><sys_updated_on>2026-10-07 11:04:00</sys_updated_on><sys_user/><title>false</title><view display_value="Default view" name="NULL">Default view</view><view_name/></sys_ui_section></sys_ui_section></record_update>]]></payload>
+        <payload_hash>1017882954</payload_hash>
+        <record_name>Challenge</record_name>
+        <reverted_from/>
+        <source/>
+        <source_table>sys_upgrade_history</source_table>
+        <state>previous</state>
+        <sys_created_by>udayavpsb@druthion.com</sys_created_by>
+        <sys_created_on>2026-10-07 11:28:09</sys_created_on>
+        <sys_id>28df8359ebfb4b10021bf0840bd0cd93</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a1161ef2440000001</sys_recorded_at>
+        <sys_updated_by>udayavpsb@druthion.com</sys_updated_by>
+        <sys_updated_on>2026-10-07 11:28:09</sys_updated_on>
+        <type>Form Layout</type>
+        <update_guid>e4df83595cfb4b10f9228c3b60986e93</update_guid>
+        <update_guid_history>e4df83595cfb4b10f9228c3b60986e93:1017882954</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>udayavpsb@druthion.com</sys_created_by>
+        <sys_created_on>2026-10-07 11:28:09</sys_created_on>
+        <sys_db_object display_value="" name="sys_ui_section">sys_ui_section</sys_db_object>
+        <sys_id>697d5ebff72c4bfeafb18285d32f1b09</sys_id>
+        <sys_metadata>324ac3ddebbb4b10021bf0840bd0cdf0</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Skills</sys_name>
+        <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
+        <sys_parent display_value="Challenge">1aace88a848f41398996e3b7b79b8ad0</sys_parent>
+        <sys_policy/>
+        <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
+        <sys_scope_delete display_value="">3d13689fa0ac4c54a3ca418907c8bec4</sys_scope_delete>
+        <sys_update_name>sys_ui_section_324ac3ddebbb4b10021bf0840bd0cdf0</sys_update_name>
+        <sys_update_version display_value="sys_ui_section_324ac3ddebbb4b10021bf0840bd0cdf0">28df8359ebfb4b10021bf0840bd0cd93</sys_update_version>
+        <sys_updated_by>udayavpsb@druthion.com</sys_updated_by>
+        <sys_updated_on>2026-10-07 11:28:09</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

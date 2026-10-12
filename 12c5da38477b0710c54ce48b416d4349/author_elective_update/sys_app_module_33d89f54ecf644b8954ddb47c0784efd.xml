@@ -58,7 +58,7 @@
         <update_guid_history>7d20dff40d7fcb50f89903b7d4c2d070:-1312653115,e24b1ebc4b77cb505c338d7e5ff8757a:-719367342</update_guid_history>
     </sys_update_version>
     <sys_metadata_delete action="INSERT_OR_UPDATE">
-        <sys_audit_delete display_value="Talent Profiles">dd0a9bb4c3bfcb50f3777addd4013117</sys_audit_delete>
+        <sys_audit_delete display_value="">dd0a9bb4c3bfcb50f3777addd4013117</sys_audit_delete>
         <sys_class_name>sys_metadata_delete</sys_class_name>
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-10-05 22:55:45</sys_created_on>

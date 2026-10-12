@@ -4,7 +4,7 @@
         <application display_value="DTS Talent Operations">1a556365feac46afbcaa45272531c44c</application>
         <assessment/>
         <device_type/>
-        <filter table="x_drtes_dts_tale_0_challenge">state=published^active=true<item endquery="false" field="state" goto="false" newquery="false" operator="=" or="false" value="published"/>
+        <filter table="x_drtes_dts_tale_0_challenge">state=published^active=true<item display_value="Published" endquery="false" field="state" goto="false" newquery="false" operator="=" or="false" value="published"/>
             <item endquery="false" field="active" goto="false" newquery="false" operator="=" or="false" value="true"/>
         </filter>
         <hint/>

@@ -40,7 +40,7 @@
         <update_guid_history>00b9b6f058bbcb505af09063decabab5:-628817087</update_guid_history>
     </sys_update_version>
     <sys_metadata_delete action="INSERT_OR_UPDATE">
-        <sys_audit_delete display_value="DTS Talent API Access.x_drtes_dts_tale_0.admin">a8645374c3bfcb50f3777addd4013138</sys_audit_delete>
+        <sys_audit_delete display_value="">a8645374c3bfcb50f3777addd4013138</sys_audit_delete>
         <sys_class_name>sys_metadata_delete</sys_class_name>
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-10-05 22:31:06</sys_created_on>

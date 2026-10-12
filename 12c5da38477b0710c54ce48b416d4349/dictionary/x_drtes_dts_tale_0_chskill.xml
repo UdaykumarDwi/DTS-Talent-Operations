@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?><database>
     <element db_object_id="85496bc0c8414a1a82d8bb1bdfceaaff" label="Challenge Skill" name="x_drtes_dts_tale_0_chskill" type="collection">
-        <element label="Proficiency Level" name="proficiency_level" type="integer"/>
-        <element label="Challenge" name="challenge" reference="x_drtes_dts_tale_0_challenge" type="reference"/>
-        <element label="Skill" name="skill" reference="x_drtes_dts_tale_0_skill" type="reference"/>
+        <element label="Skill" mandatory="true" max_length="32" name="skill" reference="x_drtes_dts_tale_0_skill" type="reference"/>
+        <element label="Proficiency Level" mandatory="true" max_length="40" name="proficiency_level" type="integer"/>
+        <element label="Challenge" mandatory="true" max_length="32" name="challenge" reference="x_drtes_dts_tale_0_challenge" type="reference"/>
         <index name="index">
             <element name="challenge"/>
         </index>
