@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="95e2790393770f904096fb97dd03d637" label="Questionnaire Question" max_length="40" name="x_drtes_dts_tale_0_qnr_q" type="collection">
+        <element label="Questionnaire" mandatory="true" max_length="32" name="questionnaire" reference="x_drtes_dts_tale_0_qnr" type="reference"/>
+        <element label="Guidance" max_length="1000" name="guidance" type="string"/>
+        <element default="true" label="Mandatory" max_length="40" name="mandatory" type="boolean"/>
+        <element default="100" label="Order" max_length="40" name="order" type="integer"/>
+        <element choice="1" default="score_1_5" label="Answer Type" mandatory="true" max_length="40" name="answer_type" type="string">
+            <choice>
+                <element inactive_on_update="false" label="Score 1-5" sequence="10" value="score_1_5"/>
+                <element inactive_on_update="false" label="Yes / No" sequence="20" value="yes_no"/>
+                <element inactive_on_update="false" label="Text" sequence="30" value="text"/>
+            </choice>
+        </element>
+        <element default="1" label="Weight" max_length="40" name="weight" type="integer"/>
+        <element label="Question" mandatory="true" max_length="500" name="text" type="string"/>
+        <index name="index">
+            <element name="questionnaire"/>
+        </index>
+    </element>
+</database>

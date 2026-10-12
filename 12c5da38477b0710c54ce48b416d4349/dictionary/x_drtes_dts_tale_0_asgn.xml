@@ -27,6 +27,7 @@
         <element label="Demo Required" max_length="40" name="demo_required" type="boolean"/>
         <element label="Demo Meeting Details" max_length="1000" name="demo_meeting_details" type="string"/>
         <element default="0" label="Reminder Stage" max_length="40" name="reminder_stage" type="integer"/>
+        <element label="Review Score %" max_length="40" name="review_score_pct" read_only="true" read_only_option="instance_configured" type="integer"/>
         <element default="not_requested" label="AI State" max_length="40" name="ai_state" type="choice">
             <choice>
                 <element inactive_on_update="false" label="Running" sequence="2" value="running"/>
@@ -65,11 +66,13 @@
             </choice>
         </element>
         <element label="AI Completed On" max_length="40" name="ai_completed_on" type="glide_date_time"/>
+        <element label="Demo Score %" max_length="40" name="demo_score_pct" read_only="true" read_only_option="instance_configured" type="integer"/>
         <element label="Reviewer" max_length="32" name="reviewer" reference="sys_user" type="reference"/>
         <element label="Submission Summary" max_length="4000" name="submission_summary" type="string"/>
         <element label="AI Summary" max_length="4000" name="ai_summary" read_only="true" read_only_option="instance_configured" type="string"/>
         <element label="Demo Scheduled On" max_length="40" name="demo_scheduled_on" type="glide_date_time"/>
         <element label="Assigned On" max_length="40" name="assigned_on" type="glide_date_time"/>
+        <element label="Demo Required Reason" max_length="1000" name="demo_required_reason" type="string"/>
         <element label="Submitted On" max_length="40" name="submitted_on" type="glide_date_time"/>
     </element>
 </database>

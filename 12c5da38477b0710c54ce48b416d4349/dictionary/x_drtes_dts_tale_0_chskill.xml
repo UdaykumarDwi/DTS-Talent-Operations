@@ -2,8 +2,14 @@
     <element db_object_id="85496bc0c8414a1a82d8bb1bdfceaaff" label="Challenge Skill" name="x_drtes_dts_tale_0_chskill" type="collection">
         <element label="Challenge" mandatory="true" max_length="32" name="challenge" reference="x_drtes_dts_tale_0_challenge" type="reference"/>
         <element label="Skill" mandatory="true" max_length="32" name="skill" reference="x_drtes_dts_tale_0_skill" type="reference"/>
-        <element label="Proficiency Level" mandatory="true" max_length="40" name="proficiency_level" type="integer">
-            <choice/>
+        <element choice="1" label="Proficiency Level" mandatory="true" max_length="40" name="proficiency_level" type="integer">
+            <choice>
+                <element inactive_on_update="false" label="1 - Awareness" sequence="10" value="1"/>
+                <element inactive_on_update="false" label="3 - Practitioner" sequence="30" value="3"/>
+                <element inactive_on_update="false" label="5 - Expert" sequence="50" value="5"/>
+                <element inactive_on_update="false" label="2 - Foundation" sequence="20" value="2"/>
+                <element inactive_on_update="false" label="4 - Advanced" sequence="40" value="4"/>
+            </choice>
         </element>
         <index name="index">
             <element name="challenge"/>
