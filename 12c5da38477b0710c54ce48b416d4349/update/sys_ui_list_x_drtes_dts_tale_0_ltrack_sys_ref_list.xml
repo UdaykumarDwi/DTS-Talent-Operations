@@ -3,7 +3,7 @@
         <sys_ui_list_element action="INSERT_OR_UPDATE">
             <average_value>false</average_value>
             <element>name</element>
-            <list_id display_value="x_drtes_dts_tale_0_ltrack" element="NULL" name="x_drtes_dts_tale_0_ltrack" parent="NULL" relationship="NULL" sys_domain="global" view="bec90d232b3103100047f76dce91bf4b">c44907d147730b10c54ce48b416d43a1</list_id>
+            <list_id display_value="x_drtes_dts_tale_0_ltrack" element="NULL" name="x_drtes_dts_tale_0_ltrack" parent="NULL" relationship="NULL" sys_domain="global" view="7c10f2738c1103100a22deb6dd2b4e04">c44907d147730b10c54ce48b416d43a1</list_id>
             <max_value>false</max_value>
             <min_value>false</min_value>
             <position>0</position>
@@ -40,7 +40,7 @@
             <sys_updated_by>saisudharshanm@druthion.com</sys_updated_by>
             <sys_updated_on>2026-10-07 10:59:27</sys_updated_on>
             <sys_user/>
-            <view display_value="Reference List" name="sys_ref_list">bec90d232b3103100047f76dce91bf4b</view>
+            <view display_value="Reference List" name="sys_ref_list">7c10f2738c1103100a22deb6dd2b4e04</view>
             <view_name/>
         </sys_ui_list>
     </sys_ui_list>

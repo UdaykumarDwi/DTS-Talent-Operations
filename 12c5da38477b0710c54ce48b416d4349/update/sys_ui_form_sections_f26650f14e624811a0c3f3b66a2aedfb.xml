@@ -10,7 +10,7 @@
             <sys_mod_count>0</sys_mod_count>
             <sys_overrides/>
             <sys_ui_form display_value="x_drtes_dts_tale_0_asgn" name="x_drtes_dts_tale_0_asgn" sys_domain="global" view="Default view">f26650f14e624811a0c3f3b66a2aedfb</sys_ui_form>
-            <sys_ui_section caption="Main" display_value="Main" name="x_drtes_dts_tale_0_asgn" sys_domain="global" view="Default view">81c41020f3824ab5a6d66428b8d040c7</sys_ui_section>
+            <sys_ui_section caption="Challenge Assignment" display_value="Challenge Assignment" name="x_drtes_dts_tale_0_asgn" sys_domain="global" view="Default view">81c41020f3824ab5a6d66428b8d040c7</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
             <sys_updated_on>2026-10-05 22:29:50</sys_updated_on>
         </sys_ui_form_section>

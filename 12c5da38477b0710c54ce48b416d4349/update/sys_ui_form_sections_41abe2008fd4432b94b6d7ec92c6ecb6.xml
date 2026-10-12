@@ -10,7 +10,7 @@
             <sys_mod_count>0</sys_mod_count>
             <sys_overrides/>
             <sys_ui_form display_value="x_drtes_dts_tale_0_xp" name="x_drtes_dts_tale_0_xp" sys_domain="global" view="Default view">41abe2008fd4432b94b6d7ec92c6ecb6</sys_ui_form>
-            <sys_ui_section caption="Main" display_value="Main" name="x_drtes_dts_tale_0_xp" sys_domain="global" view="Default view">1f26b68c74d647909e5e4e2d98f45dc3</sys_ui_section>
+            <sys_ui_section caption="XP Entry" display_value="XP Entry" name="x_drtes_dts_tale_0_xp" sys_domain="global" view="Default view">1f26b68c74d647909e5e4e2d98f45dc3</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
             <sys_updated_on>2026-10-05 22:29:49</sys_updated_on>
         </sys_ui_form_section>

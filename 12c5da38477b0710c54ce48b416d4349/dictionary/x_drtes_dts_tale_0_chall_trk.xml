@@ -1,11 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?><database>
     <element db_object_id="2680e0b4284647b59eb8961c76319951" label="Challenge Track" name="x_drtes_dts_tale_0_chall_trk" type="collection">
-        <element label="Mandatory" max_length="40" name="mandatory" type="boolean"/>
-        <element label="Level" max_length="40" name="level" type="integer"/>
+        <element label="Level" max_length="40" name="level" type="integer">
+            <choice/>
+        </element>
+        <element label="Challenge" mandatory="true" max_length="32" name="challenge" reference="x_drtes_dts_tale_0_challenge" type="reference"/>
         <element label="Sequence" max_length="40" name="sequence" type="integer"/>
         <element label="Prerequisite Challenge" max_length="32" name="prerequisite_challenge" reference="x_drtes_dts_tale_0_challenge" type="reference"/>
+        <element label="Mandatory" max_length="40" name="mandatory" type="boolean"/>
         <element label="Track" mandatory="true" max_length="32" name="track" reference="x_drtes_dts_tale_0_ltrack" type="reference"/>
-        <element label="Challenge" mandatory="true" max_length="32" name="challenge" reference="x_drtes_dts_tale_0_challenge" type="reference"/>
         <index name="index">
             <element name="challenge"/>
         </index>

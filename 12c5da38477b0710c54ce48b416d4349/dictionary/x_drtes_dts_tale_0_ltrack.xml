@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?><database>
     <element db_object_id="e8fad5e66ab84dbb8f0c6de8040e34ad" label="Learning Track" name="x_drtes_dts_tale_0_ltrack" type="collection">
-        <element display="true" label="Name" mandatory="true" max_length="100" name="name" type="string"/>
         <element default="true" label="Active" max_length="40" name="active" type="boolean"/>
+        <element label="Code" mandatory="true" max_length="40" name="code" type="string" unique="true"/>
+        <element label="Description" max_length="1000" name="description" type="string"/>
         <element label="Owner" max_length="32" name="owner" reference="sys_user" type="reference"/>
+        <element display="true" label="Name" mandatory="true" max_length="100" name="name" type="string"/>
         <element label="Status" max_length="40" name="status" type="choice">
             <choice>
-                <element inactive_on_update="false" label="Draft" sequence="1" value="draft"/>
                 <element inactive_on_update="false" label="Active" sequence="2" value="active"/>
+                <element inactive_on_update="false" label="Draft" sequence="1" value="draft"/>
                 <element inactive_on_update="false" label="Retired" sequence="3" value="retired"/>
             </choice>
         </element>
-        <element label="Code" mandatory="true" max_length="40" name="code" type="string" unique="true"/>
-        <element label="Description" max_length="1000" name="description" type="string"/>
         <index name="index" unique="true">
             <element name="code"/>
         </index>

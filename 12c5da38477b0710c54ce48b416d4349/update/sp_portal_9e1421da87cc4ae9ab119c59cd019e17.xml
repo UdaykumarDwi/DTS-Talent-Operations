@@ -8,11 +8,8 @@
         <embeddable_macroponents/>
         <enable_ais>false</enable_ais>
         <enable_certificate_based_authentication>false</enable_certificate_based_authentication>
-        <enable_early_redirection>false</enable_early_redirection>
         <enable_embeddables>false</enable_embeddables>
         <enable_favorites>false</enable_favorites>
-        <enable_local_login>false</enable_local_login>
-        <enable_portal_authentication>false</enable_portal_authentication>
         <hide_portal_name>false</hide_portal_name>
         <homepage display_value="x_drtes_dts_tale_0_home">a0c8a63243f34aa9915f60fab2ea87d9</homepage>
         <icon/>
@@ -23,7 +20,6 @@
         <logo/>
         <logo_alt_text/>
         <notfound_page/>
-        <portal_identity_providers/>
         <quick_start_config/>
         <rtl_enabled>false</rtl_enabled>
         <sc_catalog/>

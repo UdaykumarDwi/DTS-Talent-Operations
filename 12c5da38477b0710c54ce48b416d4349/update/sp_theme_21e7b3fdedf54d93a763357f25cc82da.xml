@@ -52,4 +52,5 @@ $sp-navbar-divider-color: rgba(255,255,255,0.2) !default;
         <sys_updated_on>2026-10-05 20:28:25</sys_updated_on>
         <turn_off_scss_compilation>false</turn_off_scss_compilation>
     </sp_theme>
+    <sys_translated_text action="delete_multiple" query="documentkey=21e7b3fdedf54d93a763357f25cc82da"/>
 </record_update>

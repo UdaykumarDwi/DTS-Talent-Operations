@@ -10,7 +10,7 @@
             <sys_mod_count>0</sys_mod_count>
             <sys_overrides/>
             <sys_ui_form display_value="x_drtes_dts_tale_0_prof" name="x_drtes_dts_tale_0_prof" sys_domain="global" view="Default view">c9dd44e6d3694c779a20531fdcbe8a05</sys_ui_form>
-            <sys_ui_section caption="Main" display_value="Main" name="x_drtes_dts_tale_0_prof" sys_domain="global" view="Default view">80a81b21faf74035b24a66f93d156705</sys_ui_section>
+            <sys_ui_section caption="Talent Profile" display_value="Talent Profile" name="x_drtes_dts_tale_0_prof" sys_domain="global" view="Default view">80a81b21faf74035b24a66f93d156705</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
             <sys_updated_on>2026-10-05 22:29:49</sys_updated_on>
         </sys_ui_form_section>
