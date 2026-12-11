@@ -1,11 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
     <sp_widget action="INSERT_OR_UPDATE">
         <category>custom</category>
-        <client_script><![CDATA[api.controller = function() {
+        <client_script><![CDATA[api.controller = function($location) {
+  /* DTS-SAFE-NAV: only same-portal links (?id=...) - instance scan: open redirection */
+  var dtsGo = function (u) { u = String(u || ''); var i = u.indexOf('?'); if (i < 0) return; var pre = u.substring(0, i).replace(/^\/+/, ''); if (pre.indexOf('/') > -1 || pre.indexOf(':') > -1) return; var o = {}; u.substring(i + 1).split('#')[0].split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) o[decodeURIComponent(p[0])] = decodeURIComponent(p.slice(1).join('=') || ''); }); $location.search(o); };
+
     var c = this;
     c.viewProfile = function(id) {
-        window.location.href = '?id=x_drtes_dts_tale_0_my_profile&sys_id=' + id;
+        dtsGo('?id=x_drtes_dts_tale_0_my_profile&sys_id=' + id);
     };
+};
+c.formatTechnicalText = function(text) {
+    if (!text) return '';
+
+    return text
+        .replace(/\bsql\b/gi, 'SQL')
+        .replace(/\bai\b/gi, 'AI')
+        .replace(/\bllms\b/gi, 'LLMs')
+        .replace(/\band\b/gi, 'and')
+        .replace(/\bapi\b/gi, 'API')
+        .replace(/\baws\b/gi, 'AWS')
+        .replace(/\bml\b/gi, 'ML')
+        .replace(/\bsla\b/gi, 'SLA')
+        .replace(/\bci\s*\/\s*cd\b/gi, 'CI/CD')
+        .replace(/\bservicenow\b/gi, 'ServiceNow');
 };
 ]]></client_script>
         <controller_as>c</controller_as>
@@ -26,7 +44,7 @@
         <name>DTS My Team</name>
         <option_schema/>
         <public>false</public>
-        <roles/>
+        <roles>x_drtes_dts_tale_0.user</roles>
         <script><![CDATA[(function() {
     var svc = new x_drtes_dts_tale_0.DtsPortalService();
     data.team = svc.getMyTeam();
@@ -37,14 +55,14 @@
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-10-05 20:28:26</sys_created_on>
         <sys_id>ee81a4ab965740339b3e726a36a78c30</sys_id>
-        <sys_mod_count>0</sys_mod_count>
+        <sys_mod_count>7</sys_mod_count>
         <sys_name>DTS My Team</sys_name>
         <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
         <sys_policy/>
         <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
         <sys_update_name>sp_widget_ee81a4ab965740339b3e726a36a78c30</sys_update_name>
-        <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-10-05 20:28:26</sys_updated_on>
+        <sys_updated_by>udayavpsb@druthion.com</sys_updated_by>
+        <sys_updated_on>2026-11-27 08:18:03</sys_updated_on>
         <template><![CDATA[<div class="dts-team">
   <h3><i class="fa fa-users"></i> My Team</h3>
   <div ng-if="!c.data.team.length" class="text-center text-muted" style="padding:30px 0">
@@ -62,6 +80,7 @@
             <div class="progress-bar" role="progressbar"
               style="width:{{m.readiness_required > 0 ? (m.readiness_met / m.readiness_required * 100) : 0}}%">
               {{m.readiness_met}}/{{m.readiness_required}}
+              {{c.formatTechnicalText(request.challenge_title)}}
             </div>
           </div>
         </div>
@@ -69,6 +88,7 @@
     </div>
   </div>
 </div>
+
 ]]></template>
     </sp_widget>
 </record_update>

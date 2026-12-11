@@ -7,13 +7,11 @@
         <element default="70" label="Pass Score" max_length="40" name="pass_score" type="integer"/>
         <element default="true" label="Human Approval Required" max_length="40" name="human_approval_required" type="boolean"/>
         <element label="Demo Required" max_length="40" name="demo_required" type="boolean"/>
-        <element label="Category" max_length="40" name="category" type="choice">
+        <element choice="1" label="Category" mandatory="true" max_length="40" name="category" type="choice">
             <choice>
-                <element inactive_on_update="false" label="AI" sequence="4" value="ai"/>
-                <element inactive_on_update="false" label="Leadership" sequence="3" value="leadership"/>
-                <element inactive_on_update="false" label="Technical" sequence="2" value="technical"/>
                 <element inactive_on_update="false" label="ServiceNow" sequence="1" value="servicenow"/>
-                <element inactive_on_update="false" label="Domain" sequence="5" value="domain"/>
+                <element inactive_on_update="false" label="AI" sequence="2" value="ai"/>
+                <element inactive_on_update="false" label="Full Stack" sequence="3" value="full stack"/>
             </choice>
         </element>
         <element label="Code" mandatory="true" max_length="40" name="code" type="string" unique="true"/>
@@ -31,7 +29,7 @@
         <element label="Evidence URL Required" max_length="40" name="evidence_url_required" type="boolean"/>
         <element label="Short Description" max_length="160" name="short_description" type="string"/>
         <element default="javascript:global.getNextObjNumberPadded();" label="Number" max_length="40" name="number" type="string"/>
-        <element label="Difficulty" max_length="40" name="difficulty" type="choice">
+        <element choice="1" label="Difficulty" max_length="40" name="difficulty" type="choice">
             <choice>
                 <element inactive_on_update="false" label="Easy" sequence="1" value="easy"/>
                 <element inactive_on_update="false" label="Medium" sequence="2" value="medium"/>
@@ -46,8 +44,24 @@
         <element label="Governance Reviewer" max_length="32" name="governance_reviewer" reference="sys_user" type="reference"/>
         <element label="Evidence Requirements" max_length="4000" name="evidence_requirements" type="string"/>
         <element label="Base XP" max_length="40" name="base_xp" type="integer"/>
-        <element display="true" label="Title" mandatory="true" max_length="160" name="title" type="string">
-            <choice/>
+        <element choice="1" dependent="category" dependent_on_field="category" display="true" label="Title" mandatory="true" max_length="160" name="title" type="choice" use_dependent_field="true">
+            <choice>
+                <element dependent_value="servicenow" inactive_on_update="false" label="Service Catalog ,Order Guide and Record Producer" sequence="4" value="service catalog ,order guide and record producer"/>
+                <element dependent_value="ai" inactive_on_update="false" label="Prompt Engineering" value="prompt engineering"/>
+                <element dependent_value="ai" inactive_on_update="false" label="Generative AI and LLMs" value="generative ai and llms"/>
+                <element dependent_value="full stack" inactive_on_update="false" label="System Design" value="system design"/>
+                <element dependent_value="full stack" inactive_on_update="false" label="GitHub" value="github"/>
+                <element dependent_value="servicenow" inactive_on_update="false" label="SLA and Workflow Management" sequence="5" value="sla and workflow management"/>
+                <element dependent_value="full stack" inactive_on_update="false" label="Docker" value="docker"/>
+                <element dependent_value="service now" inactive_on_update="false" label="Platform Overview and User Administration" sequence="1" value="platform overview and user administration"/>
+                <element dependent_value="servicenow" inactive_on_update="false" label="Change and knowledge Management" sequence="3" value="change and knowledge management"/>
+                <element dependent_value="servicenow" inactive_on_update="false" label="Incident and Problem Management" sequence="2" value="incident and problem management"/>
+                <element dependent_value="full stack" inactive_on_update="false" label="SQL" value="sql"/>
+                <element dependent_value="servicenow" inactive_on_update="false" label="Update Set and ACL" sequence="6" value="update set and acl"/>
+                <element dependent_value="servicenow" inactive_on_update="false" label="Dashboards and Notifications" sequence="7" value="dashboards and notifications"/>
+                <element dependent_value="full stack" inactive_on_update="false" label="CI/CD Pipeline" value="ci/cd pipeline"/>
+                <element dependent_value="servicenow" inactive_on_update="false" label="Scripting" sequence="8" value="scripting"/>
+            </choice>
         </element>
         <element label="Description" max_length="4000" name="description" type="string"/>
         <element label="AI Review Enabled" max_length="40" name="ai_review_enabled" type="boolean"/>

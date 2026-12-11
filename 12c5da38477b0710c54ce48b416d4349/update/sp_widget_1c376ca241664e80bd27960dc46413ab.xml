@@ -1,16 +1,384 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
     <sp_widget action="INSERT_OR_UPDATE">
         <category>custom</category>
-        <client_script><![CDATA[api.controller = function() {
+        <client_script><![CDATA[api.controller = function($location) {
+  /* DTS-SAFE-NAV: only same-portal links (?id=...) - instance scan: open redirection */
+  var dtsGo = function (u) { u = String(u || ''); var i = u.indexOf('?'); if (i < 0) return; var pre = u.substring(0, i).replace(/^\/+/, ''); if (pre.indexOf('/') > -1 || pre.indexOf(':') > -1) return; var o = {}; u.substring(i + 1).split('#')[0].split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) o[decodeURIComponent(p[0])] = decodeURIComponent(p.slice(1).join('=') || ''); }); $location.search(o); };
+
     var c = this;
+
+    // Pagination settings
+    c.currentPage = 1;
+    c.pageSize = 10;
+
+    // Calculate total number of pages
+    c.totalPages = function() {
+        var queue = c.data.queue || [];
+
+        return Math.max(
+            1,
+            Math.ceil(queue.length / c.pageSize)
+        );
+    };
+
+    // Return records for the current page
+    c.getPageItems = function() {
+        var queue = c.data.queue || [];
+        var start = (c.currentPage - 1) * c.pageSize;
+
+        return queue.slice(start, start + c.pageSize);
+    };
+
+    // Navigate to the previous page
+    c.previousPage = function() {
+        if (c.currentPage > 1) {
+            c.currentPage--;
+        }
+    };
+
+    // Navigate to the next page
+    c.nextPage = function() {
+        if (c.currentPage < c.totalPages()) {
+            c.currentPage++;
+        }
+    };
+
+    // Open the selected review assignment
     c.viewAssignment = function(id) {
-        window.location.href = '?id=x_drtes_dts_tale_0_review&sys_id=' + id;
+        dtsGo('?id=x_drtes_dts_tale_0_review&sys_id=' + id);
     };
 };
 ]]></client_script>
         <controller_as>c</controller_as>
-        <css>.dts-review-queue table tr:hover { background-color: rgba(0,0,0,0.04); }
-</css>
+        <css>/* =========================================&#13;
+   DTS TALENT OPERATIONS - REVIEW QUEUE&#13;
+   Navy theme with cyan accents&#13;
+   ========================================= */&#13;
+&#13;
+.dts-review-queue {&#13;
+    --rq-bg: #071226;&#13;
+    --rq-panel: #0b172c;&#13;
+    --rq-border: #19385b;&#13;
+    --rq-cyan: #19d9f5;&#13;
+    --rq-text: #edf4ff;&#13;
+    --rq-muted: #9db9e7;&#13;
+&#13;
+    position: relative;&#13;
+    width: calc(100% - 40px);&#13;
+    max-width: 1400px;&#13;
+    min-height: calc(100vh - 230px);&#13;
+&#13;
+    margin: 24px auto;&#13;
+    padding: 24px 24px 100px;&#13;
+&#13;
+    color: var(--rq-text);&#13;
+    background: var(--rq-bg);&#13;
+&#13;
+    border: 1px solid #24517c;&#13;
+    border-top: 2px solid var(--rq-cyan);&#13;
+    border-radius: 2px;&#13;
+&#13;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.22);&#13;
+    box-sizing: border-box;&#13;
+    isolation: isolate;&#13;
+}&#13;
+&#13;
+/* Keep box sizing consistent */&#13;
+.dts-review-queue *,&#13;
+.dts-review-queue *::before,&#13;
+.dts-review-queue *::after {&#13;
+    box-sizing: border-box;&#13;
+}&#13;
+&#13;
+/* =========================================&#13;
+   REVIEW QUEUE HEADING&#13;
+   ========================================= */&#13;
+&#13;
+.dts-review-queue h1,&#13;
+.dts-review-queue h2,&#13;
+.dts-review-queue h3 {&#13;
+    margin-top: 0;&#13;
+    margin-bottom: 22px;&#13;
+    color: var(--rq-text) !important;&#13;
+    font-weight: 700;&#13;
+}&#13;
+&#13;
+.dts-review-queue h3 {&#13;
+    font-size: 23px;&#13;
+}&#13;
+&#13;
+.dts-review-queue h1 .fa,&#13;
+.dts-review-queue h2 .fa,&#13;
+.dts-review-queue h3 .fa {&#13;
+    color: var(--rq-cyan);&#13;
+    margin-right: 8px;&#13;
+}&#13;
+&#13;
+/* =========================================&#13;
+   TABLE CONTAINER&#13;
+   ========================================= */&#13;
+&#13;
+.dts-review-queue table {&#13;
+    width: 100%;&#13;
+    border-collapse: separate;&#13;
+    border-spacing: 0 4px;&#13;
+    table-layout: auto;&#13;
+    margin-bottom: 0;&#13;
+&#13;
+    background: transparent !important;&#13;
+    color: var(--rq-text) !important;&#13;
+}&#13;
+&#13;
+/* =========================================&#13;
+   TABLE HEADINGS&#13;
+   ========================================= */&#13;
+&#13;
+.dts-review-queue table thead th {&#13;
+    padding: 14px 12px;&#13;
+&#13;
+    color: var(--rq-muted) !important;&#13;
+    background: #081429 !important;&#13;
+&#13;
+    border: none !important;&#13;
+    border-bottom: 1px solid var(--rq-border) !important;&#13;
+&#13;
+    font-size: 12px;&#13;
+    font-weight: 800;&#13;
+    text-align: left;&#13;
+    vertical-align: middle;&#13;
+    white-space: nowrap;&#13;
+}&#13;
+&#13;
+/* =========================================&#13;
+   TABLE ROWS&#13;
+   ========================================= */&#13;
+&#13;
+.dts-review-queue table tbody tr {&#13;
+    cursor: pointer;&#13;
+    transition: background-color 0.2s ease;&#13;
+}&#13;
+&#13;
+/* Normal table cells */&#13;
+.dts-review-queue table tbody td {&#13;
+    padding: 14px 12px;&#13;
+&#13;
+    color: var(--rq-text) !important;&#13;
+    background: var(--rq-panel) !important;&#13;
+&#13;
+    border-top: 1px solid var(--rq-border) !important;&#13;
+    border-bottom: 1px solid var(--rq-border) !important;&#13;
+    border-left: none !important;&#13;
+    border-right: none !important;&#13;
+&#13;
+    text-align: left;&#13;
+    vertical-align: middle;&#13;
+    font-size: 14px;&#13;
+}&#13;
+&#13;
+/* Alternating row colors */&#13;
+.dts-review-queue table tbody tr:nth-child(even) td {&#13;
+    background: #10213a !important;&#13;
+}&#13;
+&#13;
+/* Rounded corners for each row */&#13;
+.dts-review-queue table tbody td:first-child {&#13;
+    border-left: 1px solid var(--rq-border) !important;&#13;
+    border-radius: 2px 0 0 2px;&#13;
+}&#13;
+&#13;
+.dts-review-queue table tbody td:last-child {&#13;
+    border-right: 1px solid var(--rq-border) !important;&#13;
+    border-radius: 0 2px 2px 0;&#13;
+}&#13;
+&#13;
+/* Hover effect */&#13;
+.dts-review-queue table tbody tr:hover td {&#13;
+    background: #163653 !important;&#13;
+    color: #ffffff !important;&#13;
+}&#13;
+&#13;
+/* =========================================&#13;
+   TABLE LINKS&#13;
+   ========================================= */&#13;
+&#13;
+.dts-review-queue table tbody td a {&#13;
+    color: var(--rq-cyan) !important;&#13;
+    text-decoration: none;&#13;
+}&#13;
+&#13;
+.dts-review-queue table tbody td a:hover {&#13;
+    color: #ffffff !important;&#13;
+    text-decoration: underline;&#13;
+}&#13;
+&#13;
+/* =========================================&#13;
+   STATUS BADGES&#13;
+   ========================================= */&#13;
+&#13;
+.dts-review-queue .label,&#13;
+.dts-review-queue .badge {&#13;
+    display: inline-block;&#13;
+    padding: 5px 9px;&#13;
+&#13;
+    border: none !important;&#13;
+    border-radius: 2px;&#13;
+&#13;
+    font-size: 12px;&#13;
+    font-weight: 700;&#13;
+    line-height: 1.3;&#13;
+    white-space: nowrap;&#13;
+}&#13;
+&#13;
+/* Submitted - Green */&#13;
+.dts-review-queue .label-info,&#13;
+.dts-review-queue .badge-info {&#13;
+    background-color: #28a745 !important;&#13;
+    border-color: #28a745 !important;&#13;
+    color: #ffffff !important;&#13;
+}&#13;
+&#13;
+/* In Review - Orange */&#13;
+.dts-review-queue .label-warning,&#13;
+.dts-review-queue .badge-warning {&#13;
+    background-color: #ff9800 !important;&#13;
+    border-color: #ff9800 !important;&#13;
+    color: #111827 !important;&#13;
+}&#13;
+&#13;
+/* Default status */&#13;
+.dts-review-queue .label-default,&#13;
+.dts-review-queue .badge-default {&#13;
+    background-color: #536579 !important;&#13;
+    color: #ffffff !important;&#13;
+}&#13;
+&#13;
+/* Success status */&#13;
+.dts-review-queue .label-success,&#13;
+.dts-review-queue .badge-success {&#13;
+    background-color: #28a745 !important;&#13;
+    color: #ffffff !important;&#13;
+}&#13;
+&#13;
+/* =========================================&#13;
+   PAGINATION&#13;
+   ========================================= */&#13;
+&#13;
+.dts-review-queue .dts-pagination {&#13;
+    display: flex;&#13;
+    justify-content: center;&#13;
+    align-items: center;&#13;
+    flex-wrap: wrap;&#13;
+    gap: 16px;&#13;
+&#13;
+    width: 100%;&#13;
+    margin-top: 24px;&#13;
+    padding: 12px 0;&#13;
+&#13;
+    position: absolute;&#13;
+    left: 0;&#13;
+    bottom: 0;&#13;
+&#13;
+    box-sizing: border-box;&#13;
+    z-index: 1;&#13;
+}&#13;
+&#13;
+/* Pagination buttons */&#13;
+.dts-review-queue .dts-pagination button {&#13;
+    display: inline-flex;&#13;
+    justify-content: center;&#13;
+    align-items: center;&#13;
+    gap: 6px;&#13;
+&#13;
+    min-height: 44px;&#13;
+    padding: 10px 16px;&#13;
+&#13;
+    background: #10243e !important;&#13;
+    color: var(--rq-cyan) !important;&#13;
+&#13;
+    border: 1px solid #245078 !important;&#13;
+    border-radius: 2px;&#13;
+&#13;
+    font-size: 14px;&#13;
+    cursor: pointer;&#13;
+    white-space: nowrap;&#13;
+&#13;
+    transition: all 0.2s ease;&#13;
+}&#13;
+&#13;
+/* Pagination hover */&#13;
+.dts-review-queue .dts-pagination button:not(:disabled):hover {&#13;
+    background: var(--rq-cyan) !important;&#13;
+    color: #071226 !important;&#13;
+    border-color: var(--rq-cyan) !important;&#13;
+}&#13;
+&#13;
+/* Disabled buttons */&#13;
+.dts-review-queue .dts-pagination button:disabled {&#13;
+    opacity: 0.45;&#13;
+    cursor: not-allowed;&#13;
+}&#13;
+&#13;
+/* Page count */&#13;
+.dts-review-queue .dts-page-count {&#13;
+    color: #ffffff !important;&#13;
+    font-weight: 700;&#13;
+    white-space: nowrap;&#13;
+    text-align: center;&#13;
+    min-width: 48px;&#13;
+}&#13;
+&#13;
+/* =========================================&#13;
+   EMPTY QUEUE&#13;
+   ========================================= */&#13;
+&#13;
+.dts-review-queue .text-center {&#13;
+    color: var(--rq-muted);&#13;
+    text-align: center;&#13;
+}&#13;
+&#13;
+/* =========================================&#13;
+   RESPONSIVE LAYOUT&#13;
+   ========================================= */&#13;
+&#13;
+@media (max-width: 768px) {&#13;
+    .dts-review-queue {&#13;
+        width: calc(100% - 20px);&#13;
+        min-height: calc(100vh - 200px);&#13;
+        margin: 15px auto;&#13;
+        padding: 18px 14px 90px;&#13;
+        border-radius: 2px;&#13;
+    }&#13;
+&#13;
+    .dts-review-queue table {&#13;
+        display: block;&#13;
+        overflow-x: auto;&#13;
+        min-width: 0;&#13;
+    }&#13;
+&#13;
+    .dts-review-queue .dts-pagination {&#13;
+        gap: 8px;&#13;
+    }&#13;
+&#13;
+    .dts-review-queue .dts-pagination button {&#13;
+        min-height: 40px;&#13;
+        padding: 8px 12px;&#13;
+    }&#13;
+}&#13;
+&#13;
+@media (max-width: 480px) {&#13;
+    .dts-review-queue {&#13;
+        padding-left: 10px;&#13;
+        padding-right: 10px;&#13;
+    }&#13;
+&#13;
+    .dts-review-queue .dts-pagination {&#13;
+        gap: 6px;&#13;
+    }&#13;
+&#13;
+    .dts-review-queue h3 {&#13;
+        font-size: 20px;&#13;
+    }&#13;
+}</css>
         <data_table>sp_instance</data_table>
         <demo_data/>
         <description/>
@@ -24,14 +392,29 @@
         <name>DTS Review Queue</name>
         <option_schema/>
         <public>false</public>
-        <roles/>
+        <roles>x_drtes_dts_tale_0.reviewer</roles>
         <script><![CDATA[(function() {
+
     var svc = new x_drtes_dts_tale_0.DtsPortalService();
-    data.queue = svc.getReviewQueue();
-    var STATE_CLASS = { '30': 'label-info', '40': 'label-warning' };
+
+    // Retrieve review queue records
+    data.queue = svc.getReviewQueue() || [];
+
+    // Map state values to badge classes
+    var STATE_CLASS = {
+        '30': 'label-info',
+        '40': 'label-warning'
+    };
+
+    // Assign CSS classes to each record
     for (var i = 0; i < data.queue.length; i++) {
-        data.queue[i].stateClass = STATE_CLASS[data.queue[i].state_val] || 'label-default';
+
+        data.queue[i].stateClass =
+            STATE_CLASS[String(data.queue[i].state_val)] ||
+            'label-default';
+
     }
+
 })();
 ]]></script>
         <servicenow>false</servicenow>
@@ -39,33 +422,167 @@
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-10-05 20:28:25</sys_created_on>
         <sys_id>1c376ca241664e80bd27960dc46413ab</sys_id>
-        <sys_mod_count>1</sys_mod_count>
+        <sys_mod_count>26</sys_mod_count>
         <sys_name>DTS Review Queue</sys_name>
         <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
         <sys_policy/>
         <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
         <sys_update_name>sp_widget_1c376ca241664e80bd27960dc46413ab</sys_update_name>
-        <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-10-12 13:37:35</sys_updated_on>
+        <sys_updated_by>udayavpsb@druthion.com</sys_updated_by>
+        <sys_updated_on>2026-11-27 08:17:59</sys_updated_on>
         <template><![CDATA[<div class="dts-review-queue">
-  <h3><i class="fa fa-clipboard"></i> Review Queue</h3>
-  <div ng-if="!c.data.queue.length" class="text-center text-muted" style="padding:30px 0">
-    <i class="fa fa-inbox fa-2x"></i><p class="m-t-sm">No items awaiting review.</p>
+
+  <!-- Review Queue Main Container -->
+  <div class="review-queue-panel">
+
+    <!-- Header -->
+    <div class="review-queue-header">
+
+      <h3>
+        <i class="fa fa-clipboard" aria-hidden="true"></i>
+        Review Queue
+      </h3>
+
+      <div class="review-queue-count"
+           ng-if="c.data.queue.length">
+        <i class="fa fa-list-alt" aria-hidden="true"></i>
+        {{c.data.queue.length}} Reviews
+      </div>
+
+    </div>
+
+
+    <!-- Empty State -->
+    <div ng-if="!c.data.queue.length"
+         class="text-center dts-empty-state">
+
+      <i class="fa fa-inbox fa-2x" aria-hidden="true"></i>
+
+      <h4>No Reviews Available</h4>
+
+      <p>No items are currently awaiting review.</p>
+
+    </div>
+
+
+    <!-- Review Queue Table Container -->
+    <div class="review-queue-table-wrap"
+         ng-if="c.data.queue.length">
+
+      <table class="table table-hover review-queue-table">
+
+        <!-- Table Headings -->
+        <thead>
+          <tr>
+            <th>Number</th>
+            <th>Description</th>
+            <th>Challenge</th>
+            <th>Participant</th>
+            <th>State</th>
+            <th>Reviewer</th>
+          </tr>
+        </thead>
+
+
+        <!-- Review Records -->
+        <tbody>
+
+          <tr ng-repeat="q in c.getPageItems() track by q.sys_id"
+              ng-click="c.viewAssignment(q.sys_id)"
+              class="dts-review-row">
+
+            <!-- Number -->
+            <td class="review-number">
+              {{q.number}}
+            </td>
+
+            <!-- Description -->
+            <td class="review-description">
+              {{q.short_description}}
+            </td>
+
+            <!-- Challenge -->
+            <td>
+              {{q.challenge}}
+            </td>
+
+            <!-- Participant -->
+            <td>
+              {{q.participant}}
+            </td>
+
+            <!-- State -->
+            <td>
+              <span class="label review-status"
+                    ng-class="q.stateClass">
+                {{q.state}}
+              </span>
+            </td>
+
+            <!-- Reviewer -->
+            <td>
+              <span ng-if="q.reviewer">
+                {{q.reviewer}}
+              </span>
+
+              <span ng-if="!q.reviewer"
+                    class="unclaimed-reviewer">
+                <i class="fa fa-user-plus"
+                   aria-hidden="true"></i>
+                Unclaimed
+              </span>
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+
+    <!-- Pagination -->
+    <div class="dts-pagination"
+         ng-if="c.data.queue.length">
+
+      <!-- Previous -->
+      <button type="button"
+              ng-click="c.previousPage()"
+              ng-disabled="c.currentPage === 1">
+
+        <i class="fa fa-chevron-left"
+           aria-hidden="true"></i>
+
+        Previous
+
+      </button>
+
+
+      <!-- Page Count -->
+      <span class="dts-page-count">
+
+        Page {{c.currentPage}} of {{c.totalPages()}}
+
+      </span>
+
+
+      <!-- Next -->
+      <button type="button"
+              ng-click="c.nextPage()"
+              ng-disabled="c.currentPage >= c.totalPages()">
+
+        Next
+
+        <i class="fa fa-chevron-right"
+           aria-hidden="true"></i>
+
+      </button>
+
+    </div>
+
   </div>
-  <table class="table table-hover" ng-if="c.data.queue.length">
-    <thead><tr><th>Number</th><th>Description</th><th>Challenge</th><th>Participant</th><th>State</th><th>Reviewer</th></tr></thead>
-    <tbody>
-      <tr ng-repeat="q in c.data.queue track by q.sys_id" ng-click="c.viewAssignment(q.sys_id)" style="cursor:pointer">
-        <td>{{q.number}}</td>
-        <td>{{q.short_description}}</td>
-        <td>{{q.challenge}}</td>
-        <td>{{q.participant}}</td>
-        <td><span class="label" ng-class="q.stateClass">{{q.state}}</span></td>
-        <td>{{q.reviewer || 'Unclaimed'}}</td>
-      </tr>
-    </tbody>
-  </table>
-</div>
-]]></template>
+
+</div>]]></template>
     </sp_widget>
 </record_update>

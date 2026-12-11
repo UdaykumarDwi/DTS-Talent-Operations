@@ -1,0 +1,509 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function() {
+    var c = this;
+
+    // Initialize search and filters.
+    c.q = '';
+    c.level = '';
+    c.cats = [];
+    c.hideDone = false;
+
+    // Options for the existing difficulty buttons.
+    c.levels = [
+        { v: '', l: 'All' },
+        { v: 'easy', l: 'Easy' },
+        { v: 'medium', l: 'Medium' },
+        { v: 'hard', l: 'Hard' }
+    ];
+
+    // Select or deselect a category in the checkbox dropdown.
+    c.toggleCategory = function(cat) {
+        var index = c.cats.indexOf(cat);
+
+        if (index === -1) {
+            c.cats.push(cat);
+        } else {
+            c.cats.splice(index, 1);
+        }
+    };
+
+    // Show challenges matching all active filters.
+    c.match = function(q) {
+        if (!q) {
+            return false;
+        }
+
+        // Hide cleared challenges when checked.
+        if (c.hideDone && q.status === 'done') {
+            return false;
+        }
+
+        // Match the selected difficulty.
+        if (c.level && q.difficulty !== c.level) {
+            return false;
+        }
+
+        // Match any selected category; no selection shows all.
+        if (c.cats.length && c.cats.indexOf(q.category) === -1) {
+            return false;
+        }
+
+        // Search by challenge title or code.
+        var search = (c.q || '').toLowerCase().trim();
+        var searchableText = (
+            (q.title || '') + ' ' + (q.code || '')
+        ).toLowerCase();
+
+        if (search && searchableText.indexOf(search) === -1) {
+            return false;
+        }
+
+        return true;
+    };
+
+    // Preserve your existing technical text formatting.
+    c.formatTechnicalText = function(text) {
+        if (!text || typeof text !== 'string') {
+            return text || '';
+        }
+
+        return text
+            .replace(/\bsql\b/gi, 'SQL')
+            .replace(/\bsla\b/gi, 'SLA')
+            .replace(/\bci\s*\/\s*cd\b/gi, 'CI/CD')
+            .replace(/\bapi\b/gi, 'API')
+            .replace(/\bhtml\b/gi, 'HTML')
+            .replace(/\bcss\b/gi, 'CSS')
+            .replace(/\bjavascript\b/gi, 'JavaScript')
+            .replace(/\baws\b/gi, 'AWS')
+            .replace(/\bai\b/gi, 'AI')
+            .replace(/\bml\b/gi, 'ML')
+            .replace(/\bui\b/gi, 'UI')
+            .replace(/\burl\b/gi, 'URL')
+            .replace(/\bjson\b/gi, 'JSON')
+            .replace(/\bxml\b/gi, 'XML')
+            .replace(/\brest\s*api\b/gi, 'REST API')
+            .replace(/\bservicenow\b/gi, 'ServiceNow');
+    };
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.qb { --bg:#0a1628; --card:#0f1f3a; --card2:#142849; --line:#1e3a5f; --ink:#e6efff; --quiet:#9db1d1; --cyan:#29b6f6; --green:#4ade80; --amber:#fbbf24; --red:#ff6b6b; --mag:#81d4fa;&#13;
+  max-width:1280px; margin:0 auto; padding:32px 24px 48px; color:var(--ink); font-family:'Rajdhani','Segoe UI',Arial,sans-serif; }&#13;
+.qb-hero { display:flex; justify-content:space-between; align-items:flex-end; gap:24px; flex-wrap:wrap; margin-bottom:24px; }&#13;
+.qb-kicker { color:var(--mag); font-size:13px; font-weight:700; letter-spacing:2px; }&#13;
+.qb-hero h1 { font-size:34px; font-weight:700; margin:4px 0 6px; color:var(--ink); }&#13;
+.qb-hero p { font-size:16px; color:var(--quiet); margin:0; }&#13;
+.qb-legend { display:flex; align-items:center; gap:8px; font-size:14px; color:var(--quiet); flex-wrap:wrap; }&#13;
+.qb-dot { width:10px; height:10px; border-radius:50%; display:inline-block; margin-left:10px; }&#13;
+.qb-dot.open { background:var(--cyan); } .qb-dot.active { background:var(--amber); } .qb-dot.review { background:var(--mag); } .qb-dot.done { background:var(--green); }&#13;
+.qb-filters { display:flex; gap:12px; align-items:center; flex-wrap:wrap; background:var(--card); border:1px solid var(--line); border-radius:2px; padding:14px 16px; margin-bottom:24px; }&#13;
+.qb-search { position:relative; flex:1; min-width:220px; }&#13;
+.qb-search-ico { position:absolute; left:12px; top:50%; transform:translateY(-50%) rotate(-45deg); color:var(--quiet); font-size:16px; }&#13;
+.qb-search input { width:100%; height:42px; background:var(--bg); border:1px solid var(--line); border-radius:2px; color:var(--ink); font-size:16px; padding:0 12px 0 36px; }&#13;
+.qb-search input:focus, .qb-filters select:focus { outline:none; border-color:var(--cyan); }&#13;
+.qb-chips { display:flex; gap:6px; }&#13;
+.qb-chips button { height:42px; padding:0 16px; border-radius:2px; border:1px solid var(--line); background:var(--bg); color:var(--quiet); font-size:15px; font-weight:600; cursor:pointer; }&#13;
+.qb-chips button.on { border-color:var(--cyan); color:var(--cyan); background:rgba(41,182,246,.08); }&#13;
+.qb-filters select { height:42px; background:var(--bg); border:1px solid var(--line); border-radius:2px; color:var(--ink); font-size:15px; padding:0 12px; }&#13;
+.qb-toggle { display:flex; align-items:center; gap:8px; color:var(--quiet); font-size:15px; margin:0; cursor:pointer; font-weight:500; }&#13;
+.qb-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(320px, 1fr)); gap:20px; }&#13;
+.qb-card { display:flex; flex-direction:column; gap:12px; min-height:230px; padding:20px; background:linear-gradient(180deg, var(--card2), var(--card)); border:1px solid var(--line);&#13;
+  border-top:3px solid var(--cyan); border-radius:2px; color:var(--ink); text-decoration:none; transition:transform .15s, border-color .15s, box-shadow .15s; }&#13;
+.qb-card:hover, .qb-card:focus { transform:translateY(-3px); border-color:var(--cyan); box-shadow:0 10px 28px rgba(41,182,246,.12); color:var(--ink); text-decoration:none; outline:none; }&#13;
+.qb-card.st-active { border-top-color:var(--amber); } .qb-card.st-review { border-top-color:var(--mag); } .qb-card.st-done { border-top-color:var(--green); opacity:.85; }&#13;
+.qb-top { display:flex; justify-content:space-between; align-items:center; }&#13;
+.qb-code { font-family:Consolas,monospace; font-size:13px; color:var(--quiet); background:var(--bg); border:1px solid var(--line); border-radius:2px; padding:3px 8px; }&#13;
+.qb-status { font-size:13px; font-weight:700; letter-spacing:.5px; text-transform:uppercase; color:var(--cyan); }&#13;
+.st-active .qb-status { color:var(--amber); } .st-review .qb-status { color:var(--mag); } .st-done .qb-status { color:var(--green); }&#13;
+.qb-title { font-size:21px; font-weight:700; line-height:1.25; margin:0; color:var(--ink); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }&#13;
+.qb-sum { font-size:15px; line-height:1.45; color:var(--quiet); margin:0; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }&#13;
+.qb-tags { display:flex; gap:8px; flex-wrap:wrap; }&#13;
+.qb-diff, .qb-tag { font-size:13px; font-weight:600; padding:4px 10px; border-radius:2px; border:1px solid var(--line); color:var(--quiet); text-transform:none; }&#13;
+.qb-diff.easy { color:var(--green); border-color:rgba(74,222,128,.4); } .qb-diff.medium { color:var(--amber); border-color:rgba(251,191,36,.4); } .qb-diff.hard { color:var(--red); border-color:rgba(248,113,113,.4); }&#13;
+.qb-tag.demo { color:var(--mag); border-color:rgba(129,212,250,.4); }&#13;
+.qb-foot { margin-top:auto; display:flex; align-items:center; gap:16px; padding-top:12px; border-top:1px solid var(--line); }&#13;
+.qb-xp { font-size:15px; color:var(--quiet); } .qb-xp b { font-size:24px; color:var(--cyan); font-weight:700; }&#13;
+.qb-pass { font-size:14px; color:var(--quiet); }&#13;
+.qb-go { margin-left:auto; font-size:15px; font-weight:700; color:var(--cyan); }&#13;
+.qb-empty { text-align:center; color:var(--quiet); font-size:17px; padding:48px; border:1px dashed var(--line); border-radius:2px; }&#13;
+@media (max-width: 640px) { .qb { padding:20px 16px 32px; } .qb-hero h1 { font-size:26px; } .qb-grid { grid-template-columns:1fr; } .qb-chips { width:100%; } .qb-chips button { flex:1; padding:0 8px; } }&#13;
+/* Keep the category dropdown compact like the original filter. */&#13;
+.qb .qb-category-menu {&#13;
+  position: relative;&#13;
+  width: 175px;&#13;
+  flex-shrink: 0;&#13;
+  font-size: 15px;&#13;
+}&#13;
+&#13;
+/* Closed dropdown appearance. */&#13;
+.qb .qb-category-menu summary {&#13;
+  position: relative;&#13;
+  display: block;&#13;
+  box-sizing: border-box;&#13;
+  height: 42px;&#13;
+  line-height: 40px;&#13;
+  padding: 0 30px 0 12px;&#13;
+  background: var(--bg);&#13;
+  border: 1px solid var(--line);&#13;
+  border-radius: 2px;&#13;
+  color: var(--ink);&#13;
+  cursor: pointer;&#13;
+  list-style: none;&#13;
+  white-space: nowrap;&#13;
+  overflow: hidden;&#13;
+  text-overflow: ellipsis;&#13;
+}&#13;
+&#13;
+/* Replace the browser marker with a dropdown arrow. */&#13;
+.qb .qb-category-menu summary::-webkit-details-marker {&#13;
+  display: none;&#13;
+}&#13;
+&#13;
+.qb .qb-category-menu summary::after {&#13;
+  content: '\25BE';&#13;
+  position: absolute;&#13;
+  right: 12px;&#13;
+  top: 0;&#13;
+}&#13;
+&#13;
+/* Highlight the dropdown when opened or focused. */&#13;
+.qb .qb-category-menu[open] summary,&#13;
+.qb .qb-category-menu summary:focus-visible {&#13;
+  outline: 2px solid var(--cyan);&#13;
+  outline-offset: 2px;&#13;
+}&#13;
+&#13;
+/* Display options over the page without moving the cards. */&#13;
+.qb .qb-category-options {&#13;
+  position: absolute;&#13;
+  top: calc(100% + 6px);&#13;
+  left: 0;&#13;
+  z-index: 100;&#13;
+  width: 220px;&#13;
+  max-height: 260px;&#13;
+  overflow-y: auto;&#13;
+  padding: 8px;&#13;
+  background: var(--bg);&#13;
+  border: 1px solid var(--line);&#13;
+  border-radius: 2px;&#13;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .3);&#13;
+}&#13;
+&#13;
+/* Category checkbox rows. */&#13;
+.qb .qb-category-options label {&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+  gap: 8px;&#13;
+  margin: 0;&#13;
+  padding: 8px;&#13;
+  color: var(--ink);&#13;
+  font-size: 15px;&#13;
+  font-weight: 400;&#13;
+  cursor: pointer;&#13;
+}&#13;
+&#13;
+.qb .qb-category-options label:hover {&#13;
+  background: var(--card2);&#13;
+}&#13;
+&#13;
+.qb .qb-category-options input[type="checkbox"] {&#13;
+  width: 16px;&#13;
+  height: 16px;&#13;
+  margin: 0;&#13;
+  flex-shrink: 0;&#13;
+  accent-color: var(--cyan);&#13;
+}&#13;
+&#13;
+/* Reset categories button inside the dropdown. */&#13;
+.qb .qb-category-options button {&#13;
+  display: block;&#13;
+  width: 100%;&#13;
+  padding: 8px;&#13;
+  background: transparent;&#13;
+  border: 0;&#13;
+  color: var(--cyan);&#13;
+  font: inherit;&#13;
+  text-align: left;&#13;
+  cursor: pointer;&#13;
+}&#13;
+
+/* DTS-LEVELS */
+.qb-lvl { grid-column: 1 / -1; margin: 22px 0 0; padding-bottom: 8px; border-bottom: 1px solid #1e3a5f; color: #29b6f6; font-size: 14px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+.qb-lvl:first-child { margin-top: 0; }
+.qb-lvltag { color: #29b6f6 !important; border-color: rgba(41,182,246,.45) !important; }
+</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>x_drtes_dts_tale_0_quest_board</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>DTS Quest Board</name>
+        <option_schema/>
+        <public>false</public>
+        <roles>x_drtes_dts_tale_0.user</roles>
+        <script><![CDATA[(function () {
+  /* DTS Quest Board - published, active challenges the user can read (GlideRecordSecure),
+     plus the user's own status per challenge (from their assignments). */
+  var T = 'x_drtes_dts_tale_0_';
+  function n(v) { return parseInt(v, 10) || 0; }
+  function text(v) { return String(v || '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim(); }
+
+  // my status per challenge
+  var mine = {};
+  var p = new GlideRecordSecure(T + 'prof'); p.addQuery('user', gs.getUserID()); p.query();
+  if (p.next()) {
+    var a = new GlideRecordSecure(T + 'asgn'); a.addQuery('participant_profile', p.getUniqueValue()); a.orderBy('sys_created_on'); a.query();
+    while (a.next()) {
+      var s = a.getValue('state'), k = a.getValue('challenge');
+      var st = s == '60' ? 'done' : (s == '70' ? 'closed' : (s == '30' || s == '40' ? 'review' : 'active'));
+      if (!mine[k] || st != 'closed') mine[k] = { status: st, id: a.getUniqueValue() };
+    }
+  }
+
+  data.items = []; data.categories = []; var cats = {};
+  var c = new GlideRecordSecure(T + 'challenge');
+  c.addQuery('state', 'published'); c.addQuery('active', true);
+  c.orderBy('code'); c.query();
+  while (c.next()) {
+    var title = c.getValue('title') || c.getValue('short_description') || c.getValue('code') || 'Untitled challenge';
+    var cat = c.getDisplayValue('category') || '';
+    if (cat && !cats[cat]) { cats[cat] = true; data.categories.push(cat); }
+    var m = mine[c.getUniqueValue()] || {};
+    var desc = text(c.getValue('acceptance_criteria') || c.getValue('description'));
+    data.items.push({
+      id: c.getUniqueValue(),
+      code: c.getValue('code') || '',
+      title: title,
+      xp: n(c.getValue('base_xp')),
+      pass: n(c.getValue('pass_score')),
+      difficulty: (c.getValue('difficulty') || '').toLowerCase(),
+      difficultyLabel: c.getDisplayValue('difficulty') || '',
+      category: cat,
+      demo: c.getValue('demo_required') == '1',
+      summary: desc.length > 140 ? desc.substring(0, 137) + '...' : desc,
+      status: m.status || 'open',
+      assignment: m.id || ''
+    });
+  }
+  data.categories.sort();
+  data.total = data.items.length;
+
+  // DTS-LEVELS: level of each challenge (Challenge Track; the user's primary track first), sorted by level
+  (function () {
+    if (!data.items || !data.items.length) return;
+    var P = 'x_drtes_dts_tale_0_', prim = '', lv = {};
+    function num(v) { return parseInt(String(v || '').replace(/[^0-9]/g, ''), 10) || 0; }
+    var pp = new GlideRecordSecure(P + 'prof'); pp.addQuery('user', gs.getUserID()); pp.query(); if (pp.next()) prim = pp.getValue('primary_track') || '';
+    var ct = new GlideRecordSecure(P + 'chall_trk'); ct.query();
+    while (ct.next()) {
+      var k = ct.getValue('challenge'), l = num(ct.getValue('level')), s = num(ct.getValue('sequence'));
+      if (!l && !ct.track.nil()) l = num(ct.track.track_level);
+      if (!l) continue;
+      var my = !!prim && ct.getValue('track') == prim, c0 = lv[k];
+      if (!c0 || (my && !c0.my) || (my == c0.my && l < c0.l)) lv[k] = { l: l, s: s, my: my };
+    }
+    data.items.forEach(function (q) { var x = lv[q.id]; q.level = x ? x.l : 0; q.seq = x ? x.s : 0; });
+    var dr = function (x) { var d = String(x.difficulty || x.difficultyLabel || '').toLowerCase(); return d == 'easy' ? 1 : d == 'medium' ? 2 : d == 'hard' ? 3 : 4; };  // DTS-DIFF-ORDER
+    data.items.sort(function (a, b) { return ((a.level || 99) - (b.level || 99)) || (dr(a) - dr(b)) || (a.seq - b.seq) || String(a.code).localeCompare(String(b.code)); });
+  })();
+})();
+]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>udayavpsb@druthion.com</sys_created_by>
+        <sys_created_on>2026-10-22 13:23:39</sys_created_on>
+        <sys_id>b21ab85eeb085750021bf0840bd0cd66</sys_id>
+        <sys_mod_count>15</sys_mod_count>
+        <sys_name>DTS Quest Board</sys_name>
+        <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
+        <sys_update_name>sp_widget_b21ab85eeb085750021bf0840bd0cd66</sys_update_name>
+        <sys_updated_by>udayavpsb@druthion.com</sys_updated_by>
+        <sys_updated_on>2026-11-27 08:18:02</sys_updated_on>
+        <template><![CDATA[```html
+<div class="qb">
+
+  <!-- Quest Board Header -->
+  <div class="qb-hero">
+    <div>
+      <div class="qb-kicker">QUEST BOARD</div>
+
+      <h1>Choose Your Next Quest</h1>
+
+      <p>
+        {{data.total}} published challenges.
+        Finish them to earn XP and unlock verified skills.
+      </p>
+    </div>
+
+    <!-- Status Legend -->
+    <div class="qb-legend">
+      <span class="qb-dot open"></span> Available
+      <span class="qb-dot active"></span> In progress
+      <span class="qb-dot review"></span> In review
+      <span class="qb-dot done"></span> Cleared
+    </div>
+  </div>
+
+  <!-- Search and Filters -->
+  <div class="qb-filters">
+
+    <div class="qb-search">
+      <span class="qb-search-ico">&#9906;</span>
+
+      <input
+        type="text"
+        ng-model="c.q"
+        placeholder="Search by name or code"
+        aria-label="Search challenges">
+    </div>
+
+    <!-- Difficulty Filter -->
+    <div class="qb-chips" role="group" aria-label="Difficulty">
+
+      <button
+        type="button"
+        ng-repeat="d in c.levels"
+        ng-class="{on: c.level == d.v}"
+        ng-click="c.level = d.v">
+        {{d.l}}
+      </button>
+
+    </div>
+
+   <!-- Category Filter: allow multiple selections -->
+   <details class="qb-category-menu" ng-if="data.categories.length">
+  <summary>
+    {{c.cats.length ? c.cats.join(', ') : 'All Categories'}}
+  </summary>
+
+  <div class="qb-category-options">
+    <button type="button" ng-click="c.cats = []">
+      All categories
+    </button>
+
+    <label ng-repeat="cat in data.categories">
+      <input
+        type="checkbox"
+        ng-checked="c.cats.indexOf(cat) !== -1"
+        ng-click="c.toggleCategory(cat)">
+      {{cat}}
+    </label>
+  </div>
+</details>
+    <!-- Hide Cleared Challenges -->
+    <label class="qb-toggle">
+      <input type="checkbox" ng-model="c.hideDone">
+      Hide cleared
+    </label>
+
+  </div>
+
+  <!-- Challenge Cards -->
+  <div class="qb-grid">
+
+    <div class="qb-lvl" ng-repeat-start="q in (shown = (data.items | filter: c.match))" ng-if="$first || shown[$index - 1].level != q.level">{{q.level ? 'Level ' + q.level : 'Other quests'}}</div>
+    <a
+      class="qb-card"
+      ng-repeat-end
+      ng-href="?id=x_drtes_dts_tale_0_challenge&sys_id={{q.id}}"
+      ng-class="'st-' + q.status">
+
+      <!-- Challenge Code and Status -->
+      <div class="qb-top">
+
+        <span class="qb-code">
+          {{q.code}}
+        </span>
+
+        <span class="qb-status" ng-switch="q.status">
+
+          <span ng-switch-when="done">
+            &#10003; Cleared
+          </span>
+
+          <span ng-switch-when="review">
+            In review
+          </span>
+
+          <span ng-switch-when="active">
+            In progress
+          </span>
+
+          <span ng-switch-default>
+            Available
+          </span>
+
+        </span>
+
+      </div>
+
+      <!-- Challenge Title -->
+      <h2 class="qb-title">
+        {{c.formatTechnicalText(q.title)}}
+      </h2>
+
+      <!-- Challenge Description -->
+      <p class="qb-sum" ng-if="q.summary">
+        {{c.formatTechnicalText(q.summary)}}
+      </p>
+
+      <!-- Challenge Tags -->
+      <div class="qb-tags">
+
+        <span
+          class="qb-diff"
+          ng-class="q.difficulty"
+          ng-if="q.difficultyLabel">
+          {{q.difficultyLabel}}
+        </span>
+
+        <span class="qb-tag qb-lvltag" ng-if="q.level">Level {{q.level}}</span>
+        <span class="qb-tag" ng-if="q.category">
+          {{c.formatTechnicalText(q.category)}}
+        </span>
+
+        <span class="qb-tag demo" ng-if="q.demo">
+          &#9655; Demo
+        </span>
+
+      </div>
+
+      <!-- XP and Navigation -->
+      <div class="qb-foot">
+
+        <div class="qb-xp">
+          <b>+{{q.xp}}</b> XP
+        </div>
+
+        <div class="qb-pass" ng-if="q.pass">
+          Pass {{q.pass}}%
+        </div>
+
+        <span class="qb-go">
+          View quest &#8594;
+        </span>
+
+      </div>
+
+    </a>
+
+  </div>
+
+  <!-- Empty Results Message -->
+  <div class="qb-empty" ng-if="!shown.length">
+    No quests match your filters.
+  </div>
+
+</div>
+```
+]]></template>
+    </sp_widget>
+</record_update>

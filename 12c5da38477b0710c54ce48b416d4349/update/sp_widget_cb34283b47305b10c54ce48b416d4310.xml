@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function () {
+  /* DTS Sign Up - form state and submit. The password is only sent once, over HTTPS, and cleared afterwards. */
+  var c = this;
+  c.f = { first: '', last: '', email: '', password: '', password2: '', type: '', track: '', manager_email: '', agree: false, website: '' };
+  c.busy = false;
+  c.submit = function () {
+    c.busy = true; c.data.msg = '';
+    c.server.get({ action: 'signup', form: c.f }).then(function (r) {
+      c.data = r.data; c.busy = false;
+      c.f.password = ''; c.f.password2 = '';
+    }, function () { c.busy = false; c.data.msg = 'Something went wrong - try again.'; });
+  };
+};
+]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.su { --bg:#0a1628; --card:#0f1f3a; --line:#1e3a5f; --ink:#e6efff; --quiet:#9db1d1; --cyan:#29b6f6; --green:#4ade80; --red:#ff6b6b; --mag:#81d4fa;&#13;
+  max-width:1100px; margin:0 auto; padding:48px 24px; display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center; color:var(--ink); font-family:'Rajdhani','Segoe UI',Arial,sans-serif; }&#13;
+.su-kicker { color:var(--mag); font-size:13px; font-weight:700; letter-spacing:2px; }&#13;
+.su-pitch h1 { font-size:42px; font-weight:700; line-height:1.1; margin:10px 0 20px; color:var(--ink); }&#13;
+.su-pitch ul { list-style:none; padding:0; margin:0; }&#13;
+.su-pitch li { font-size:18px; color:var(--quiet); padding:8px 0 8px 30px; position:relative; }&#13;
+.su-pitch li::before { content:'\25B8'; position:absolute; left:6px; color:var(--cyan); }&#13;
+.su-pitch li b { color:var(--ink); }&#13;
+.su-card { background:var(--card); border:1px solid var(--line); border-top:3px solid var(--cyan); border-radius:2px; padding:28px; box-shadow:0 20px 50px rgba(0,0,0,.35); }&#13;
+.su-card h2 { font-size:26px; font-weight:700; margin:0 0 4px; color:var(--ink); }&#13;
+.su-sub { color:var(--quiet); font-size:15px; margin:0 0 16px; } .su-sub a, .su-card a:not(.su-btn) { color:var(--cyan); }&#13;
+.su-card label { display:block; font-size:14px; font-weight:600; color:var(--quiet); margin-bottom:14px; }&#13;
+.su-card input[type=text], .su-card input[type=email], .su-card input[type=password], .su-card select {&#13;
+  display:block; width:100%; height:44px; margin-top:6px; background:var(--bg); border:1px solid var(--line); border-radius:2px; color:var(--ink); font-size:16px; padding:0 12px; }&#13;
+.su-card input:focus, .su-card select:focus { outline:none; border-color:var(--cyan); box-shadow:0 0 0 3px rgba(41,182,246,.15); }&#13;
+.su-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }&#13;
+.su-hint { font-size:13px; color:var(--quiet); margin:-8px 0 14px; }&#13;
+.su-opt { font-weight:400; }&#13;
+.su-hp { position:absolute !important; left:-9999px !important; width:1px !important; height:1px !important; }&#13;
+.su-check { display:flex !important; gap:10px; align-items:flex-start; font-weight:500 !important; }&#13;
+.su-check input { margin-top:3px; }&#13;
+.su-btn { display:block; width:100%; text-align:center; border:0; border-radius:2px; padding:13px; background:var(--cyan); color:#0a1628 !important; font-size:17px; font-weight:700; cursor:pointer; text-decoration:none; }&#13;
+.su-btn[disabled] { opacity:.6; cursor:wait; }&#13;
+.su-err { padding:10px 14px; border-radius:2px; background:rgba(248,113,113,.1); border:1px solid rgba(248,113,113,.4); color:var(--red); font-size:15px; margin-bottom:14px; }&#13;
+.su-done { text-align:center; padding:12px 0; } .su-done p { color:var(--quiet); font-size:16px; }&#13;
+.su-ok { width:64px; height:64px; border-radius:50%; margin:0 auto 12px; display:flex; align-items:center; justify-content:center; font-size:32px; color:var(--green); background:rgba(74,222,128,.12); }&#13;
+.su-note { color:#fbbf24 !important; font-size:14px !important; }&#13;
+@media (max-width: 860px) { .su { grid-template-columns:1fr; padding:24px 16px; } .su-pitch h1 { font-size:30px; } .su-row { grid-template-columns:1fr; } }&#13;
+</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id/>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>Copy of DTS Sign Up</name>
+        <option_schema/>
+        <public>false</public>
+        <roles>x_drtes_dts_tale_0.user</roles>
+        <script><![CDATA[(function() {
+    /* 1. Set current user state for public/logged-in conditionally */
+    data.loggedIn = gs.isLoggedIn();
+    data.userId = gs.getUserID();
+    
+    /* 2. Public-safe access checks for widget configuration */
+    // Change property name to match your app settings if applicable
+    data.enabled = gs.getProperty('x_drtes_dts_tale_0.signup_enabled', 'true') === 'true'; 
+    data.done = false;
+
+    /* 3. Handle data loading safely */
+    if (data.loggedIn) {
+        var grUser = new GlideRecordSecure('sys_user');
+        if (grUser.get(data.userId)) {
+            // Check if user has already completed sign-up
+            if (grUser.isValidRecord() && grUser.getValue('u_dts_signup_complete') == 'true') {
+                data.done = true;
+            }
+        }
+    }
+
+    /* 4. Server Actions (POST processing) */
+    if (input && input.action === 'complete_signup') {
+        if (!data.loggedIn) {
+            data.success = false;
+            data.message = "You must be logged in to complete this action.";
+            return;
+        }
+
+        try {
+            // Perform record updates using secure API
+            var userGr = new GlideRecordSecure('sys_user');
+            if (userGr.get(gs.getUserID())) {
+                userGr.setValue('u_dts_signup_complete', true);
+                userGr.update();
+                data.success = true;
+                data.done = true;
+            }
+        } catch (e) {
+            gs.error("Error in DTS Sign Up widget server script: " + e.message);
+            data.success = false;
+            data.message = "An error occurred while processing your request.";
+        }
+    }
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>Ranjitha.I</sys_created_by>
+        <sys_created_on>2026-12-03 10:26:04</sys_created_on>
+        <sys_id>cb34283b47305b10c54ce48b416d4310</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_name>Copy of DTS Sign Up</sys_name>
+        <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
+        <sys_update_name>sp_widget_cb34283b47305b10c54ce48b416d4310</sys_update_name>
+        <sys_updated_by>hemanthkumar@druthion.com</sys_updated_by>
+        <sys_updated_on>2026-12-03 15:29:22</sys_updated_on>
+        <template><![CDATA[<div class="su">
+  <section class="su-pitch">
+    <div class="su-kicker">DTS TALENT OPERATIONS</div>
+    <h1>Level up your skills.<br>One quest at a time.</h1>
+    <ul>
+      <li><b>Take quests</b> built by experts and submit your work.</li>
+      <li><b>Earn XP</b>, climb levels and the leaderboard.</li>
+      <li><b>Unlock verified skills</b> on your talent profile.</li>
+    </ul>
+  </section>
+
+  <section class="su-card">
+    <div ng-if="data.loggedIn" class="su-done">
+      <h2>You are already signed in</h2>
+      <a class="su-btn" href="?id=x_drtes_dts_tale_0_home">Go to my console &#8594;</a>
+    </div>
+
+    <div ng-if="!data.loggedIn && !data.enabled" class="su-done">
+      <h2>Sign-up is closed</h2>
+      <p>Ask a DTS admin to give you access.</p>
+    </div>
+
+    <div ng-if="!data.loggedIn && data.enabled && data.done" class="su-done">
+      <div class="su-ok">&#10003;</div>
+      <h2>Your account is ready</h2>
+      <p>Log in with <b>{{data.done.userName}}</b> and the password you chose.</p>
+      <p class="su-note" ng-if="data.done.managerNote">{{data.done.managerNote}}</p>
+      <p class="su-note" ng-if="!data.done.profile">Your talent profile could not be created - a DTS admin will finish it.</p>
+      <a class="su-btn" href="?id=login">Log in now &#8594;</a>
+    </div>
+
+    <form ng-if="!data.loggedIn && data.enabled && !data.done" ng-submit="c.submit()" autocomplete="on" novalidate>
+      <h2>Create your account</h2>
+      <p class="su-sub">Already have one? <a href="?id=login">Log in</a></p>
+      <div class="su-err" ng-if="data.msg" role="alert">{{data.msg}}</div>
+      <div class="su-row">
+        <label>First name<input type="text" ng-model="c.f.first" maxlength="40" required autocomplete="given-name"></label>
+        <label>Last name<input type="text" ng-model="c.f.last" maxlength="40" required autocomplete="family-name"></label>
+      </div>
+      <label>Email<input type="email" ng-model="c.f.email" maxlength="100" required autocomplete="email" placeholder="you@example.com"></label>
+      <div class="su-hint" ng-if="data.domains">Only {{data.domains}} addresses can sign up.</div>
+      <div class="su-row">
+        <label>Password<input type="password" ng-model="c.f.password" required autocomplete="new-password"></label>
+        <label>Repeat password<input type="password" ng-model="c.f.password2" required autocomplete="new-password"></label>
+      </div>
+      <div class="su-hint">At least 10 characters, letters and numbers.</div>
+      <div class="su-row">
+        <label>Talent type *<select ng-model="c.f.type" required><option value="">Choose...</option><option ng-repeat="t in data.types" value="{{t.v}}">{{t.l}}</option></select></label>
+        <label>Learning track<select ng-model="c.f.track"><option value="">Choose later</option><option ng-repeat="t in data.tracks" value="{{t.v}}">{{t.l}}</option></select></label>
+      </div>
+      <label>Mentor / manager email <span class="su-opt">(optional)</span><input type="email" ng-model="c.f.manager_email" maxlength="100" placeholder="the person who approves your quest requests"></label>
+      <input class="su-hp" type="text" ng-model="c.f.website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="su-check"><input type="checkbox" ng-model="c.f.agree"> I agree to use my DTS account only for my own learning and to keep my password private.</label>
+      <button type="submit" class="su-btn" ng-disabled="c.busy">{{c.busy ? 'Creating your account...' : 'Create account'}}</button>
+    </form>
+  </section>
+</div>
+]]></template>
+    </sp_widget>
+</record_update>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_properties">
+    <sys_properties action="INSERT_OR_UPDATE">
+        <choices/>
+        <description/>
+        <ignore_cache>false</ignore_cache>
+        <is_private>false</is_private>
+        <name>com.glide.applyQueryString.enforce_create_acl</name>
+        <read_roles/>
+        <suffix>x_drtes_dts_tale_0</suffix>
+        <sys_class_name>sys_properties</sys_class_name>
+        <sys_created_by>Mounikak@druthion.com</sys_created_by>
+        <sys_created_on>2026-12-09 17:02:29</sys_created_on>
+        <sys_id>6488f071eb091b10021bf0840bd0cdc0</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>com.glide.applyQueryString.enforce_create_acl</sys_name>
+        <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
+        <sys_update_name>sys_properties_6488f071eb091b10021bf0840bd0cdc0</sys_update_name>
+        <sys_updated_by>Mounikak@druthion.com</sys_updated_by>
+        <sys_updated_on>2026-12-09 17:02:29</sys_updated_on>
+        <type>string</type>
+        <value>true</value>
+        <write_roles/>
+    </sys_properties>
+    <sys_translated_text action="delete_multiple" query="documentkey=6488f071eb091b10021bf0840bd0cdc0"/>
+</record_update>

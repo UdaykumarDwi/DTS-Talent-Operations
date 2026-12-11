@@ -17,8 +17,8 @@ DtsProfileActions.prototype = {
     },
 
     _load: function(id) {
-        var gr = new GlideRecord(this.T + 'prof');
-        if (!gr.get(id)) return null;
+        var gr = new GlideRecordSecure(this.T + 'prof');
+        if (!(function (r, v) { if (!v) return false; r.addQuery('sys_id', v); r.setLimit(1); r.query(); return r.next(); })(gr, id)) return null;
         return gr;
     },
 
@@ -83,8 +83,8 @@ DtsProfileActions.prototype = {
         if (comments) gr.setValue('conversion_comments', comments);
         gr.update();
         // Verify
-        var check = new GlideRecord(this.T + 'prof');
-        check.get(id);
+        var check = new GlideRecordSecure(this.T + 'prof');
+        (function (r, v) { if (!v) return false; r.addQuery('sys_id', v); r.setLimit(1); r.query(); return r.next(); })(check, id);
         var ok = check.getValue('status') == 'converted';
         if (ok) gs.addInfoMessage('Profile converted successfully.');
         return { ok: ok, message: ok ? 'Profile converted successfully.' : 'Update was blocked.' };
@@ -114,13 +114,13 @@ DtsProfileActions.prototype = {
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-10-05 19:48:27</sys_created_on>
         <sys_id>b1c9b82ff10242a595a14f3bf72ea947</sys_id>
-        <sys_mod_count>0</sys_mod_count>
+        <sys_mod_count>3</sys_mod_count>
         <sys_name>DtsProfileActions</sys_name>
         <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
         <sys_policy/>
         <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
         <sys_update_name>sys_script_include_b1c9b82ff10242a595a14f3bf72ea947</sys_update_name>
-        <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-10-05 19:48:27</sys_updated_on>
+        <sys_updated_by>hemanthkumar@druthion.com</sys_updated_by>
+        <sys_updated_on>2026-12-01 17:23:58</sys_updated_on>
     </sys_script_include>
 </record_update>

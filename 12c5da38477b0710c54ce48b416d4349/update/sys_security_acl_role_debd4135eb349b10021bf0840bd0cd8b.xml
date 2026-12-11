@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_security_acl_role">
+    <sys_security_acl_role action="INSERT_OR_UPDATE">
+        <sys_class_name>sys_security_acl_role</sys_class_name>
+        <sys_created_by>udayavpsb@druthion.com</sys_created_by>
+        <sys_created_on>2026-11-27 08:19:29</sys_created_on>
+        <sys_id>debd4135eb349b10021bf0840bd0cd8b</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_drtes_dts_tale_0_prof.x_drtes_dts_tale_0.user</sys_name>
+        <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
+        <sys_security_acl display_value="x_drtes_dts_tale_0_prof">a3549f34c3bfcb50f3777addd40131b5</sys_security_acl>
+        <sys_update_name>sys_security_acl_role_debd4135eb349b10021bf0840bd0cd8b</sys_update_name>
+        <sys_updated_by>udayavpsb@druthion.com</sys_updated_by>
+        <sys_updated_on>2026-11-27 08:19:29</sys_updated_on>
+        <sys_user_role display_value="x_drtes_dts_tale_0.user" name="x_drtes_dts_tale_0.user">22c5da38477b0710c54ce48b416d43d8</sys_user_role>
+    </sys_security_acl_role>
+</record_update>

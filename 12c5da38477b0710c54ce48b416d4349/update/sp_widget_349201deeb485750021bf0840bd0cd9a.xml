@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function ($scope, $http, $element) {
+  /* DTS Evidence - uploads with the platform Attachment API (as the logged-in user), then refreshes the list.
+     The file input sits inside ng-if, so it is looked up when the button is clicked (not when the controller starts). */
+  var c = this;
+  c.busy = false; c.error = ''; c.done = '';
+  var wired = null;
+  function upload(input) {
+    var files = Array.prototype.slice.call(input.files || []);
+    if (!files.length) return;
+    $scope.$applyAsync(function () { c.busy = true; c.error = ''; c.done = ''; });
+    var ok = 0;
+    var next = function (i) {
+      if (i >= files.length) {
+        input.value = '';
+        c.server.refresh().then(function () { c.busy = false; if (ok) c.done = ok + ' file(s) attached.'; });
+        return;
+      }
+      var file = files[i];
+      $http.post('/api/now/attachment/file?table_name=' + encodeURIComponent(c.data.table) + '&table_sys_id=' + c.data.sys_id + '&file_name=' + encodeURIComponent(file.name),
+        file, { headers: { 'Content-Type': file.type || 'application/octet-stream', 'X-UserToken': window.g_ck }, transformRequest: angular.identity })
+        .then(function () { ok++; next(i + 1); }, function (r) {
+          var why = r && r.data && r.data.error ? (r.data.error.message || '') + (r.data.error.detail ? ' - ' + r.data.error.detail : '') : 'HTTP ' + (r ? r.status : '?');
+          c.error = 'Upload failed for ' + file.name + ': ' + why;
+          next(i + 1);
+        });
+    };
+    next(0);
+  }
+  c.pick = function () {
+    var input = $element[0].querySelector('input[type=file]');
+    if (!input) { c.error = 'Upload control not found - refresh the page.'; return; }
+    if (wired !== input) { input.addEventListener('change', function () { upload(input); }); wired = input; }
+    input.click();
+  };
+};
+]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.ev { max-width:1200px; margin:16px auto 0; padding:18px 22px; background:#0f1f3a; border:1px solid #1e3a5f; border-radius:2px; color:#e6efff; font-family:'Rajdhani','Segoe UI',Arial,sans-serif; }
+.ev-head { display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; }
+.ev-title { font-size:15px; letter-spacing:1.5px; text-transform:uppercase; color:#29b6f6; font-weight:700; }
+.ev-sub { font-size:15px; color:#9db1d1; margin-top:2px; }
+.ev-btn { background:#29b6f6; color:#0a1628; border:0; border-radius:2px; padding:10px 18px; font-size:16px; font-weight:700; cursor:pointer; }
+.ev-btn[disabled] { opacity:.6; cursor:wait; }
+.ev-warn { margin-top:12px; padding:10px 14px; border-radius:2px; background:rgba(251,191,36,.1); border:1px solid rgba(251,191,36,.4); color:#fbbf24; font-size:15px; }
+.ev-err { margin-top:12px; padding:10px 14px; border-radius:2px; background:rgba(248,113,113,.1); border:1px solid rgba(248,113,113,.4); color:#ff6b6b; font-size:15px; }
+.ev-list { list-style:none; margin:12px 0 0; padding:0; }
+.ev-list li { display:flex; justify-content:space-between; gap:12px; padding:9px 0; border-top:1px solid #1e3a5f; font-size:16px; }
+.ev-list a { color:#e6efff; text-decoration:none; } .ev-list a:hover { color:#29b6f6; }
+.ev-list span { color:#9db1d1; font-size:14px; white-space:nowrap; }
+.ev-ok { margin-top:12px; padding:10px 14px; border-radius:2px; background:rgba(74,222,128,.1); border:1px solid rgba(74,222,128,.4); color:#4ade80; font-size:15px; }
+
+/* DTS-EV-COMPACT: fits the Actions column */
+.ev { max-width: none; margin: 0; padding: 12px 14px; }
+.ev-head { gap: 10px; }
+.ev-title { font-size: 13px; }
+.ev-sub { font-size: 13px; }
+.ev-btn { padding: 6px 12px; font-size: 14px; }
+.ev-warn, .ev-err, .ev-ok { margin-top: 10px; padding: 8px 10px; font-size: 13px; }
+.ev-list li { padding: 6px 0; font-size: 14px; flex-wrap: wrap; }
+.ev-list span { font-size: 12px; }
+</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>x_drtes_dts_tale_0_evidence</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>DTS Evidence</name>
+        <option_schema/>
+        <public>false</public>
+        <roles>x_drtes_dts_tale_0.user</roles>
+        <script><![CDATA[(function () {
+  /* DTS Evidence - files attached to the user's quest + upload, shown above the quest actions. */
+  var T = 'x_drtes_dts_tale_0_';
+  var id = String($sp.getParameter('sys_id') || (input && input.sys_id) || '');
+  data.show = false;
+  var a = new GlideRecordSecure(T + 'asgn');
+  if (!id || !a.get(id)) return;
+  data.show = true;
+  data.sys_id = a.getUniqueValue();
+  data.table = T + 'asgn';
+  var ar = a.challenge.nil() ? '' : String(a.challenge.attachment_required);
+  data.required = ar == 'true' || ar == '1';
+  var st = a.getValue('state');
+  var mine = String(a.participant_profile.user) == gs.getUserID();
+  data.canUpload = mine && (st == '10' || st == '20' || st == '50');
+  data.files = [];
+  var f = new GlideRecordSecure('sys_attachment');
+  f.addQuery('table_name', T + 'asgn'); f.addQuery('table_sys_id', data.sys_id); f.orderByDesc('sys_created_on'); f.query();
+  while (f.next()) {
+    var kb = Math.max(1, Math.round((parseInt(f.getValue('size_bytes'), 10) || 0) / 1024));
+    data.files.push({ id: f.getUniqueValue(), name: f.getValue('file_name'), size: kb > 1024 ? (kb / 1024).toFixed(1) + ' MB' : kb + ' KB', when: f.getDisplayValue('sys_created_on').split(' ')[0] });
+  }
+})();
+]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>udayavpsb@druthion.com</sys_created_by>
+        <sys_created_on>2026-10-22 14:00:39</sys_created_on>
+        <sys_id>349201deeb485750021bf0840bd0cd9a</sys_id>
+        <sys_mod_count>5</sys_mod_count>
+        <sys_name>DTS Evidence</sys_name>
+        <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
+        <sys_update_name>sp_widget_349201deeb485750021bf0840bd0cd9a</sys_update_name>
+        <sys_updated_by>udayavpsb@druthion.com</sys_updated_by>
+        <sys_updated_on>2026-12-10 06:51:53</sys_updated_on>
+        <template><![CDATA[<div class="ev" ng-if="data.show">
+  <div class="ev-head">
+    <div>
+      <div class="ev-title">Evidence files</div>
+      <div class="ev-sub" ng-if="data.required">This quest needs at least one attached file before you can submit.</div>
+      <div class="ev-sub" ng-if="!data.required">Optional: attach screenshots or documents for your reviewer.</div>
+    </div>
+    <div ng-if="data.canUpload">
+      <input type="file" multiple style="display:none">
+      <button type="button" class="ev-btn" ng-click="c.pick()" ng-disabled="c.busy">
+        <span ng-if="!c.busy">&#128206; Attach file</span><span ng-if="c.busy">Uploading...</span>
+      </button>
+    </div>
+  </div>
+  <div class="ev-warn" ng-if="data.required && !data.files.length">&#9888; No file attached yet - Submit will be refused until you attach one.</div>
+  <div class="ev-err" ng-if="c.error">{{c.error}}</div>
+  <div class="ev-ok" ng-if="c.done">&#10003; {{c.done}}</div>
+  <ul class="ev-list" ng-if="data.files.length">
+    <li ng-repeat="f in data.files">
+      <a ng-href="/sys_attachment.do?sys_id={{f.id}}" target="_blank">&#128196; {{f.name}}</a>
+      <span>{{f.size}} &middot; {{f.when}}</span>
+    </li>
+  </ul>
+</div>
+]]></template>
+    </sp_widget>
+</record_update>

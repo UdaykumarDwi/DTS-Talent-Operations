@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function () {
+  /* DTS Inbox v2 - tabs follow the live state of each record (bucket from the server). */
+  var c = this;
+  c.tab = 'all';
+  c.open = {};
+  c.tabs = [{ v: 'all', l: 'All' }, { v: 'action', l: 'Needs action' }, { v: 'waiting', l: 'Waiting' }, { v: 'done', l: 'Results' }];
+  c.match = function (it) { return c.tab == 'all' || it.bucket == c.tab; };
+  c.count = function (v) { var n = 0; (c.data.items || []).forEach(function (it) { if (v == 'all' || it.bucket == v) n++; }); return n; };
+  c.toggle = function (it) { c.open[it.sys_id] = !c.open[it.sys_id]; };
+};
+]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.ib { --bg:#0a1628; --card:#0f1f3a; --card2:#142849; --line:#1e3a5f; --ink:#e6efff; --quiet:#9db1d1; --cyan:#29b6f6; --green:#4ade80; --amber:#fbbf24; --red:#ff6b6b; --mag:#81d4fa;
+  max-width:1000px; margin:0 auto; padding:32px 24px 48px; color:var(--ink); font-family:'Rajdhani','Segoe UI',Arial,sans-serif; }
+.ib-head { display:flex; justify-content:space-between; align-items:flex-end; gap:20px; flex-wrap:wrap; margin-bottom:20px; }
+.ib-kicker { color:var(--mag); font-size:13px; font-weight:700; letter-spacing:2px; }
+.ib-head h1 { font-size:34px; font-weight:700; margin:4px 0 6px; color:var(--ink); }
+.ib-head p { font-size:16px; color:var(--quiet); margin:0; }
+.ib-tabs { display:flex; gap:6px; background:var(--card); border:1px solid var(--line); border-radius:2px; padding:4px; }
+.ib-tabs button { border:0; background:none; color:var(--quiet); font-size:15px; font-weight:600; padding:9px 14px; border-radius:2px; cursor:pointer; }
+.ib-tabs button span { font-size:13px; margin-left:4px; padding:1px 7px; border-radius:2px; background:var(--bg); }
+.ib-tabs button.on { background:rgba(41,182,246,.12); color:var(--cyan); }
+.ib-day { font-size:13px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--quiet); margin:20px 0 10px; }
+.ib-item { display:flex; gap:16px; align-items:flex-start; padding:16px 18px; margin-bottom:10px; background:var(--card); border:1px solid var(--line); border-left:4px solid var(--cyan); border-radius:2px; }
+.ib-item:hover { border-color:#34447a; }
+.ib-ico { width:40px; height:40px; flex-shrink:0; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:18px; font-weight:700; color:var(--cyan); background:rgba(41,182,246,.1); }
+.k-approved { border-left-color:var(--green); } .k-approved .ib-ico { color:var(--green); background:rgba(74,222,128,.12); }
+.k-milestone { border-left-color:var(--green); } .k-milestone .ib-ico { color:var(--amber); background:rgba(251,191,36,.12); }
+.k-rejected { border-left-color:var(--red); } .k-rejected .ib-ico { color:var(--red); background:rgba(248,113,113,.12); }
+.k-escalated { border-left-color:var(--red); } .k-escalated .ib-ico { color:var(--red); background:rgba(248,113,113,.12); }
+.k-changes, .k-reminder { border-left-color:var(--amber); } .k-changes .ib-ico, .k-reminder .ib-ico { color:var(--amber); background:rgba(251,191,36,.12); }
+.k-demo, .k-submitted { border-left-color:var(--mag); } .k-demo .ib-ico, .k-submitted .ib-ico { color:var(--mag); background:rgba(129,212,250,.12); }
+.ib-body { flex:1; min-width:0; cursor:pointer; }
+.ib-subject { font-size:18px; font-weight:700; color:var(--ink); line-height:1.3; }
+.ib-text { font-size:15px; color:var(--quiet); line-height:1.5; margin-top:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.ib-text.full { white-space:normal; }
+.ib-meta { display:flex; gap:12px; align-items:center; margin-top:8px; font-size:14px; color:var(--quiet); }
+.ib-st { font-size:12px; font-weight:700; letter-spacing:.5px; padding:2px 8px; border-radius:2px; border:1px solid var(--line); text-transform:uppercase; }
+.ib-st.sent { color:var(--green); border-color:rgba(74,222,128,.4); }
+.ib-open { flex-shrink:0; align-self:center; color:var(--cyan); font-size:15px; font-weight:700; text-decoration:none; padding:8px 12px; border:1px solid rgba(41,182,246,.35); border-radius:2px; }
+.ib-open:hover { background:rgba(41,182,246,.1); color:var(--cyan); text-decoration:none; }
+.ib-empty { text-align:center; color:var(--quiet); font-size:17px; padding:56px 24px; border:1px dashed var(--line); border-radius:2px; margin-top:20px; }
+.ib-empty-ico { font-size:36px; margin-bottom:8px; color:var(--line); }
+@media (max-width: 640px) { .ib { padding:20px 16px 32px; } .ib-head h1 { font-size:26px; } .ib-item { flex-wrap:wrap; } .ib-open { margin-left:56px; } }
+.ib-now { font-size:12px; font-weight:700; letter-spacing:.5px; padding:2px 9px; border-radius:2px; text-transform:uppercase; border:1px solid #1e3a5f; color:#9db1d1; }
+.ib-now.b-action { color:#fbbf24; border-color:rgba(251,191,36,.45); }
+.ib-now.b-waiting { color:#29b6f6; border-color:rgba(41,182,246,.4); }
+.ib-now.b-done { color:#4ade80; border-color:rgba(74,222,128,.4); }
+</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>x_drtes_dts_tale_0_inbox</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>DTS Inbox</name>
+        <option_schema/>
+        <public>false</public>
+        <roles>x_drtes_dts_tale_0.user</roles>
+        <script><![CDATA[(function () {
+  /* DTS Inbox v2 - ONE card per record (quest, request, profile), showing its newest notification.
+     The tab of each card follows the LIVE state of the record for this user:
+       Needs action = something you must do now   Results = finished (approved, completed, closed, declined)
+     So when you act, the card moves from Needs action to Results and the total stays the same. */
+  var T = 'x_drtes_dts_tale_0_', me = gs.getUserID(), isAdmin = gs.hasRole('x_drtes_dts_tale_0.admin');
+  var raw = new x_drtes_dts_tale_0.DtsNotificationFeed().list(120);
+
+  function status(table, id) {
+    var g = new GlideRecordSecure(table);
+    if (!table || !g.isValid() || !g.get(id)) return { bucket: 'info', label: '' };
+    if (table == T + 'qreq') {
+      var s = g.getValue('state');
+      if (s == 'pending') {
+        var mineToDecide = (g.getValue('approver') == me || isAdmin) && String(g.profile.user) != me;
+        return mineToDecide ? { bucket: 'action', label: 'Waiting for your decision' } : { bucket: 'waiting', label: 'Waiting for approval' };
+      }
+      return { bucket: 'done', label: g.getDisplayValue('state') };
+    }
+    if (table == T + 'asgn') {
+      var st = g.getValue('state'), lbl = g.getDisplayValue('state');
+      var isPart = String(g.participant_profile.user) == me, isRev = g.getValue('reviewer') == me;
+      if (st == '60' || st == '70') return { bucket: 'done', label: lbl };
+      if (isPart) return (st == '10' || st == '20' || st == '50') ? { bucket: 'action', label: lbl } : { bucket: 'waiting', label: lbl };
+      if (isRev && (st == '30' || st == '40')) return { bucket: 'action', label: st == '30' ? 'Waiting for you to claim' : 'Under your review' };
+      if (!isRev && st == '30' && g.reviewer.nil()) return { bucket: 'action', label: 'Waiting for a reviewer' };
+      return { bucket: 'waiting', label: lbl };
+    }
+    if (table == T + 'prof') return { bucket: 'done', label: g.getDisplayValue('status') };
+    return { bucket: 'info', label: '' };
+  }
+
+  // one card per record: the newest notification wins, older ones are counted
+  var groups = {}, order = [];
+  raw.forEach(function (it) {
+    var key = it.link || it.sys_id;
+    if (!groups[key]) { groups[key] = it; it.count = 1; order.push(key); } else groups[key].count++;
+  });
+
+  var today = new GlideDateTime().getLocalDate().getValue();
+  var y = new GlideDateTime(); y.addDaysLocalTime(-1); var yesterday = y.getLocalDate().getValue();
+  data.items = order.slice(0, 40).map(function (k) {
+    var it = groups[k];
+    var m = String(it.link || '').match(/^([a-z0-9_]+)\.do\?sys_id=([0-9a-f]{32})/);
+    var s = m ? status(m[1], m[2]) : { bucket: 'info', label: '' };
+    it.bucket = s.bucket; it.statusLabel = s.label;
+    var d = new GlideDateTime(it.createdRaw).getLocalDate().getValue();
+    it.day = d == today ? 'Today' : (d == yesterday ? 'Yesterday' : 'Earlier');
+    var parts = String(it.created).split(' ');
+    it.time = parts[1] ? parts[1].substring(0, 5) : '';
+    it.date = parts[0];
+    return it;
+  });
+})();
+]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>udayavpsb@druthion.com</sys_created_by>
+        <sys_created_on>2026-10-22 10:07:06</sys_created_on>
+        <sys_id>6f1d8c1eebc05750021bf0840bd0cdec</sys_id>
+        <sys_mod_count>12</sys_mod_count>
+        <sys_name>DTS Inbox</sys_name>
+        <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
+        <sys_update_name>sp_widget_6f1d8c1eebc05750021bf0840bd0cdec</sys_update_name>
+        <sys_updated_by>hemanthkumar@druthion.com</sys_updated_by>
+        <sys_updated_on>2026-12-01 17:18:58</sys_updated_on>
+        <template><![CDATA[<div class="ib">
+  <div class="ib-head">
+    <div>
+      <div class="ib-kicker">INBOX</div>
+      <h1>Notifications</h1>
+      <p>Everything DTS sent you about your quests, reviews and profile.</p>
+    </div>
+    <div class="ib-tabs" role="tablist">
+      <button type="button" ng-repeat="t in c.tabs" ng-class="{on: c.tab == t.v}" ng-click="c.tab = t.v" role="tab">{{t.l}} <span>{{c.count(t.v)}}</span></button>
+    </div>
+  </div>
+
+  <div class="ib-list">
+    <div ng-repeat="it in (shown = (data.items | filter: c.match))">
+      <div class="ib-day" ng-if="$first || shown[$index - 1].day != it.day">{{it.day}}</div>
+      <div class="ib-item" ng-class="'k-' + it.kind">
+        <div class="ib-ico" aria-hidden="true" ng-switch="it.kind">
+          <span ng-switch-when="approved">&#10003;</span>
+          <span ng-switch-when="rejected">&#10005;</span>
+          <span ng-switch-when="changes">&#8635;</span>
+          <span ng-switch-when="demo">&#9655;</span>
+          <span ng-switch-when="reminder">&#9200;</span>
+          <span ng-switch-when="escalated">!</span>
+          <span ng-switch-when="submitted">&#8593;</span>
+          <span ng-switch-when="milestone">&#9733;</span>
+          <span ng-switch-default>&#9679;</span>
+        </div>
+        <div class="ib-body" ng-click="c.toggle(it)">
+          <div class="ib-subject">{{it.subject}}</div>
+          <div class="ib-text" ng-class="{full: c.open[it.sys_id]}" ng-if="it.body_text">{{it.body_text}}</div>
+          <div class="ib-meta">
+            <span>{{it.day == 'Earlier' ? it.date : it.time}}</span>
+            <span class="ib-now" ng-if="it.statusLabel" ng-class="'b-' + it.bucket">{{it.statusLabel}}</span>
+            <span class="ib-st" ng-if="it.count > 1">{{it.count}} updates</span>
+            <span class="ib-st" ng-class="{sent: it.status == 'Sent'}">{{it.status == 'Sent' ? 'Emailed' : 'In app'}}</span>
+          </div>
+        </div>
+        <a class="ib-open" ng-if="it.portalLink" ng-href="{{it.portalLink}}">Open &#8594;</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="ib-empty" ng-if="!shown.length">
+    <div class="ib-empty-ico">&#9993;</div>
+    <div>{{c.tab == 'all' ? 'No notifications yet.' : 'Nothing here right now.'}}</div>
+  </div>
+</div>
+]]></template>
+    </sp_widget>
+</record_update>

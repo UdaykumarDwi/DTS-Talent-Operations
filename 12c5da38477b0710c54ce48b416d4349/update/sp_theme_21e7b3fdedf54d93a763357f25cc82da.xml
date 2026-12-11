@@ -1,37 +1,62 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update table="sp_theme">
     <sp_theme action="INSERT_OR_UPDATE">
-        <css_variables>
-$brand-primary: sp-rgb(--now-color--primary-1, #00bcd4) !default;
-$brand-success: sp-rgb(--now-color--alert-positive-2, #4caf50) !default;
-$brand-warning: sp-rgb(--now-color--alert-warning-2, #ff9800) !default;
-$brand-danger:  sp-rgb(--now-color--alert-critical-2, #f44336) !default;
+        <css_variables>```scss&#13;
+$brand-primary: sp-rgb(--now-color--primary-1, #00bcd4) !default;&#13;
+$brand-success: sp-rgb(--now-color--alert-positive-2, #4caf50) !default;&#13;
+$brand-warning: sp-rgb(--now-color--alert-warning-2, #ff9800) !default;&#13;
+$brand-danger:  sp-rgb(--now-color--alert-critical-2, #f44336) !default;&#13;
+&#13;
+$body-bg:       #121212 !default;&#13;
+$text-color:    #e0e0e0 !default;&#13;
+$link-color:    #4dd0e1 !default;&#13;
+&#13;
+$navbar-inverse-bg:               #1a1a2e !default;&#13;
+$navbar-inverse-link-color:       rgba(255,255,255,0.85) !default;&#13;
+$navbar-inverse-link-hover-color: #ffffff !default;&#13;
+$navbar-inverse-border:           #16213e !default;&#13;
+&#13;
+$panel-bg:            #1e1e1e !default;&#13;
+$panel-default-border: #333333 !default;&#13;
+$panel-default-heading-bg: #252525 !default;&#13;
+&#13;
+$table-bg:             transparent !default;&#13;
+$table-bg-hover:       rgba(255,255,255,0.05) !default;&#13;
+$table-border-color:   #333333 !default;&#13;
+&#13;
+$input-bg:             #2a2a2a !default;&#13;
+$input-border:         #444444 !default;&#13;
+$input-color:          #e0e0e0 !default;&#13;
+&#13;
+$sp-navbar-divider-color: rgba(255,255,255,0.2) !default;&#13;
+&#13;
+/* Capitalize the first letter of each word across the portal */&#13;
+body,&#13;
+body button,&#13;
+body input,&#13;
+body select,&#13;
+body textarea,&#13;
+body label,&#13;
+body a,&#13;
+body .navbar,&#13;
+body .panel,&#13;
+body .card,&#13;
+body h1,&#13;
+body h2,&#13;
+body h3,&#13;
+body h4,&#13;
+body h5,&#13;
+body h6 {&#13;
+    text-transform:none;&#13;
+}&#13;
+```&#13;
 
-$body-bg:       #121212 !default;
-$text-color:    #e0e0e0 !default;
-$link-color:    #4dd0e1 !default;
-
-$navbar-inverse-bg:               #1a1a2e !default;
-$navbar-inverse-link-color:       rgba(255,255,255,0.85) !default;
-$navbar-inverse-link-hover-color: #ffffff !default;
-$navbar-inverse-border:           #16213e !default;
-
-$panel-bg:            #1e1e1e !default;
-$panel-default-border: #333333 !default;
-$panel-default-heading-bg: #252525 !default;
-
-$table-bg:             transparent !default;
-$table-bg-hover:       rgba(255,255,255,0.05) !default;
-$table-border-color:   #333333 !default;
-
-$input-bg:             #2a2a2a !default;
-$input-border:         #444444 !default;
-$input-color:          #e0e0e0 !default;
-
-$sp-navbar-divider-color: rgba(255,255,255,0.2) !default;
+/* DTS-BLUE */
+$body-bg: #0a1628;
+$navbar-inverse-bg: #0a1628;
 </css_variables>
         <footer/>
         <footer_fixed>true</footer_fixed>
-        <header display_value="Stock Header">bf5ec2f2cb10120000f8d856634c9c0c</header>
+        <header display_value="DTS Header">45270492ebc05750021bf0840bd0cdf1</header>
         <icon/>
         <logo/>
         <logo_alt_text/>
@@ -42,15 +67,14 @@ $sp-navbar-divider-color: rgba(255,255,255,0.2) !default;
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-10-05 20:28:25</sys_created_on>
         <sys_id>21e7b3fdedf54d93a763357f25cc82da</sys_id>
-        <sys_mod_count>0</sys_mod_count>
+        <sys_mod_count>6</sys_mod_count>
         <sys_name>DRUTHI Quest Dark</sys_name>
         <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
         <sys_policy/>
         <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
         <sys_update_name>sp_theme_21e7b3fdedf54d93a763357f25cc82da</sys_update_name>
-        <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-10-05 20:28:25</sys_updated_on>
+        <sys_updated_by>hemanthkumar@druthion.com</sys_updated_by>
+        <sys_updated_on>2026-11-23 14:15:32</sys_updated_on>
         <turn_off_scss_compilation>false</turn_off_scss_compilation>
     </sp_theme>
-    <sys_translated_text action="delete_multiple" query="documentkey=21e7b3fdedf54d93a763357f25cc82da"/>
 </record_update>

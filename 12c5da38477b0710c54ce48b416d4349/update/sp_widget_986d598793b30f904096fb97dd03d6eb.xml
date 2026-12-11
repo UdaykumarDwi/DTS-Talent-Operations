@@ -35,6 +35,13 @@
     }, function () { c.busy = false; spUtil.addErrorMessage('Something went wrong - try again.'); });
   };
 
+  c.scheduleDemo = function () { // DTS-SCHED-DEMO
+    var d = c.demoWhen; if (!d) return;
+    var p = function (x) { return (x < 10 ? '0' : '') + x; };
+    var s = d instanceof Date ? d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()) + ':00' : String(d).replace('T', ' ') + ':00';
+    c.run('scheduleDemo', { when: s });
+  };
+
   c.requireDemo = function () {
     var reason = window.prompt('Why does this submission need a demo?', '');
     if (!reason) return;
@@ -43,53 +50,59 @@
 };
 ]]></client_script>
         <controller_as>c</controller_as>
-        <css>.dts-review {
-  --bg: #070b16; --panel: #0e1424; --line: #1d2a44; --text: #e6ecff; --muted: #8a96b8;
-  --cyan: #22e3ff; --magenta: #ff3dcd; --lime: #7dff5a; --amber: #ffc53d; --red: #ff4d6a;
-  background: var(--bg); color: var(--text); font-family: 'Rajdhani', 'Segoe UI', sans-serif; font-size: 16px; padding: 20px; border-radius: 18px;
-}
-.dts-review h1, .dts-review .rv-h, .dts-review .rv-tag, .dts-review .rv-btn, .dts-review .rv-state { font-family: 'Orbitron', 'Segoe UI', sans-serif; letter-spacing: .05em; }
-.dts-review a { color: var(--cyan); }
-.dts-review .rv-panel { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; margin-bottom: 14px; }
-.dts-review .rv-head { display: flex; justify-content: space-between; gap: 16px; align-items: center; }
-.dts-review .rv-tag { font-size: 11px; color: var(--magenta); }
-.dts-review h1 { font-size: 22px; margin: 4px 0; font-weight: 800; }
-.dts-review .rv-sub, .dts-review .rv-meta, .dts-review .rv-muted { color: var(--muted); font-weight: 600; }
-.dts-review .rv-state { text-align: center; padding: 10px 16px; border-radius: 12px; border: 1px solid var(--line); font-size: 13px; font-weight: 800; min-width: 150px; }
-.dts-review .rv-state small { display: block; font-family: 'Rajdhani', sans-serif; color: var(--muted); font-size: 13px; margin-top: 2px; }
-.dts-review .rv-state.s30, .dts-review .rv-state.s40 { color: var(--amber); border-color: var(--amber); }
-.dts-review .rv-state.s45 { color: var(--magenta); border-color: var(--magenta); }
-.dts-review .rv-state.s60 { color: var(--lime); border-color: var(--lime); }
-.dts-review .rv-state.s50, .dts-review .rv-state.s70 { color: var(--red); border-color: var(--red); }
-.dts-review .rv-msg { padding: 10px 14px; border-radius: 10px; margin-bottom: 14px; font-weight: 700; border: 1px solid var(--line); }
-.dts-review .rv-msg.success { border-color: var(--lime); color: var(--lime); }
-.dts-review .rv-msg.error { border-color: var(--red); color: var(--red); }
-.dts-review .rv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.dts-review .rv-h { font-size: 13px; font-weight: 800; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
-.dts-review .rv-k { font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: .1em; display: block; margin: 10px 0 4px; }
-.dts-review .rv-box { background: #0a1020; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; white-space: pre-wrap; }
-.dts-review .rv-file { display: block; margin: 4px 0; }
-.dts-review .rv-tl { border-top: 1px solid var(--line); padding: 6px 0; } .dts-review .rv-tl span { display: block; color: var(--muted); font-size: 13px; }
-.dts-review .rv-score { margin-left: auto; font-family: 'Rajdhani', sans-serif; font-size: 22px; font-weight: 700; }
-.dts-review .rv-score small { font-size: 13px; color: var(--muted); }
-.dts-review .rv-score.pass { color: var(--lime); } .dts-review .rv-score.fail { color: var(--red); }
-.dts-review .rv-q { border-top: 1px solid var(--line); padding: 10px 0; }
-.dts-review .rv-qt { font-weight: 700; } .dts-review .rv-qt .req { color: var(--red); }
-.dts-review .rv-qg { color: var(--muted); font-size: 14px; }
-.dts-review .rv-scale { display: flex; gap: 6px; margin: 8px 0; }
-.dts-review .rv-scale button { min-width: 44px; height: 38px; border-radius: 8px; border: 1px solid var(--line); background: #0a1020; color: var(--text); font-weight: 700; }
-.dts-review .rv-scale button.on { background: var(--cyan); color: #04121a; border-color: var(--cyan); box-shadow: 0 0 12px rgba(34,227,255,.5); }
-.dts-review .rv-in { width: 100%; background: #0a1020; color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
-.dts-review .rv-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
-.dts-review .rv-btn { border: 0; border-radius: 8px; padding: 10px; font-size: 12px; font-weight: 800; background: var(--cyan); color: #04121a; cursor: pointer; display: inline-block; text-align: center; text-decoration: none; }
-.dts-review .rv-btn.ok { background: var(--lime); } .dts-review .rv-btn.warn { background: var(--amber); } .dts-review .rv-btn.bad { background: var(--red); color: #fff; }
-.dts-review .rv-btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); margin-top: 8px; }
-.dts-review .rv-btn[disabled] { opacity: .4; cursor: not-allowed; }
-.dts-review button:focus-visible, .dts-review a:focus-visible, .dts-review .rv-in:focus { outline: 2px solid var(--cyan); outline-offset: 2px; }
-.dts-review .rv-back { display: inline-block; margin-top: 4px; font-weight: 700; }
-.dts-review .rv-empty { text-align: center; padding: 40px; }
-@media (max-width: 900px) { .dts-review .rv-grid { grid-template-columns: 1fr; } .dts-review .rv-head { flex-direction: column; align-items: flex-start; } .dts-review .rv-actions { grid-template-columns: 1fr; } }
-@media (prefers-reduced-motion: reduce) { .dts-review * { transition: none !important; } }
+        <css>.dts-review {&#13;
+  --bg: #07111f; --panel: #0d1b31; --line: #1b3256; --text: #e6efff; --muted: #8aa0c2;&#13;
+  --cyan: #29b6f6; --magenta: #81d4fa; --lime: #7dff5a; --amber: #ffc53d; --red: #ff6b6b;&#13;
+  background: var(--bg); color: var(--text); font-family: 'Rajdhani', 'Segoe UI', sans-serif; font-size: 16px; padding: 20px; border-radius: 2px;&#13;
+}&#13;
+.dts-review h1, .dts-review .rv-h, .dts-review .rv-tag, .dts-review .rv-btn, .dts-review .rv-state { font-family: 'Orbitron', 'Segoe UI', sans-serif; letter-spacing: .05em; }&#13;
+.dts-review a { color: var(--cyan); }&#13;
+.dts-review .rv-panel { background: var(--panel); border: 1px solid var(--line); border-radius: 2px; padding: 16px 18px; margin-bottom: 14px; }&#13;
+.dts-review .rv-head { display: flex; justify-content: space-between; gap: 16px; align-items: center; }&#13;
+.dts-review .rv-tag { font-size: 11px; color: var(--magenta); }&#13;
+.dts-review h1 { font-size: 22px; margin: 4px 0; font-weight: 800; }&#13;
+.dts-review .rv-sub, .dts-review .rv-meta, .dts-review .rv-muted { color: var(--muted); font-weight: 600; }&#13;
+.dts-review .rv-state { text-align: center; padding: 10px 16px; border-radius: 2px; border: 1px solid var(--line); font-size: 13px; font-weight: 800; min-width: 150px; }&#13;
+.dts-review .rv-state small { display: block; font-family: 'Rajdhani', sans-serif; color: var(--muted); font-size: 13px; margin-top: 2px; }&#13;
+.dts-review .rv-state.s30, .dts-review .rv-state.s40 { color: var(--amber); border-color: var(--amber); }&#13;
+.dts-review .rv-state.s45 { color: var(--magenta); border-color: var(--magenta); }&#13;
+.dts-review .rv-state.s60 { color: var(--lime); border-color: var(--lime); }&#13;
+.dts-review .rv-state.s50, .dts-review .rv-state.s70 { color: var(--red); border-color: var(--red); }&#13;
+.dts-review .rv-msg { padding: 10px 14px; border-radius: 2px; margin-bottom: 14px; font-weight: 700; border: 1px solid var(--line); }&#13;
+.dts-review .rv-msg.success { border-color: var(--lime); color: var(--lime); }&#13;
+.dts-review .rv-msg.error { border-color: var(--red); color: var(--red); }&#13;
+.dts-review .rv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }&#13;
+.dts-review .rv-h { font-size: 13px; font-weight: 800; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }&#13;
+.dts-review .rv-k { font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: .1em; display: block; margin: 10px 0 4px; }&#13;
+.dts-review .rv-box { background: #0a1628; border: 1px solid var(--line); border-radius: 2px; padding: 10px 12px; white-space: pre-wrap; }&#13;
+.dts-review .rv-file { display: block; margin: 4px 0; }&#13;
+.dts-review .rv-tl { border-top: 1px solid var(--line); padding: 6px 0; } .dts-review .rv-tl span { display: block; color: var(--muted); font-size: 13px; }&#13;
+.dts-review .rv-score { margin-left: auto; font-family: 'Rajdhani', sans-serif; font-size: 22px; font-weight: 700; }&#13;
+.dts-review .rv-score small { font-size: 13px; color: var(--muted); }&#13;
+.dts-review .rv-score.pass { color: var(--lime); } .dts-review .rv-score.fail { color: var(--red); }&#13;
+.dts-review .rv-q { border-top: 1px solid var(--line); padding: 10px 0; }&#13;
+.dts-review .rv-qt { font-weight: 700; } .dts-review .rv-qt .req { color: var(--red); }&#13;
+.dts-review .rv-qg { color: var(--muted); font-size: 14px; }&#13;
+.dts-review .rv-scale { display: flex; gap: 6px; margin: 8px 0; }&#13;
+.dts-review .rv-scale button { min-width: 44px; height: 38px; border-radius: 2px; border: 1px solid var(--line); background: #0a1628; color: var(--text); font-weight: 700; }&#13;
+.dts-review .rv-scale button.on { background: var(--cyan); color: #0a1628; border-color: var(--cyan); box-shadow: 0 0 12px rgba(41,182,246,.5); }&#13;
+.dts-review .rv-in { width: 100%; background: #0a1628; color: var(--text); border: 1px solid var(--line); border-radius: 2px; padding: 8px 10px; }&#13;
+.dts-review .rv-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }&#13;
+.dts-review .rv-btn { border: 0; border-radius: 2px; padding: 10px; font-size: 12px; font-weight: 800; background: var(--cyan); color: #0a1628; cursor: pointer; display: inline-block; text-align: center; text-decoration: none; }&#13;
+.dts-review .rv-btn.ok { background: var(--lime); } .dts-review .rv-btn.warn { background: var(--amber); } .dts-review .rv-btn.bad { background: var(--red); color: #fff; }&#13;
+.dts-review .rv-btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); margin-top: 8px; }&#13;
+.dts-review .rv-btn[disabled] { opacity: .4; cursor: not-allowed; }&#13;
+.dts-review button:focus-visible, .dts-review a:focus-visible, .dts-review .rv-in:focus { outline: 2px solid var(--cyan); outline-offset: 2px; }&#13;
+.dts-review .rv-back { display: inline-block; margin-top: 4px; font-weight: 700; }&#13;
+.dts-review .rv-empty { text-align: center; padding: 40px; }&#13;
+@media (max-width: 900px) { .dts-review .rv-grid { grid-template-columns: 1fr; } .dts-review .rv-head { flex-direction: column; align-items: flex-start; } .dts-review .rv-actions { grid-template-columns: 1fr; } }&#13;
+@media (prefers-reduced-motion: reduce) { .dts-review * { transition: none !important; } }&#13;
+/* Save Answers button - Green */&#13;
+.rv-btn.ghost {&#13;
+    background-color: #28a745 !important;&#13;
+    border-color: #28a745 !important;&#13;
+    color: #000000 !important;&#13;
+}&#13;
 </css>
         <data_table>sp_instance</data_table>
         <demo_data/>
@@ -103,7 +116,7 @@
         <name>DTS Review Screen</name>
         <option_schema/>
         <public>false</public>
-        <roles/>
+        <roles>x_drtes_dts_tale_0.reviewer</roles>
         <script><![CDATA[(function () {
   /* DTS Review Screen - server. Reviewer opens ?id=x_drtes_dts_tale_0_review&sys_id=<assignment>.
      Uses the existing DtsAssignmentActions for every decision (no lifecycle logic here). */
@@ -113,8 +126,8 @@
   data.msg = ''; data.msgType = 'info';
 
   function n(v) { return parseInt(v, 10) || 0; }
-  function tableOk(t) { return new GlideRecord(t).isValid(); }
-  function load() { var g = new GlideRecordSecure(T + 'asgn'); return g.get(id) ? g : null; }
+  function tableOk(t) { return new GlideRecordSecure(t).isValid(); }
+  function load() { var g = new GlideRecordSecure(T + 'asgn'); return (function (r, v) { if (!v) return false; r.addQuery('sys_id', v); r.setLimit(1); r.query(); return r.next(); })(g, id) ? g : null; }
 
   var a = id ? load() : null;
   if (!a) { data.denied = 'Assignment not found or you do not have access.'; return; }
@@ -130,7 +143,7 @@
     if (!Q_OK) return null;
     var tries = [['challenge', a.getValue('challenge')], ['category', a.challenge.category + ''], ['default', '']];
     for (var i = 0; i < tries.length; i++) {
-      var q = new GlideRecord(T + 'qnr'); q.addQuery('type', type); q.addQuery('active', true);
+      var q = new GlideRecordSecure(T + 'qnr'); q.addQuery('type', type); q.addQuery('active', true);
       if (tries[i][0] == 'challenge') q.addQuery('challenge', tries[i][1]);
       else if (tries[i][0] == 'category') { if (!tries[i][1]) continue; q.addNullQuery('challenge'); q.addQuery('category', tries[i][1]); }
       else { q.addNullQuery('challenge'); q.addNullQuery('category'); }
@@ -142,11 +155,11 @@
   function buildQnr(type) {
     var q = pickQnr(type); if (!q) return null;
     var res = { id: q.getUniqueValue(), name: q.getValue('name'), pass: n(q.getValue('pass_percent')) || 70, questions: [] };
-    var qq = new GlideRecord(T + 'qnr_q'); qq.addQuery('questionnaire', q.getUniqueValue()); qq.orderBy('order'); qq.query();
+    var qq = new GlideRecordSecure(T + 'qnr_q'); qq.addQuery('questionnaire', q.getUniqueValue()); qq.orderBy('order'); qq.query();
     while (qq.next()) {
       var item = { id: qq.getUniqueValue(), text: qq.getValue('text'), guidance: qq.getValue('guidance') || '', type: qq.getValue('answer_type') || 'score_1_5',
         weight: n(qq.getValue('weight')) || 1, mandatory: qq.getValue('mandatory') == '1', score: null, yes: null, comment: '' };
-      var an = new GlideRecord(T + 'qnr_a'); an.addQuery('assignment', a.getUniqueValue()); an.addQuery('question', item.id); an.setLimit(1); an.query();
+      var an = new GlideRecordSecure(T + 'qnr_a'); an.addQuery('assignment', a.getUniqueValue()); an.addQuery('question', item.id); an.setLimit(1); an.query();
       if (an.next()) { item.score = an.getValue('score') ? n(an.getValue('score')) : null; item.yes = an.getValue('yes_no') == '' ? null : an.getValue('yes_no') == '1'; item.comment = an.getValue('comment') || ''; }
       res.questions.push(item);
     }
@@ -166,7 +179,7 @@
   function saveAnswers(qnType, answers) {
     if (!Q_OK || !answers) return;
     answers.forEach(function (x) {
-      var an = new GlideRecord(T + 'qnr_a'); an.addQuery('assignment', a.getUniqueValue()); an.addQuery('question', x.id); an.setLimit(1); an.query();
+      var an = new GlideRecordSecure(T + 'qnr_a'); an.addQuery('assignment', a.getUniqueValue()); an.addQuery('question', x.id); an.setLimit(1); an.query();
       if (!an.next()) { an.initialize(); an.setValue('assignment', a.getUniqueValue()); an.setValue('question', x.id); }
       if (an.isValidField('type')) an.setValue('type', qnType);
       if (x.type == 'score_1_5') an.setValue('score', x.score || '');
@@ -200,7 +213,7 @@
           // uses the TESTED demo gate: the assignment stays Under Review (40) with Demo Required = true,
           // so Approve stays blocked until the demo is marked passed (no state 45 needed)
           var reason = input.reason || '';
-          var g = new GlideRecordSecure(T + 'asgn'); g.get(id);
+          var g = new GlideRecordSecure(T + 'asgn'); (function (r, v) { if (!v) return false; r.addQuery('sys_id', v); r.setLimit(1); r.query(); return r.next(); })(g, id);
           if (g.getValue('state') != '40') throw 'Require Demo is only possible while Under Review.';
           if (g.getValue('demo_required') == '1') throw 'A demo is already required.';
           if (!reason) throw 'Give a reason for requiring a demo.';
@@ -210,7 +223,15 @@
           g.update();
           a = load(); data.msg = a.getValue('demo_required') == '1' ? 'Demo required - the participant can now schedule it.' : 'Refused by the rules.'; data.msgType = a.getValue('demo_required') == '1' ? 'success' : 'error';
         }
-        else if (act == 'demoPassed' || act == 'demoFailed') { saveAnswers('demo', input.answers); A.demoOutcome(id, act == 'demoPassed', notes); }
+        else if (act == 'scheduleDemo') { /* DTS-SCHED-DEMO */
+          var w = String(input.when || ''); if (!w) throw 'Pick the demo date and time.';
+          var gdt = new GlideDateTime(); gdt.setDisplayValueInternal(w);
+          A.scheduleDemo(id, gdt.getValue(), notes);
+          a = load(); data.msg = a.getValue('demo_status') == 'scheduled' ? 'Demo scheduled. The participant has been notified.' : 'Refused by the rules - check the date (must be in the future).'; data.msgType = a.getValue('demo_status') == 'scheduled' ? 'success' : 'error';
+        }
+        else if (act == 'demoPassed' || act == 'demoFailed') { saveAnswers('demo', input.answers); A.demoOutcome(id, act == 'demoPassed', notes);
+          a = load(); var ds = a.getValue('demo_status'); var okd = ds == (act == 'demoPassed' ? 'passed' : 'failed');
+          data.msg = okd ? (act == 'demoPassed' ? 'Demo passed - you can approve now.' : 'Demo marked failed - schedule it again when ready.') : 'Refused by the rules.'; data.msgType = okd ? 'success' : 'error'; }
       }
     } catch (e) { data.msg = String(e); data.msgType = 'error'; }
     a = load();
@@ -233,16 +254,18 @@
     reviewer: a.reviewer.getDisplayValue(), score: a.getValue('score') || '', due: a.getDisplayValue('due_date'), submittedOn: a.getDisplayValue('submitted_on')
   };
   data.files = [];
-  var att = new GlideRecord('sys_attachment'); att.addQuery('table_name', T + 'asgn'); att.addQuery('table_sys_id', a.getUniqueValue()); att.query();
+  var att = new GlideRecordSecure('sys_attachment'); att.addQuery('table_name', T + 'asgn'); att.addQuery('table_sys_id', a.getUniqueValue()); att.query();
   while (att.next()) data.files.push({ name: att.getValue('file_name'), link: '/sys_attachment.do?sys_id=' + att.getUniqueValue() });
   data.timeline = [];
-  var j = new GlideRecord('sys_journal_field'); j.addQuery('name', T + 'asgn'); j.addQuery('element_id', a.getUniqueValue()); j.orderByDesc('sys_created_on'); j.setLimit(10); j.query();
+  var j = new GlideRecordSecure('sys_journal_field'); j.addQuery('name', T + 'asgn'); j.addQuery('element_id', a.getUniqueValue()); j.orderByDesc('sys_created_on'); j.setLimit(10); j.query();
   while (j.next()) data.timeline.push({ when: j.getDisplayValue('sys_created_on'), who: j.getValue('sys_created_by'), text: j.getValue('value') });
   data.canClaim = st == '30' && a.reviewer.nil() && isReviewer && !ownWork;
   var demoReq = a.getValue('demo_required') == '1', demoSt = a.getValue('demo_status');
   data.canDecide = (mine || isAdmin) && (st == '30' || st == '40');
   data.canDemo = (mine || isAdmin) && (st == '40' || st == '45') && demoReq && demoSt == 'scheduled';
   data.demoBlocksApprove = demoReq && demoSt != 'passed';
+  data.canSchedule = (mine || isAdmin) && st == '40' && demoReq && demoSt != 'scheduled' && demoSt != 'passed'; // DTS-SCHED-DEMO
+  data.demoWhen = ''; ['demo_scheduled_on', 'demo_date', 'demo_datetime', 'demo_scheduled'].forEach(function (f) { if (!data.demoWhen && a.isValidField(f) && a.getValue(f)) data.demoWhen = a.getDisplayValue(f); });
   data.review = buildQnr('review'); data.reviewPct = pct(data.review);
   data.demo = buildQnr('demo'); data.demoPct = pct(data.demo);
   data.qMissing = !Q_OK;
@@ -253,14 +276,14 @@
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-10-12 13:37:30</sys_created_on>
         <sys_id>986d598793b30f904096fb97dd03d6eb</sys_id>
-        <sys_mod_count>0</sys_mod_count>
+        <sys_mod_count>18</sys_mod_count>
         <sys_name>DTS Review Screen</sys_name>
         <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
         <sys_policy/>
         <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
         <sys_update_name>sp_widget_986d598793b30f904096fb97dd03d6eb</sys_update_name>
-        <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-10-12 13:37:30</sys_updated_on>
+        <sys_updated_by>hemanthkumar@druthion.com</sys_updated_by>
+        <sys_updated_on>2026-12-01 17:21:42</sys_updated_on>
         <template><![CDATA[<div class="dts-review">
   <div ng-if="c.data.denied" class="rv-panel rv-empty">
     <div class="rv-h">ACCESS DENIED</div><p>{{c.data.denied}}</p>
@@ -302,6 +325,9 @@
         <div class="rv-panel" ng-if="c.data.a.demoRequired">
           <div class="rv-h">DEMO</div>
           <p>Status: <b>{{c.data.a.demoStatus}}</b><span ng-if="c.data.a.demoReason"> &middot; Reason: {{c.data.a.demoReason}}</span></p>
+          <p ng-if="c.data.demoWhen">Scheduled for: <b>{{c.data.demoWhen}}</b></p>
+          <div class="rv-actions" ng-if="c.data.canSchedule"><input type="datetime-local" class="rv-in" ng-model="c.demoWhen" aria-label="Demo date and time"><button class="rv-btn ok" ng-click="c.scheduleDemo()" ng-disabled="c.busy || !c.demoWhen">&#128197; SCHEDULE DEMO</button></div>
+          <p class="rv-muted" ng-if="c.data.canSchedule">Pick the date and time agreed with the participant. After the demo, mark it passed or failed here.</p>
         </div>
         <div class="rv-panel" ng-if="c.data.timeline.length">
           <div class="rv-h">ACTIVITY</div>

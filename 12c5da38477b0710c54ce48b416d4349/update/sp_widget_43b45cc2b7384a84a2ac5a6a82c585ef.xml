@@ -1,10 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
     <sp_widget action="INSERT_OR_UPDATE">
         <category>custom</category>
-        <client_script><![CDATA[api.controller = function() {
+        <client_script><![CDATA[api.controller = function($location) {
+  /* DTS-SAFE-NAV: only same-portal links (?id=...) - instance scan: open redirection */
+  var dtsGo = function (u) { u = String(u || ''); var i = u.indexOf('?'); if (i < 0) return; var pre = u.substring(0, i).replace(/^\/+/, ''); if (pre.indexOf('/') > -1 || pre.indexOf(':') > -1) return; var o = {}; u.substring(i + 1).split('#')[0].split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) o[decodeURIComponent(p[0])] = decodeURIComponent(p.slice(1).join('=') || ''); }); $location.search(o); };
+
     var c = this;
     c.viewChallenge = function(id) {
-        window.location.href = '?id=x_drtes_dts_tale_0_challenge&sys_id=' + id;
+        dtsGo('?id=x_drtes_dts_tale_0_challenge&sys_id=' + id);
     };
 };
 ]]></client_script>
@@ -25,7 +28,7 @@
         <name>DTS Challenges List</name>
         <option_schema/>
         <public>false</public>
-        <roles/>
+        <roles>x_drtes_dts_tale_0.user</roles>
         <script><![CDATA[(function() {
     var svc = new x_drtes_dts_tale_0.DtsPortalService();
     data.challenges = svc.getChallenges('');
@@ -36,14 +39,14 @@
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-10-05 20:28:25</sys_created_on>
         <sys_id>43b45cc2b7384a84a2ac5a6a82c585ef</sys_id>
-        <sys_mod_count>0</sys_mod_count>
+        <sys_mod_count>3</sys_mod_count>
         <sys_name>DTS Challenges List</sys_name>
         <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
         <sys_policy/>
         <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
         <sys_update_name>sp_widget_43b45cc2b7384a84a2ac5a6a82c585ef</sys_update_name>
-        <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-10-05 20:28:25</sys_updated_on>
+        <sys_updated_by>udayavpsb@druthion.com</sys_updated_by>
+        <sys_updated_on>2026-11-27 08:18:00</sys_updated_on>
         <template><![CDATA[<div class="dts-challenges">
   <h3><i class="fa fa-puzzle-piece"></i> Challenges</h3>
   <div ng-if="!c.data.challenges.length" class="text-center text-muted" style="padding:30px 0">
@@ -62,7 +65,6 @@
       </div>
     </div>
   </div>
-</div>
-]]></template>
+</div>]]></template>
     </sp_widget>
 </record_update>
