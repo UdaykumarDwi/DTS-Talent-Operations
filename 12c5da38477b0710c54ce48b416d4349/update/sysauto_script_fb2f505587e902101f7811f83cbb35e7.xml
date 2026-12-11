@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sysauto_script">
+    <sysauto_script action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <advanced>false</advanced>
+        <business_calendar/>
+        <condition/>
+        <conditional>false</conditional>
+        <entered_run_end/>
+        <entered_run_start/>
+        <entered_time/>
+        <max_drift/>
+        <name>Update HAM/SAM CDS Jobs as On Demand</name>
+        <offset/>
+        <offset_type>0</offset_type>
+        <repeat_every/>
+        <run_as display_value="Mounika Katta">d33115d893998b507bdd327efaba1004</run_as>
+        <run_as_tz/>
+        <run_dayofmonth>1</run_dayofmonth>
+        <run_dayofweek>1</run_dayofweek>
+        <run_daysofweek/>
+        <run_end/>
+        <run_month/>
+        <run_period>1970-01-01 00:05:00</run_period>
+        <run_start>2026-12-09 08:00:00</run_start>
+        <run_time/>
+        <run_type>periodically</run_type>
+        <run_weekinmonth/>
+        <script><![CDATA[function updateSAMHAMCDSJobstoFuture() { 
+        var cdsClientSchedules = new GlideRecord('cds_client_schedule'); 
+        if (!cdsClientSchedules.isValid()) { 
+            return; 
+        } 
+        cdsClientSchedules.addQuery('table.server_table', 'STARTSWITH', 'sam_server').addOrCondition('table.server_table', 'STARTSWITH', 'ham_server'); 
+        //cdsClientSchedules.addNotNullQuery('last_updated_on'); 
+        //cdsClientSchedules.addQuery('last_updated_on','<=','javascript:gs.endOfThisWeek()'); 
+		cdsClientSchedules.addQuery('run_type','!=','on_demand'); 
+        cdsClientSchedules.query(); 
+        var outputs = []; 
+        while (cdsClientSchedules.next()) { 
+            outputs.push(cdsClientSchedules.getDisplayValue('table') + ' : ' + cdsClientSchedules.getValue('last_updated_on') + ' : ' + cdsClientSchedules.getValue('run_type')); 
+            //var DISABLED_DATE = new GlideDateTime(cdsClientSchedules.getValue('last_updated_on')); 
+            //DISABLED_DATE.addDaysUTC(3650); 
+            //cdsClientSchedules.setValue('last_updated_on', DISABLED_DATE); 
+            cdsClientSchedules.setValue('run_type','on_demand'); 
+            cdsClientSchedules.update(); 
+        } 
+        gs.info(outputs.join('@')); 
+    } 
+    updateSAMHAMCDSJobstoFuture();]]></script>
+        <sys_class_name>sysauto_script</sys_class_name>
+        <sys_created_by>Mounikak@druthion.com</sys_created_by>
+        <sys_created_on>2026-12-09 17:02:21</sys_created_on>
+        <sys_id>fb2f505587e902101f7811f83cbb35e7</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Update HAM/SAM CDS Jobs as On Demand</sys_name>
+        <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
+        <sys_update_name>sysauto_script_fb2f505587e902101f7811f83cbb35e7</sys_update_name>
+        <sys_updated_by>Mounikak@druthion.com</sys_updated_by>
+        <sys_updated_on>2026-12-09 17:02:21</sys_updated_on>
+        <time_zone/>
+        <upgrade_safe>false</upgrade_safe>
+    </sysauto_script>
+</record_update>

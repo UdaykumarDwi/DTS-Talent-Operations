@@ -1,46 +1,46 @@
 <?xml version="1.0" encoding="UTF-8"?><database>
     <element db_object_id="4e8c5a2212ee41a795e85bdc3df662a7" label="Talent Profile" name="x_drtes_dts_tale_0_prof" type="collection">
+        <element label="Adjustment Reason" max_length="255" name="adjustment_reason" type="string"/>
+        <element label="Conversion Eligible On" max_length="40" name="conversion_eligible_on" read_only="true" read_only_option="instance_configured" type="glide_date_time"/>
         <element label="Total XP" max_length="40" name="total_xp" read_only="true" read_only_option="instance_configured" type="integer"/>
-        <element label="Conversion Comments" max_length="1000" name="conversion_comments" type="string"/>
-        <element label="Readiness Required" max_length="40" name="readiness_required" read_only="true" read_only_option="instance_configured" type="integer"/>
-        <element choice="1" label="Talent Type" mandatory="true" max_length="40" name="talent_type" type="choice">
-            <choice>
-                <element inactive_on_update="false" label="Contractor" sequence="3" value="contractor"/>
-                <element inactive_on_update="false" label="Employee" sequence="2" value="employee"/>
-                <element inactive_on_update="false" label="Trainee" sequence="1" value="trainee"/>
-            </choice>
-        </element>
         <element label="CSA Eligible On" max_length="40" name="csa_eligible_on" read_only="true" read_only_option="instance_configured" type="glide_date_time"/>
+        <element label="Primary Track" max_length="32" name="primary_track" reference="x_drtes_dts_tale_0_ltrack" type="reference"/>
+        <element label="Active" max_length="40" name="active" type="boolean"/>
+        <element label="Readiness Met" max_length="40" name="readiness_met" read_only="true" read_only_option="instance_configured" type="integer"/>
+        <element label="Readiness Required" max_length="40" name="readiness_required" read_only="true" read_only_option="instance_configured" type="integer"/>
         <element choice="1" default="1" label="Current Level" max_length="40" name="current_level" read_only="true" read_only_option="instance_configured" type="integer">
             <choice>
+                <element inactive_on_update="false" label="Level 1" sequence="10" value="1"/>
+                <element inactive_on_update="false" label="Level 2" sequence="20" value="2"/>
                 <element inactive_on_update="false" label="Level 3" sequence="30" value="3"/>
                 <element inactive_on_update="false" label="Level 4" sequence="40" value="4"/>
                 <element inactive_on_update="false" label="Level 5" sequence="50" value="5"/>
-                <element inactive_on_update="false" label="Level 1" sequence="10" value="1"/>
-                <element inactive_on_update="false" label="Level 2" sequence="20" value="2"/>
             </choice>
         </element>
-        <element label="Converted By" max_length="32" name="converted_by" reference="sys_user" type="reference"/>
-        <element label="CSA Eligible" max_length="40" name="csa_eligible" read_only="true" read_only_option="instance_configured" type="boolean"/>
-        <element default="javascript:global.getNextObjNumberPadded();" label="Number" max_length="40" name="number" type="string"/>
-        <element label="Adjustment Reason" max_length="255" name="adjustment_reason" type="string"/>
-        <element label="Primary Track" max_length="32" name="primary_track" reference="x_drtes_dts_tale_0_ltrack" type="reference"/>
         <element label="Converted On" max_length="40" name="converted_on" type="glide_date_time"/>
-        <element label="Manager" max_length="32" name="manager" reference="sys_user" type="reference"/>
-        <element label="Readiness Gaps" max_length="4000" name="readiness_gaps" read_only="true" read_only_option="instance_configured" type="string"/>
-        <element label="Conversion Eligible On" max_length="40" name="conversion_eligible_on" read_only="true" read_only_option="instance_configured" type="glide_date_time"/>
-        <element label="Readiness Met" max_length="40" name="readiness_met" read_only="true" read_only_option="instance_configured" type="integer"/>
-        <element label="Active" max_length="40" name="active" type="boolean"/>
         <element display="true" label="User" mandatory="true" max_length="32" name="user" reference="sys_user" type="reference" unique="true"/>
+        <element label="Converted By" max_length="32" name="converted_by" reference="sys_user" type="reference"/>
+        <element label="Manager" max_length="32" name="manager" reference="sys_user" type="reference"/>
         <element label="Adjustment XP" max_length="40" name="adjustment_xp" type="integer"/>
+        <element choice="1" label="Talent Type" mandatory="true" max_length="40" name="talent_type" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Trainee" sequence="1" value="trainee"/>
+                <element inactive_on_update="false" label="Employee" sequence="2" value="employee"/>
+                <element inactive_on_update="false" label="Contractor" sequence="3" value="contractor"/>
+            </choice>
+        </element>
+        <element default="javascript:global.getNextObjNumberPadded();" label="Number" max_length="40" name="number" type="string"/>
+        <element label="CSA Eligible" max_length="40" name="csa_eligible" read_only="true" read_only_option="instance_configured" type="boolean"/>
+        <element label="Readiness Gaps" max_length="4000" name="readiness_gaps" read_only="true" read_only_option="instance_configured" type="string"/>
         <element label="Status" max_length="40" name="status" type="choice">
             <choice>
-                <element inactive_on_update="false" label="Converted" sequence="4" value="converted"/>
-                <element inactive_on_update="false" label="Conversion Eligible" sequence="3" value="conversion_eligible"/>
-                <element inactive_on_update="false" label="Inactive" sequence="2" value="inactive"/>
                 <element inactive_on_update="false" label="Active" sequence="1" value="active"/>
+                <element inactive_on_update="false" label="Inactive" sequence="2" value="inactive"/>
+                <element inactive_on_update="false" label="Conversion Eligible" sequence="3" value="conversion_eligible"/>
+                <element inactive_on_update="false" label="Converted" sequence="4" value="converted"/>
             </choice>
         </element>
+        <element label="Conversion Comments" max_length="1000" name="conversion_comments" type="string"/>
         <index name="index">
             <element name="converted_by"/>
         </index>

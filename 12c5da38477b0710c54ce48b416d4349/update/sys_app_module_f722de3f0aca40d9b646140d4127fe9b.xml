@@ -4,7 +4,7 @@
         <application display_value="DTS Talent Administration">f9ca0c84d1974cdc9db4047ec6f227d2</application>
         <assessment/>
         <device_type/>
-        <filter table="x_drtes_dts_tale_0_prof">status=conversion_eligible<item endquery="false" field="status" goto="false" newquery="false" operator="=" or="false" value="conversion_eligible"/>
+        <filter table="x_drtes_dts_tale_0_prof">status=conversion_eligible<item display_value="Conversion Eligible" endquery="false" field="status" goto="false" newquery="false" operator="=" or="false" value="conversion_eligible"/>
         </filter>
         <hint/>
         <homepage/>

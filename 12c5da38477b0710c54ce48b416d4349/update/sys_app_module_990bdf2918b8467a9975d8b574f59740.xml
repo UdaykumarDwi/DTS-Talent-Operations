@@ -4,8 +4,8 @@
         <application display_value="DTS Talent Administration">f9ca0c84d1974cdc9db4047ec6f227d2</application>
         <assessment/>
         <device_type/>
-        <filter table="x_drtes_dts_tale_0_asgn">active=true^due_dateLESSTHANjavascript:gs.nowDateTime()<item endquery="false" field="active" goto="false" newquery="false" operator="=" or="false" value="true"/>
-            <item endquery="false" field="due_date" goto="false" newquery="false" operator="LESSTHAN" or="false" value="javascript:gs.nowDateTime()"/>
+        <filter table="x_drtes_dts_tale_0_asgn">active=true^due_date&lt;javascript:gs.nowDateTime()<item endquery="false" field="active" goto="false" newquery="false" operator="=" or="false" value="true"/>
+            <item endquery="false" field="due_date" goto="false" newquery="false" operator="&lt;" or="false" value="javascript:gs.nowDateTime()"/>
         </filter>
         <hint/>
         <homepage/>
@@ -29,15 +29,15 @@
         <sys_domain>global</sys_domain>
         <sys_domain_path>/</sys_domain_path>
         <sys_id>990bdf2918b8467a9975d8b574f59740</sys_id>
-        <sys_mod_count>1</sys_mod_count>
+        <sys_mod_count>2</sys_mod_count>
         <sys_name>Overdue Assignments</sys_name>
         <sys_overrides/>
         <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
         <sys_policy/>
         <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
         <sys_update_name>sys_app_module_990bdf2918b8467a9975d8b574f59740</sys_update_name>
-        <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-10-12 15:34:16</sys_updated_on>
+        <sys_updated_by>udayavpsb@druthion.com</sys_updated_by>
+        <sys_updated_on>2026-10-12 16:36:58</sys_updated_on>
         <timeline_page/>
         <title>Overdue Assignments</title>
         <uncancelable>false</uncancelable>
