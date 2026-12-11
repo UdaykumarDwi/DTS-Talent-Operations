@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="2754c8d718374c95bd1fbf7e763ebed7" label="Profile Skill" name="x_drtes_dts_tale_0_pskill" type="collection">
+        <element label="Skill" mandatory="true" max_length="32" name="skill" reference="x_drtes_dts_tale_0_skill" type="reference"/>
+        <element label="Profile" mandatory="true" max_length="32" name="profile" reference="x_drtes_dts_tale_0_prof" type="reference"/>
+        <element label="Verified On" max_length="40" name="verified_on" type="glide_date_time"/>
+        <element label="Credential ID" max_length="100" name="credential_id" type="string"/>
+        <element label="Expires On" max_length="40" name="expires_on" type="glide_date"/>
+        <element label="Verified By" max_length="32" name="verified_by" reference="sys_user" type="reference"/>
+        <element label="Source Assignment" max_length="32" name="source_assignment" reference="x_drtes_dts_tale_0_asgn" type="reference"/>
+        <element choice="1" label="Proficiency Level" max_length="40" name="proficiency_level" type="integer">
+            <choice>
+                <element inactive_on_update="false" label="1 - Awareness" sequence="10" value="1"/>
+                <element inactive_on_update="false" label="2 - Foundation" sequence="20" value="2"/>
+                <element inactive_on_update="false" label="3 - Practitioner" sequence="30" value="3"/>
+                <element inactive_on_update="false" label="4 - Advanced" sequence="40" value="4"/>
+                <element inactive_on_update="false" label="5 - Expert" sequence="50" value="5"/>
+            </choice>
+        </element>
+        <element label="Source" max_length="40" name="source" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Manual" sequence="1" value="manual"/>
+                <element inactive_on_update="false" label="Credential" sequence="2" value="credential"/>
+                <element inactive_on_update="false" label="Challenge" sequence="3" value="challenge"/>
+            </choice>
+        </element>
+        <element label="Verified" max_length="40" name="verified" type="boolean"/>
+        <element label="Credential Name" max_length="100" name="credential_name" type="string"/>
+        <index name="index">
+            <element name="profile"/>
+        </index>
+        <index name="index2">
+            <element name="skill"/>
+        </index>
+        <index name="index3">
+            <element name="source_assignment"/>
+        </index>
+        <index name="index4">
+            <element name="verified_by"/>
+        </index>
+    </element>
+</database>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_security_acl">
+    <sys_security_acl action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <admin_overrides>true</admin_overrides>
+        <advanced>true</advanced>
+        <applies_to/>
+        <condition/>
+        <controlled_by_refs/>
+        <decision_type>allow</decision_type>
+        <description>Allow create for records in x_drtes_dts_tale_0_prof, for users with role x_drtes_dts_tale_0.user, and if the ACL script returns true.</description>
+        <local_or_existing>Existing</local_or_existing>
+        <name>x_drtes_dts_tale_0_prof</name>
+        <operation display_value="create">create</operation>
+        <script><![CDATA[answer = gs.getSession().isLoggedIn();
+if (!answer) {
+    answer = gs.getProperty('glide.security.allow_unauth_roleless_acl', false);
+}]]></script>
+        <security_attribute/>
+        <sys_class_name>sys_security_acl</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-05 22:31:01</sys_created_on>
+        <sys_id>9b549f34c3bfcb50f3777addd4013194</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_name>x_drtes_dts_tale_0_prof</sys_name>
+        <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
+        <sys_update_name>sys_security_acl_9b549f34c3bfcb50f3777addd4013194</sys_update_name>
+        <sys_updated_by>udayavpsb@druthion.com</sys_updated_by>
+        <sys_updated_on>2026-11-27 08:19:29</sys_updated_on>
+        <type display_value="record">record</type>
+    </sys_security_acl>
+</record_update>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_alias">
+    <sys_alias action="INSERT_OR_UPDATE">
+        <configuration_template/>
+        <connection_type>http_connection</connection_type>
+        <description>HTTP connection to the external AI review service. Configure the URL and credentials on the instance after deployment.</description>
+        <id>x_drtes_dts_tale_0.DTS_AI_Review_Provider</id>
+        <is_internal>false</is_internal>
+        <multiple_connections>false</multiple_connections>
+        <name>DTS AI Review Provider</name>
+        <parent/>
+        <retry_policy display_value="Default HTTP Retry Policy">ef751ff07301330025d71afe2ff6a7f9</retry_policy>
+        <sys_class_name>sys_alias</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-05 22:12:35</sys_created_on>
+        <sys_id>8620b397bb6d4b44afbd4ee672bab663</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_drtes_dts_tale_0.DTS_AI_Review_Provider</sys_name>
+        <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
+        <sys_update_name>sys_alias_8620b397bb6d4b44afbd4ee672bab663</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-05 22:12:35</sys_updated_on>
+        <type>connection</type>
+    </sys_alias>
+</record_update>

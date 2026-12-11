@@ -1,0 +1,311 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function($location) {
+  /* DTS-SAFE-NAV: only same-portal links (?id=...) - instance scan: open redirection */
+  var dtsGo = function (u) { u = String(u || ''); var i = u.indexOf('?'); if (i < 0) return; var pre = u.substring(0, i).replace(/^\/+/, ''); if (pre.indexOf('/') > -1 || pre.indexOf(':') > -1) return; var o = {}; u.substring(i + 1).split('#')[0].split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) o[decodeURIComponent(p[0])] = decodeURIComponent(p.slice(1).join('=') || ''); }); $location.search(o); };
+
+    var c = this;
+    c.navigateTo = function(page, id) {
+        var url = '?id=x_drtes_dts_tale_0_' + page;
+        if (id) url += '&sys_id=' + id;
+        dtsGo(url);
+    };
+};
+]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.dts-home .dts-xp { font-size: 32px; font-weight: bold; color: $brand-primary; }
+.dts-home .dts-card { transition: box-shadow 0.2s; }
+.dts-home .dts-card:hover { box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+.dts-home .progress { height: 12px; margin-top: 8px; }
+</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>x_drtes_dts_tale_0_home_widget</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+}]]></link>
+        <name>DTS Home Dashboard</name>
+        <option_schema/>
+        <public>false</public>
+        <roles>x_drtes_dts_tale_0.user</roles>
+        <script><![CDATA[(function() {
+    var svc = new x_drtes_dts_tale_0.DtsPortalService();
+    var home = svc.getHomeData();
+
+    data.hasProfile = home.hasProfile;
+    data.profile = home.profile || {};
+    data.nextLevelXp = home.nextLevelXp || 0;
+    data.progress = home.progress || 0;
+    data.milestones = home.milestones || [];
+    data.nextActions = home.nextActions || [];
+
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-05 20:28:25</sys_created_on>
+        <sys_id>806be09b10c54c00a31d74ef3581df0a</sys_id>
+        <sys_mod_count>13</sys_mod_count>
+        <sys_name>DTS Home Dashboard</sys_name>
+        <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
+        <sys_update_name>sp_widget_806be09b10c54c00a31d74ef3581df0a</sys_update_name>
+        <sys_updated_by>udayavpsb@druthion.com</sys_updated_by>
+        <sys_updated_on>2026-11-27 08:18:01</sys_updated_on>
+        <template><![CDATA[```html
+<div class="dts-console">
+  <div class="scan"></div>
+
+  <div ng-if="!data.ok" class="panel empty">
+    <div class="glitch">Required Permission from Admin</div>
+    <p>You don't have a Talent Profile yet. Ask your manager to set one up.</p>
+  </div>
+
+  <div ng-if="data.ok">
+
+    <!-- PLAYER HUD -->
+    <section class="hud panel">
+      <div class="avatar">
+        <div class="ring" style="--pct: {{data.player.pct}}">
+          <span class="initials">{{data.player.initials}}</span>
+        </div>
+        <span class="lv">LV {{data.player.level}}</span>
+      </div>
+
+      <div class="who">
+        <div class="tag">PLAYER 1</div>
+        <h1>{{data.player.name}}</h1>
+        <div class="sub">
+          {{data.player.type}} &middot; {{data.player.track}}
+        </div>
+
+        <div class="xpbar"
+             role="progressbar"
+             aria-valuenow="{{data.player.pct}}"
+             aria-valuemin="0"
+             aria-valuemax="100">
+          <div class="fill" style="width: {{data.player.pct}}%"></div>
+        </div>
+
+        <div class="xptext">
+          <b>{{data.player.into}}</b> / 1000 XP
+          &nbsp;&middot;&nbsp;
+          {{data.player.toNext}} XP to LV {{data.player.level + 1}}
+        </div>
+      </div>
+
+      <div class="badge" ng-class="{on: data.player.csa}">
+        <div class="ico">&#9733;</div>
+        <div class="t">CSA</div>
+        <div class="s">
+          {{data.player.csa ? 'UNLOCKED' : 'LOCKED · ' + data.player.csaAt + ' XP'}}
+        </div>
+      </div>
+    </section>
+
+    <!-- PLAYER STATISTICS -->
+    <section class="stats">
+      <div class="stat c1">
+        <div class="v">{{data.player.xp}}</div>
+        <div class="k">TOTAL XP</div>
+      </div>
+
+      <div class="stat c2">
+        <div class="v">{{data.player.cleared}}</div>
+        <div class="k">MISSIONS CLEARED</div>
+      </div>
+
+      <div class="stat c3">
+        <div class="v">{{data.player.skills}}</div>
+        <div class="k">SKILLS UNLOCKED</div>
+      </div>
+
+      <div class="stat c4">
+        <div class="v">
+          #{{data.player.rank}}
+          <small ng-if="data.player.players">/{{data.player.players}}</small>
+        </div>
+        <div class="k">RANK</div>
+      </div>
+    </section>
+
+    <!-- QUEST LANES -->
+    <section class="lanes">
+
+      <!-- UPCOMING QUESTS -->
+      <div class="lane up">
+        <h2>
+          <span class="dot"></span>
+          UPCOMING
+          <em>{{data.upcoming.length + (data.nextMission ? 1 : 0)}}</em>
+        </h2>
+
+        <a class="quest"
+           ng-repeat="q in data.upcoming"
+           ng-href="?id=x_drtes_dts_tale_0_assignment&sys_id={{q.id}}">
+
+          <div class="row1">
+            <span class="code">{{q.code}}</span>
+            <span class="reward">+{{q.xp}} XP</span>
+          </div>
+
+          <div class="title">{{q.title}}</div>
+
+          <div class="row2">
+            <span class="diff">{{q.difficulty}}</span>
+
+            <span class="due"
+                  ng-class="{late: q.overdue}"
+                  ng-if="q.days !== null">
+              {{q.overdue ? 'OVERDUE ' + (-q.days) + 'd' : 'DUE IN ' + q.days + 'd'}}
+            </span>
+          </div>
+
+          <div class="cta">&#9654; PRESS START</div>
+        </a>
+
+        <!-- NEXT MISSION -->
+        <a class="quest new"
+           ng-if="data.nextMission"
+           ng-href="?id=x_drtes_dts_tale_0_challenge&sys_id={{data.nextMission.id}}">
+
+          <div class="row1">
+            <span class="code">{{data.nextMission.code}}</span>
+            <span class="reward">+{{data.nextMission.xp}} XP</span>
+          </div>
+
+          <div class="title">{{data.nextMission.title}}</div>
+
+          <div class="row2">
+            <span class="diff">
+              NEXT ON YOUR TRACK &middot; {{data.nextMission.level}}
+            </span>
+          </div>
+
+          <div class="cta ghost">VIEW QUEST</div>
+        </a>
+
+        <div class="none"
+             ng-if="!data.upcoming.length && !data.nextMission">
+          No quests queued.
+        </div>
+      </div>
+
+      <!-- IN-PROGRESS QUESTS -->
+      <div class="lane go">
+        <h2>
+          <span class="dot"></span>
+          IN PROGRESS
+          <em>{{data.ongoing.length}}</em>
+        </h2>
+
+        <a class="quest"
+           ng-repeat="q in data.ongoing"
+           ng-href="?id=x_drtes_dts_tale_0_assignment&sys_id={{q.id}}">
+
+          <div class="row1">
+            <span class="code">{{q.code}}</span>
+            <span class="reward">+{{q.xp}} XP</span>
+          </div>
+
+          <div class="title">{{q.title}}</div>
+
+          <div class="row2">
+            <span class="diff" ng-class="{warn: q.state == '50'}">
+              {{q.state == '50' ? 'REVISION REQUESTED' : 'IN PROGRESS'}}
+            </span>
+
+            <span class="due"
+                  ng-class="{late: q.overdue}"
+                  ng-if="q.days !== null">
+              {{q.overdue ? 'OVERDUE ' + (-q.days) + 'd' : q.days + 'd LEFT'}}
+            </span>
+          </div>
+
+          <div class="cta">&#9654; CONTINUE</div>
+        </a>
+
+        <div class="none" ng-if="!data.ongoing.length">
+          Nothing in progress. Start a quest!
+        </div>
+      </div>
+
+      <!-- AWAITING REVIEW -->
+      <div class="lane wait">
+        <h2>
+          <span class="dot"></span>
+          AWAITING REVIEW
+          <em>{{data.pending.length}}</em>
+        </h2>
+
+        <a class="quest"
+           ng-repeat="q in data.pending"
+           ng-href="?id=x_drtes_dts_tale_0_assignment&sys_id={{q.id}}">
+
+          <div class="row1">
+            <span class="code">{{q.code}}</span>
+            <span class="reward">+{{q.xp}} XP</span>
+          </div>
+
+          <div class="title">{{q.title}}</div>
+
+          <div class="row2">
+            <span class="diff">{{q.stateLabel | uppercase}}</span>
+
+            <span class="rev" ng-if="q.reviewer">
+              &#9673; {{q.reviewer}}
+            </span>
+          </div>
+
+          <div class="cta ghost" ng-if="q.demo == 'scheduled'">
+            DEMO SCHEDULED
+          </div>
+
+          <div class="cta ghost"
+               ng-if="q.state == '45' && q.demo != 'scheduled'">
+            &#9654; SCHEDULE DEMO
+          </div>
+
+          <div class="cta ghost"
+               ng-if="q.state != '45' && q.demo != 'scheduled'">
+            WAITING FOR REVIEWER
+          </div>
+        </a>
+
+        <div class="none" ng-if="!data.pending.length">
+          Nothing waiting on a reviewer.
+        </div>
+      </div>
+
+    </section>
+
+    <!-- VICTORY RECORDS -->
+    <section class="loot panel" ng-if="data.loot.length">
+      <h2>Victory Records</h2>
+
+      <div class="item" ng-repeat="l in data.loot">
+        <span class="amt" ng-class="{neg: l.delta < 0}">
+          {{l.delta > 0 ? '+' : ''}}{{l.delta}} XP
+        </span>
+
+        <span class="what">
+          {{l.source}}
+          <span ng-if="l.code"> &middot; {{l.code}}</span>
+        </span>
+
+        <span class="when">{{l.when}}</span>
+      </div>
+    </section>
+
+  </div>
+</div>
+```
+]]></template>
+    </sp_widget>
+</record_update>

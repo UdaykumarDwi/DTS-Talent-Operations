@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_ui_form_sections form_id="04b50484f9b14c1f8716f58805398abd" sys_domain="global" table="x_drtes_dts_tale_0_challenge" version="3">
+        <sys_ui_form_section action="INSERT_OR_UPDATE">
+            <position>0</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-10-05 22:29:48</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>6c71f4ba77c44e3d934394e2acb9f67e</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_overrides/>
+            <sys_ui_form display_value="x_drtes_dts_tale_0_challenge" name="x_drtes_dts_tale_0_challenge" sys_domain="global" view="Default view">04b50484f9b14c1f8716f58805398abd</sys_ui_form>
+            <sys_ui_section caption="Challenge" display_value="Challenge" name="x_drtes_dts_tale_0_challenge" sys_domain="global" view="Default view">80b263301fb0407e8c86a32948de3558</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-10-05 22:29:48</sys_updated_on>
+        </sys_ui_form_section>
+        <sys_ui_form_section action="INSERT_OR_UPDATE">
+            <position>1</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-10-05 22:29:48</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>03141508dc3b4db993934b248292d4f3</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_overrides/>
+            <sys_ui_form display_value="x_drtes_dts_tale_0_challenge" name="x_drtes_dts_tale_0_challenge" sys_domain="global" view="Default view">04b50484f9b14c1f8716f58805398abd</sys_ui_form>
+            <sys_ui_section caption="Content" display_value="Content" name="x_drtes_dts_tale_0_challenge" sys_domain="global" view="Default view">cd67a84a250c4208bc21a9b6a01575c4</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-10-05 22:29:48</sys_updated_on>
+        </sys_ui_form_section>
+        <sys_ui_form_section action="INSERT_OR_UPDATE">
+            <position>2</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-10-05 22:29:48</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>0aaabdfd136f40e798dfb5e9a6b97c72</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_overrides/>
+            <sys_ui_form display_value="x_drtes_dts_tale_0_challenge" name="x_drtes_dts_tale_0_challenge" sys_domain="global" view="Default view">04b50484f9b14c1f8716f58805398abd</sys_ui_form>
+            <sys_ui_section caption="Governance" display_value="Governance" name="x_drtes_dts_tale_0_challenge" sys_domain="global" view="Default view">029249948bfe446faa0db21220dc4b1a</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-10-05 22:29:48</sys_updated_on>
+        </sys_ui_form_section>
+        <sys_ui_form action="INSERT_OR_UPDATE">
+            <name>x_drtes_dts_tale_0_challenge</name>
+            <roles/>
+            <sys_class_name>sys_ui_form</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-10-05 18:12:19</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>04b50484f9b14c1f8716f58805398abd</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>x_drtes_dts_tale_0_challenge</sys_name>
+            <sys_overrides/>
+            <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
+            <sys_update_name>sys_ui_form_sections_04b50484f9b14c1f8716f58805398abd</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-10-05 18:12:19</sys_updated_on>
+            <sys_user/>
+            <view display_value="Default view" name="NULL">Default view</view>
+            <view_name/>
+        </sys_ui_form>
+    </sys_ui_form_sections>
+</record_update>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="4ff27d0393770f904096fb97dd03d669" label="Questionnaire Answer" max_length="40" name="x_drtes_dts_tale_0_qnr_a" type="collection">
+        <element label="Score" max_length="40" name="score" type="integer"/>
+        <element label="Comment" max_length="1000" name="comment" type="string"/>
+        <element label="Answered By" max_length="32" name="answered_by" reference="sys_user" type="reference"/>
+        <element choice="1" default="review" label="Type" max_length="40" name="type" type="string">
+            <choice>
+                <element inactive_on_update="false" label="Review" sequence="10" value="review"/>
+                <element inactive_on_update="false" label="Demo" sequence="20" value="demo"/>
+            </choice>
+        </element>
+        <element label="Question" mandatory="true" max_length="32" name="question" reference="x_drtes_dts_tale_0_qnr_q" type="reference"/>
+        <element label="Yes" max_length="40" name="yes_no" type="boolean"/>
+        <element label="Answered On" max_length="40" name="answered_on" type="glide_date_time"/>
+        <element label="Assignment" mandatory="true" max_length="32" name="assignment" reference="x_drtes_dts_tale_0_asgn" type="reference"/>
+        <index name="index">
+            <element name="answered_by"/>
+        </index>
+        <index name="index2">
+            <element name="assignment"/>
+        </index>
+        <index name="index3">
+            <element name="question"/>
+        </index>
+    </element>
+</database>

@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_header_footer">
+    <sp_header_footer action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function ($document, $scope) {
+  /* DTS header: burger menu (mobile) and user menu; closes the user menu on an outside click. */
+  var c = this;
+  c.open = false;
+  c.menu = false;
+  var close = function (e) {
+    if (!c.menu) return;
+    var el = e.target;
+    while (el) { if (el.classList && el.classList.contains('dtsh-me')) return; el = el.parentNode; }
+    $scope.$applyAsync(function () { c.menu = false; });
+  };
+  $document.on('click', close);
+  $scope.$on('$destroy', function () { $document.off('click', close); });
+};
+]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.dtsh { --c-bg:#0a1628; --c-line:#1e2a4a; --c-ink:#e6efff; --c-quiet:#8a97b8; --c-cyan:#29b6f6; --c-mag:#81d4fa;
+  position:relative; display:flex; align-items:center; gap:24px; min-height:68px; padding:0 32px;
+  background:var(--c-bg); border-bottom:1px solid var(--c-line); font-family:'Rajdhani','Segoe UI',Arial,sans-serif; z-index:50; }
+.dtsh a { text-decoration:none; }
+.dtsh-brand { display:flex; align-items:center; gap:10px; color:var(--c-ink); flex-shrink:0; }
+.dtsh-logo { font-weight:700; font-size:16px; letter-spacing:1px; color:#0a1628; background:var(--c-cyan); border-radius:2px; padding:4px 8px; }
+.dtsh-name { font-size:20px; font-weight:600; color:var(--c-ink); white-space:nowrap; }
+.dtsh-nav { display:flex; align-items:center; gap:4px; flex:1; flex-wrap:wrap; }
+.dtsh-nav a { color:var(--c-quiet); font-size:17px; font-weight:600; letter-spacing:.3px; padding:21px 14px; border-bottom:2px solid transparent; transition:color .15s, border-color .15s; }
+.dtsh-nav a:hover, .dtsh-nav a:focus { color:var(--c-ink); outline:none; }
+.dtsh-nav a.active { color:var(--c-cyan); border-bottom-color:var(--c-cyan); }
+.dtsh-nav a.ext::after { content:' \2197'; font-size:12px; }
+.dtsh-me { position:relative; flex-shrink:0; }
+.dtsh-user { display:flex; align-items:center; gap:8px; background:none; border:0; color:var(--c-ink); cursor:pointer; padding:6px; }
+.dtsh-avatar { width:38px; height:38px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center;
+  font-size:14px; font-weight:700; color:var(--c-ink); border:2px solid var(--c-cyan); background:#0f1f3a; }
+.dtsh-uname { font-size:16px; font-weight:600; }
+.dtsh-caret { font-size:10px; color:var(--c-quiet); }
+.dtsh-drop { position:absolute; right:0; top:54px; min-width:180px; background:#0f1f3a; border:1px solid var(--c-line); border-radius:2px; padding:6px 0; box-shadow:0 8px 24px rgba(0,0,0,.4); }
+.dtsh-drop a { display:block; padding:11px 18px; color:var(--c-ink); font-size:16px; }
+.dtsh-drop a:hover { background:#1a2547; }
+.dtsh-login { color:var(--c-cyan); font-weight:600; }
+.dtsh-burger { display:none; background:none; border:0; padding:8px; cursor:pointer; margin-left:auto; }
+.dtsh-burger span { display:block; width:22px; height:2px; background:var(--c-ink); margin:4px 0; }
+@media (max-width: 991px) {
+  .dtsh { flex-wrap:wrap; gap:12px; padding:0 16px; }
+  .dtsh-burger { display:block; }
+  .dtsh-uname { display:none; }
+  .dtsh-nav { display:none; order:10; flex-basis:100%; flex-direction:column; align-items:stretch; padding-bottom:8px; }
+  .dtsh-nav.open { display:flex; }
+  .dtsh-nav a { padding:12px 8px; border-bottom:1px solid var(--c-line); border-left:3px solid transparent; }
+  .dtsh-nav a.active { border-bottom-color:var(--c-line); border-left-color:var(--c-cyan); }
+}
+</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>x_drtes_dts_tale_0_header</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>DTS Header</name>
+        <option_schema/>
+        <public>false</public>
+        <roles>x_drtes_dts_tale_0.user</roles>
+        <script><![CDATA[(function () {
+  /* DTS header: the portal's own main menu, filtered by each item's condition (role based), + user menu. */
+  var portal = $sp.getPortalRecord();
+  var cur = String($sp.getParameter('id') || '');
+  data.home = portal && !portal.homepage.nil() ? String(portal.homepage.id) : 'x_drtes_dts_tale_0_home';
+  data.profilePage = 'x_drtes_dts_tale_0_my_profile';
+  data.loggedIn = gs.isLoggedIn();
+  data.items = [];
+  if (data.loggedIn) {
+    var name = gs.getUserDisplayName() || '';
+    var parts = name.split(' ');
+    data.name = name;
+    data.initials = ((parts[0] || '').charAt(0) + (parts.length > 1 ? parts[parts.length - 1].charAt(0) : '')).toUpperCase();
+    data.backOffice = gs.hasRole('x_drtes_dts_tale_0.author') || gs.hasRole('x_drtes_dts_tale_0.admin');
+  }
+  var menuId = portal ? portal.getValue('sp_rectangle_menu') : '';
+  if (!menuId || !data.loggedIn) return;
+  var it = new GlideRecord('sp_rectangle_menu_item');
+  it.addQuery('sp_rectangle_menu', menuId);
+  if (it.isValidField('sp_rectangle_menu_item')) it.addNullQuery('sp_rectangle_menu_item');
+  if (it.isValidField('active')) it.addQuery('active', true);
+  it.orderBy('order');
+  it.query();
+  while (it.next()) {
+    var cond = it.getValue('condition');
+    if (cond) {
+      var ok = false;
+      try { ok = new GlideScopedEvaluator().evaluateScript(it, 'condition', null); } catch (e) { ok = false; }
+      if (ok !== true && String(ok) !== 'true') continue;
+    }
+    var pid = '', href = '';
+    if (!it.sp_page.nil()) { pid = String(it.sp_page.id); href = '?id=' + pid; }
+    else if (it.getValue('url')) href = it.getValue('url');
+    else continue;
+    if (pid == data.profilePage) continue; // My Profile lives in the user menu
+    var ext = href.indexOf('/') === 0 || href.indexOf('http') === 0;
+    data.items.push({
+      label: it.getDisplayValue('label') || it.getValue('label'),
+      href: href,
+      target: ext ? '_blank' : '_self',
+      ext: ext,
+      active: pid !== '' && (pid == cur || (!cur && pid == data.home))
+    });
+  }
+})();
+]]></script>
+        <servicenow>false</servicenow>
+        <static>false</static>
+        <sys_class_name>sp_header_footer</sys_class_name>
+        <sys_created_by>udayavpsb@druthion.com</sys_created_by>
+        <sys_created_on>2026-10-22 09:40:59</sys_created_on>
+        <sys_id>45270492ebc05750021bf0840bd0cdf1</sys_id>
+        <sys_mod_count>12</sys_mod_count>
+        <sys_name>DTS Header</sys_name>
+        <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
+        <sys_update_name>sp_header_footer_45270492ebc05750021bf0840bd0cdf1</sys_update_name>
+        <sys_updated_by>udayavpsb@druthion.com</sys_updated_by>
+        <sys_updated_on>2026-12-10 07:00:04</sys_updated_on>
+        <template><![CDATA[<header class="dtsh" role="banner">
+  <a class="dtsh-brand" ng-href="?id={{data.home}}" aria-label="DTS Talent Operations home">
+    <span class="dtsh-logo">DTS</span>
+    <span class="dtsh-name">Talent Operations</span>
+  </a>
+
+  <button type="button" class="dtsh-burger" ng-click="c.open = !c.open" aria-label="Open menu" aria-expanded="{{c.open}}">
+    <span></span><span></span><span></span>
+  </button>
+
+  <nav class="dtsh-nav" ng-class="{open: c.open}" aria-label="Main menu">
+    <a ng-repeat="m in data.items" ng-href="{{m.href}}" target="{{m.target}}" ng-class="{active: m.active, ext: m.ext}" ng-click="c.open = false">{{m.label}}</a>
+  </nav>
+
+  <div class="dtsh-me" ng-if="data.loggedIn">
+    <button type="button" class="dtsh-user" ng-click="c.menu = !c.menu" aria-haspopup="true" aria-expanded="{{c.menu}}">
+      <span class="dtsh-avatar">{{data.initials}}</span>
+      <span class="dtsh-uname">{{data.name}}</span>
+      <span class="dtsh-caret">&#9662;</span>
+    </button>
+    <div class="dtsh-drop" ng-if="c.menu">
+      <a ng-href="?id={{data.profilePage}}">My Profile</a>
+      <a href="/logout.do">Log out</a>
+    </div>
+  </div>
+  <a class="dtsh-login" ng-if="!data.loggedIn" href="?id=login">Log in</a>
+</header>
+]]></template>
+    </sp_header_footer>
+</record_update>

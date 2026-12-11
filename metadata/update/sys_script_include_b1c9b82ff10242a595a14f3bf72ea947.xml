@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <active>true</active>
+        <api_name>x_drtes_dts_tale_0.DtsProfileActions</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Profile action methods and can() visibility checks for UI actions.</description>
+        <mobile_callable>false</mobile_callable>
+        <name>DtsProfileActions</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var DtsProfileActions = Class.create();
+DtsProfileActions.prototype = {
+    initialize: function() {
+        this.T = 'x_drtes_dts_tale_0_';
+        this.policy = new x_drtes_dts_tale_0.DtsTalentAccessPolicy();
+    },
+
+    _load: function(id) {
+        var gr = new GlideRecordSecure(this.T + 'prof');
+        if (!(function (r, v) { if (!v) return false; r.addQuery('sys_id', v); r.setLimit(1); r.query(); return r.next(); })(gr, id)) return null;
+        return gr;
+    },
+
+    _refuse: function(msg) {
+        gs.addErrorMessage(msg);
+        return { ok: false, message: msg };
+    },
+
+    showSkillGaps: function(id) {
+        var gr = this._load(id);
+        if (!gr) return this._refuse('Profile not found.');
+        if (!this.can('showSkillGaps', gr)) return this._refuse('You cannot view skill gaps.');
+        var gaps = new x_drtes_dts_tale_0.DtsSkillGapAnalyzer().getGapsForProfile(id);
+        if (gaps.length === 0) {
+            gs.addInfoMessage('Skill gaps (0): none.');
+            return { ok: true, message: 'No skill gaps found.' };
+        }
+        var parts = [];
+        for (var i = 0; i < gaps.length; i++) {
+            var g = gaps[i];
+            parts.push(g.code + ' ' + g.name + ' (closed by: ' + g.closedBy.join(', ') + ')');
+        }
+        var msg = 'Skill gaps (' + gaps.length + '): ' + parts.join('; ');
+        gs.addInfoMessage(msg);
+        return { ok: true, message: msg };
+    },
+
+    postXpAdjustment: function(id, delta, reason) {
+        var gr = this._load(id);
+        if (!gr) return this._refuse('Profile not found.');
+        if (!this.can('postXpAdjustment', gr)) return this._refuse('You cannot post XP adjustments.');
+        try {
+            new x_drtes_dts_tale_0.DtsTalentXp().postAdjustment(id, delta, reason);
+        } catch (e) {
+            gs.addErrorMessage(String(e.message || e));
+            return { ok: false, message: String(e.message || e) };
+        }
+        // Clear the adjustment fields on the profile
+        gr.setValue('adjustment_xp', '');
+        gr.setValue('adjustment_reason', '');
+        gr.update();
+        gs.addInfoMessage('XP adjustment posted.');
+        return { ok: true, message: 'XP adjustment posted.' };
+    },
+
+    recalculateProgress: function(id) {
+        var gr = this._load(id);
+        if (!gr) return this._refuse('Profile not found.');
+        if (!this.can('recalculateProgress', gr)) return this._refuse('You cannot recalculate progress.');
+        new x_drtes_dts_tale_0.DtsTalentProgress().recalc(id);
+        gs.addInfoMessage('Progress recalculated.');
+        return { ok: true, message: 'Progress recalculated.' };
+    },
+
+    confirmConversion: function(id, comments) {
+        var gr = this._load(id);
+        if (!gr) return this._refuse('Profile not found.');
+        if (!this.can('confirmConversion', gr)) return this._refuse('You cannot confirm this conversion.');
+        gr.setValue('status', 'converted');
+        gr.setValue('converted_by', gs.getUserID());
+        gr.setValue('converted_on', new GlideDateTime());
+        if (comments) gr.setValue('conversion_comments', comments);
+        gr.update();
+        // Verify
+        var check = new GlideRecordSecure(this.T + 'prof');
+        (function (r, v) { if (!v) return false; r.addQuery('sys_id', v); r.setLimit(1); r.query(); return r.next(); })(check, id);
+        var ok = check.getValue('status') == 'converted';
+        if (ok) gs.addInfoMessage('Profile converted successfully.');
+        return { ok: ok, message: ok ? 'Profile converted successfully.' : 'Update was blocked.' };
+    },
+
+    can: function(action, gr) {
+        switch (action) {
+            case 'showSkillGaps':
+                return this.policy.isManagerOf(gr) || this.policy.has('reviewer') || this.policy.isAdmin();
+            case 'postXpAdjustment':
+                return this.policy.isManagerOf(gr) || this.policy.isAdmin();
+            case 'recalculateProgress':
+                return this.policy.isAdmin();
+            case 'confirmConversion':
+                return (this.policy.isManagerOf(gr) || this.policy.isAdmin()) &&
+                    gs.getUserID() != String(gr.user) &&
+                    gr.getValue('status') == 'conversion_eligible';
+            default:
+                return false;
+        }
+    },
+
+    type: 'DtsProfileActions'
+};
+]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-05 19:48:27</sys_created_on>
+        <sys_id>b1c9b82ff10242a595a14f3bf72ea947</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_name>DtsProfileActions</sys_name>
+        <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
+        <sys_update_name>sys_script_include_b1c9b82ff10242a595a14f3bf72ea947</sys_update_name>
+        <sys_updated_by>hemanthkumar@druthion.com</sys_updated_by>
+        <sys_updated_on>2026-12-01 17:23:58</sys_updated_on>
+    </sys_script_include>
+</record_update>

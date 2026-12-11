@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function() {
+    var c = this;
+};
+]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.dts-notifications .list-group-item { border-left: 3px solid $brand-primary; }
+</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>x_drtes_dts_tale_0_notifications_widget</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+}]]></link>
+        <name>DTS Notifications</name>
+        <option_schema/>
+        <public>false</public>
+        <roles>x_drtes_dts_tale_0.user</roles>
+        <script><![CDATA[(function() {
+    // DTS-FEED: the user's DTS notifications (queued or sent) - see script include DtsNotificationFeed
+    data.notifications = new x_drtes_dts_tale_0.DtsNotificationFeed().list(20);
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-05 20:28:25</sys_created_on>
+        <sys_id>b7708bd3c2a04f85bbd8b16d225d0049</sys_id>
+        <sys_mod_count>4</sys_mod_count>
+        <sys_name>DTS Notifications</sys_name>
+        <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
+        <sys_update_name>sp_widget_b7708bd3c2a04f85bbd8b16d225d0049</sys_update_name>
+        <sys_updated_by>udayavpsb@druthion.com</sys_updated_by>
+        <sys_updated_on>2026-11-27 08:18:02</sys_updated_on>
+        <template><![CDATA[<div class="dts-notifications">
+  <h3><i class="fa fa-bell"></i> Notifications</h3>
+  <div ng-if="!c.data.notifications.length" class="text-center text-muted" style="padding:30px 0">
+    <i class="fa fa-bell-slash fa-2x"></i><p class="m-t-sm">No notifications.</p>
+  </div>
+  <div class="list-group" ng-if="c.data.notifications.length">
+    <div class="list-group-item" ng-repeat="n in c.data.notifications track by n.sys_id">
+      <h5 class="list-group-item-heading">{{n.subject}}</h5>
+      <p class="list-group-item-text text-muted"><small>{{n.created}}</small></p>
+    </div>
+  </div>
+</div>
+]]></template>
+    </sp_widget>
+</record_update>

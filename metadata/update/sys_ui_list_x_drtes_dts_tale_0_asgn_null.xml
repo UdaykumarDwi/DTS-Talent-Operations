@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_ui_list parent="" relationship="" sys_domain="global" table="x_drtes_dts_tale_0_asgn" version="2" view="">
+        <sys_ui_list_element action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element>number</element>
+            <list_id display_value="x_drtes_dts_tale_0_asgn" element="NULL" name="x_drtes_dts_tale_0_asgn" parent="NULL" relationship="NULL" sys_domain="global" view="Default view">abcc72d76ad847858f468e06acd57e78</list_id>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <position>0</position>
+            <sum>false</sum>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-10-05 22:29:50</sys_created_on>
+            <sys_id>b3e2292711b5418a9390a929894e6dfe</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-10-05 22:29:50</sys_updated_on>
+        </sys_ui_list_element>
+        <sys_ui_list_element action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element>challenge</element>
+            <list_id display_value="x_drtes_dts_tale_0_asgn" element="NULL" name="x_drtes_dts_tale_0_asgn" parent="NULL" relationship="NULL" sys_domain="global" view="Default view">abcc72d76ad847858f468e06acd57e78</list_id>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <position>1</position>
+            <sum>false</sum>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-10-05 22:29:50</sys_created_on>
+            <sys_id>57081186c4fe44d7ad33a0ff78d6a439</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-10-05 22:29:50</sys_updated_on>
+        </sys_ui_list_element>
+        <sys_ui_list_element action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element>participant_profile</element>
+            <list_id display_value="x_drtes_dts_tale_0_asgn" element="NULL" name="x_drtes_dts_tale_0_asgn" parent="NULL" relationship="NULL" sys_domain="global" view="Default view">abcc72d76ad847858f468e06acd57e78</list_id>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <position>2</position>
+            <sum>false</sum>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-10-05 22:29:50</sys_created_on>
+            <sys_id>f9c41f7ad23d4937aaeaea32097d7ff1</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-10-05 22:29:50</sys_updated_on>
+        </sys_ui_list_element>
+        <sys_ui_list_element action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element>reviewer</element>
+            <list_id display_value="x_drtes_dts_tale_0_asgn" element="NULL" name="x_drtes_dts_tale_0_asgn" parent="NULL" relationship="NULL" sys_domain="global" view="Default view">abcc72d76ad847858f468e06acd57e78</list_id>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <position>3</position>
+            <sum>false</sum>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-10-05 22:29:50</sys_created_on>
+            <sys_id>29ba1aa10b43477aa3a903548faf3619</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-10-05 22:29:50</sys_updated_on>
+        </sys_ui_list_element>
+        <sys_ui_list_element action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element>state</element>
+            <list_id display_value="x_drtes_dts_tale_0_asgn" element="NULL" name="x_drtes_dts_tale_0_asgn" parent="NULL" relationship="NULL" sys_domain="global" view="Default view">abcc72d76ad847858f468e06acd57e78</list_id>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <position>4</position>
+            <sum>false</sum>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-10-05 22:29:50</sys_created_on>
+            <sys_id>6c21b209c94c497fada250c1fd187e73</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-10-05 22:29:50</sys_updated_on>
+        </sys_ui_list_element>
+        <sys_ui_list_element action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element>review_state</element>
+            <list_id display_value="x_drtes_dts_tale_0_asgn" element="NULL" name="x_drtes_dts_tale_0_asgn" parent="NULL" relationship="NULL" sys_domain="global" view="Default view">abcc72d76ad847858f468e06acd57e78</list_id>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <position>5</position>
+            <sum>false</sum>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-10-05 22:29:50</sys_created_on>
+            <sys_id>aa46c41a7bba46aabce8d83a4d830342</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-10-05 22:29:50</sys_updated_on>
+        </sys_ui_list_element>
+        <sys_ui_list_element action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element>due_date</element>
+            <list_id display_value="x_drtes_dts_tale_0_asgn" element="NULL" name="x_drtes_dts_tale_0_asgn" parent="NULL" relationship="NULL" sys_domain="global" view="Default view">abcc72d76ad847858f468e06acd57e78</list_id>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <position>6</position>
+            <sum>false</sum>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-10-05 22:29:50</sys_created_on>
+            <sys_id>bf2a32e576f14a7aa73d7f1f2a6e7f62</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-10-05 22:29:50</sys_updated_on>
+        </sys_ui_list_element>
+        <sys_ui_list action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element/>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <name>x_drtes_dts_tale_0_asgn</name>
+            <parent/>
+            <position/>
+            <relationship/>
+            <sum>false</sum>
+            <sys_class_name>sys_ui_list</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-10-05 22:29:50</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>abcc72d76ad847858f468e06acd57e78</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>x_drtes_dts_tale_0_asgn</sys_name>
+            <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
+            <sys_update_name>sys_ui_list_x_drtes_dts_tale_0_asgn_null</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-10-05 22:29:50</sys_updated_on>
+            <sys_user/>
+            <view display_value="Default view" name="NULL">Default view</view>
+            <view_name/>
+        </sys_ui_list>
+    </sys_ui_list>
+</record_update>

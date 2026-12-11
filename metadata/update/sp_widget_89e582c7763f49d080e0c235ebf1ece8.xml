@@ -1,0 +1,1322 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function() {
+    var c = this;
+
+    // Filter panel visibility
+    c.showFilters = false;
+
+    // Selected filter values
+    c.trackFilter = '';
+    c.levelFilter = '';
+
+    // Filter players by selected track and level
+    c.leaderFilter = function(player) {
+        if (!player) {
+            return false;
+        }
+
+        var trackMatch = !c.trackFilter ||
+            player.primary_track === c.trackFilter;
+
+        var levelMatch = !c.levelFilter ||
+            String(player.current_level || 1) === String(c.levelFilter);
+
+        return trackMatch && levelMatch;
+    };
+
+    // Reset all filters
+    c.resetFilters = function() {
+        c.trackFilter = '';
+        c.levelFilter = '';
+    };
+
+    // Prepare dropdown options
+    c.trackOptions = [];
+    c.levelOptions = [];
+
+    // Collect unique tracks and levels from leaderboard data
+    function prepareFilterOptions() {
+        var tracks = {};
+        var levels = {};
+
+        var leaders = (c.data && c.data.leaders) ?
+            c.data.leaders : [];
+
+        leaders.forEach(function(player) {
+            if (player.primary_track) {
+                tracks[player.primary_track] = true;
+            }
+
+            var level = player.current_level || 1;
+            levels[String(level)] = true;
+        });
+
+        c.trackOptions = Object.keys(tracks).sort();
+
+        c.levelOptions = Object.keys(levels).sort(function(a, b) {
+            return Number(a) - Number(b);
+        });
+    }
+
+    // Initialize filter options
+    prepareFilterOptions();
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>/* =========================================&#13;
+   DTS TALENT OPERATIONS - XP LEADERBOARD&#13;
+   Modern navy theme with subtle neon accents&#13;
+   ========================================= */&#13;
+&#13;
+.dts-leaderboard {&#13;
+  --lb-bg: #071226;&#13;
+  --lb-panel: #0b172c;&#13;
+  --lb-border: #19385b;&#13;
+  --lb-cyan: #29b6f6;&#13;
+  --lb-pink: #81d4fa;&#13;
+  --lb-text: #edf4ff;&#13;
+  --lb-muted: #9db9e7;&#13;
+  --lb-green: #53ef69;&#13;
+&#13;
+  position: relative;&#13;
+  width: 100%;&#13;
+  max-width: 1600px;&#13;
+  margin: 0 auto;&#13;
+  padding: 22px 26px 26px;&#13;
+  color: var(--lb-text);&#13;
+  font-family: Arial, Helvetica, sans-serif;&#13;
+  box-sizing: border-box;&#13;
+  isolation: isolate;&#13;
+  background-color: var(--lb-bg);&#13;
+  background-image:&#13;
+    linear-gradient(rgba(30, 115, 170, 0.065) 1px, transparent 1px),&#13;
+    linear-gradient(90deg, rgba(30, 115, 170, 0.065) 1px, transparent 1px),&#13;
+    radial-gradient(ellipse at 0% 0%, rgba(41,182,246, 0.09), transparent 45%),&#13;
+    radial-gradient(ellipse at 100% 100%, rgba(129,212,250, 0.07), transparent 42%);&#13;
+  background-size: 20px 20px, 20px 20px, auto, auto;&#13;
+  border-radius: 2px;&#13;
+}&#13;
+&#13;
+/* Prevent inherited widget styles from changing box sizing */&#13;
+.dts-leaderboard *,&#13;
+.dts-leaderboard *::before,&#13;
+.dts-leaderboard *::after {&#13;
+  box-sizing: border-box;&#13;
+}&#13;
+&#13;
+/* =========================================&#13;
+   HERO HEADER&#13;
+   ========================================= */&#13;
+&#13;
+.dts-leaderboard .leaderboard-hero {&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+  gap: 24px;&#13;
+  width: 100%;&#13;
+  min-height: 158px;&#13;
+  margin-bottom: 20px;&#13;
+  padding: 20px 26px;&#13;
+  background: linear-gradient(110deg, #111c31, #09162c 72%, #101a32);&#13;
+  border: 1px solid #1b3c5f;&#13;
+  border-radius: 2px;&#13;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.025);&#13;
+}&#13;
+&#13;
+.dts-leaderboard .hero-trophy {&#13;
+  flex: 0 0 138px;&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+  justify-content: center;&#13;
+}&#13;
+&#13;
+.dts-leaderboard .trophy-ring {&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+  justify-content: center;&#13;
+  width: 120px;&#13;
+  height: 120px;&#13;
+  color: var(--lb-cyan);&#13;
+  font-size: 40px;&#13;
+  border: 8px solid #1b2944;&#13;
+  border-top-color: var(--lb-cyan);&#13;
+  border-right-color: var(--lb-pink);&#13;
+  border-radius: 50%;&#13;
+  background: #071226;&#13;
+  box-shadow: 0 0 20px rgba(41,182,246, 0.12);&#13;
+}&#13;
+&#13;
+.dts-leaderboard .hero-title {&#13;
+  flex: 1 1 auto;&#13;
+  min-width: 0;&#13;
+}&#13;
+&#13;
+.dts-leaderboard .hero-eyebrow {&#13;
+  display: block;&#13;
+  margin-bottom: 5px;&#13;
+  color: var(--lb-pink);&#13;
+  font-size: 13px;&#13;
+  font-weight: 800;&#13;
+  letter-spacing: 2px;&#13;
+}&#13;
+&#13;
+.dts-leaderboard .hero-title h1 {&#13;
+  margin: 0 0 10px;&#13;
+  color: #f2f6ff;&#13;
+  font-size: clamp(26px, 3vw, 40px);&#13;
+  font-weight: 800;&#13;
+  line-height: 1.15;&#13;
+  letter-spacing: -0.6px;&#13;
+}&#13;
+&#13;
+.dts-leaderboard .hero-title p {&#13;
+  margin: 0;&#13;
+  color: var(--lb-muted);&#13;
+  font-size: 16px;&#13;
+  line-height: 1.5;&#13;
+}&#13;
+&#13;
+.dts-leaderboard .hero-title p span {&#13;
+  padding: 0 8px;&#13;
+  color: var(--lb-cyan);&#13;
+}&#13;
+&#13;
+.dts-leaderboard .global-rank-card {&#13;
+  flex: 0 0 auto;&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+  gap: 16px;&#13;
+  min-width: 260px;&#13;
+  padding: 20px;&#13;
+  border: 1px solid #24416a;&#13;
+  border-radius: 2px;&#13;
+  background: rgba(7, 18, 38, 0.55);&#13;
+}&#13;
+&#13;
+.dts-leaderboard .global-rank-card &gt; i {&#13;
+  color: var(--lb-cyan);&#13;
+  font-size: 32px;&#13;
+}&#13;
+&#13;
+.dts-leaderboard .global-rank-card strong,&#13;
+.dts-leaderboard .global-rank-card span {&#13;
+  display: block;&#13;
+}&#13;
+&#13;
+.dts-leaderboard .global-rank-card strong {&#13;
+  margin-bottom: 7px;&#13;
+  color: var(--lb-muted);&#13;
+  font-size: 12px;&#13;
+  letter-spacing: 1.5px;&#13;
+}&#13;
+&#13;
+.dts-leaderboard .global-rank-card span {&#13;
+  color: #d0def5;&#13;
+  font-size: 13px;&#13;
+}&#13;
+&#13;
+/* =========================================&#13;
+   MAIN LEADERBOARD PANEL&#13;
+   ========================================= */&#13;
+&#13;
+.dts-leaderboard .leaderboard-panel {&#13;
+  position: relative;&#13;
+  width: 100%;&#13;
+  overflow: hidden;&#13;
+  border: 1px solid #24517c;&#13;
+  border-top: 2px solid var(--lb-cyan);&#13;
+  border-radius: 2px;&#13;
+  background: rgba(7, 18, 38, 0.94);&#13;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);&#13;
+}&#13;
+&#13;
+.dts-leaderboard .panel-heading {&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+  justify-content: space-between;&#13;
+  gap: 15px;&#13;
+  min-height: 68px;&#13;
+  padding: 15px 24px;&#13;
+  border-bottom: 1px solid rgba(31, 66, 104, 0.55);&#13;
+}&#13;
+&#13;
+.dts-leaderboard .panel-title {&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+  gap: 14px;&#13;
+}&#13;
+&#13;
+.dts-leaderboard .panel-title &gt; i {&#13;
+  color: var(--lb-cyan);&#13;
+  font-size: 26px;&#13;
+}&#13;
+&#13;
+.dts-leaderboard .panel-title h2 {&#13;
+  margin: 0;&#13;
+  color: var(--lb-text);&#13;
+  font-size: 23px;&#13;
+  font-weight: 750;&#13;
+}&#13;
+&#13;
+.dts-leaderboard .live-indicator {&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+  gap: 9px;&#13;
+  padding: 10px 15px;&#13;
+  color: var(--lb-muted);&#13;
+  font-size: 11px;&#13;
+  font-weight: 800;&#13;
+  letter-spacing: 1.3px;&#13;
+  white-space: nowrap;&#13;
+  border: 1px solid #203e65;&#13;
+  border-radius: 2px;&#13;
+  background: #081429;&#13;
+}&#13;
+&#13;
+.dts-leaderboard .live-dot {&#13;
+  display: inline-block;&#13;
+  width: 11px;&#13;
+  height: 11px;&#13;
+  flex: 0 0 11px;&#13;
+  border-radius: 50%;&#13;
+  background: #60ef63;&#13;
+  box-shadow: 0 0 8px rgba(96, 239, 99, 0.4);&#13;
+}&#13;
+&#13;
+/* =========================================&#13;
+   TABLE&#13;
+   ========================================= */&#13;
+&#13;
+.dts-leaderboard .leaderboard-table-wrap {&#13;
+  width: 100%;&#13;
+  padding: 0 17px 16px;&#13;
+  overflow-x: auto;&#13;
+}&#13;
+&#13;
+.dts-leaderboard .leaderboard-table {&#13;
+  width: 100%;&#13;
+  min-width: 740px;&#13;
+  margin: 0;&#13;
+  border-collapse: separate !important;&#13;
+  border-spacing: 0 3px !important;&#13;
+  table-layout: auto;&#13;
+  color: var(--lb-text);&#13;
+  background: transparent;&#13;
+}&#13;
+&#13;
+.dts-leaderboard .leaderboard-table thead th {&#13;
+  height: 42px;&#13;
+  padding: 12px 14px;&#13;
+  color: var(--lb-muted) !important;&#13;
+  background: #081429 !important;&#13;
+  border: 0 !important;&#13;
+  font-size: 11px;&#13;
+  font-weight: 800;&#13;
+  letter-spacing: 1.4px;&#13;
+  vertical-align: middle;&#13;
+  white-space: nowrap;&#13;
+}&#13;
+&#13;
+.dts-leaderboard .leaderboard-table thead th:first-child {&#13;
+  border-radius: 2px 0 0 2px;&#13;
+}&#13;
+&#13;
+.dts-leaderboard .leaderboard-table thead th:last-child {&#13;
+  border-radius: 0 2px 2px 0;&#13;
+}&#13;
+&#13;
+.dts-leaderboard .rank-column {&#13;
+  width: 9%;&#13;
+  text-align: center;&#13;
+}&#13;
+&#13;
+.dts-leaderboard .talent-column {&#13;
+  width: 36%;&#13;
+  text-align: left;&#13;
+}&#13;
+&#13;
+.dts-leaderboard .track-column {&#13;
+  width: 27%;&#13;
+  text-align: left;&#13;
+}&#13;
+&#13;
+.dts-leaderboard .level-column {&#13;
+  width: 14%;&#13;
+  text-align: center;&#13;
+}&#13;
+&#13;
+.dts-leaderboard .xp-column {&#13;
+  width: 14%;&#13;
+  text-align: center;&#13;
+}&#13;
+&#13;
+.dts-leaderboard .leaderboard-table tbody tr {&#13;
+  background: rgba(9, 23, 43, 0.82);&#13;
+}&#13;
+&#13;
+.dts-leaderboard .leaderboard-table tbody td {&#13;
+  height: 41px;&#13;
+  padding: 5px 14px;&#13;
+  color: #edf4ff !important;&#13;
+  background-color: transparent !important;&#13;
+  border-top: 1px solid #183554 !important;&#13;
+  border-bottom: 1px solid #183554 !important;&#13;
+  border-left: 0 !important;&#13;
+  border-right: 0 !important;&#13;
+  font-size: 14px;&#13;
+  vertical-align: middle;&#13;
+  transition: background-color 0.2s ease;&#13;
+}&#13;
+&#13;
+.dts-leaderboard .leaderboard-table tbody td:first-child {&#13;
+  border-left: 1px solid #183554 !important;&#13;
+  border-radius: 2px 0 0 2px;&#13;
+}&#13;
+&#13;
+.dts-leaderboard .leaderboard-table tbody td:last-child {&#13;
+  border-right: 1px solid #183554 !important;&#13;
+  border-radius: 0 2px 2px 0;&#13;
+}&#13;
+&#13;
+.dts-leaderboard .leaderboard-table tbody tr:not(.rank-gold):not(.rank-silver):not(.rank-bronze):hover td {&#13;
+  background-color: rgba(41,182,246, 0.055) !important;&#13;
+}&#13;
+&#13;
+/* =========================================&#13;
+   TOP THREE ROWS&#13;
+   ========================================= */&#13;
+&#13;
+/* First place - restrained gold */&#13;
+.dts-leaderboard .leaderboard-table tbody tr.rank-gold {&#13;
+  background: linear-gradient(90deg, #40371c, #29271e);&#13;
+  box-shadow: inset 0 0 12px rgba(255, 210, 0, 0.08);&#13;
+}&#13;
+&#13;
+.dts-leaderboard .leaderboard-table tbody tr.rank-gold td {&#13;
+  border-top: 2px solid #f7d51b !important;&#13;
+  border-bottom: 2px solid #f7d51b !important;&#13;
+}&#13;
+&#13;
+.dts-leaderboard .leaderboard-table tbody tr.rank-gold td:first-child {&#13;
+  border-left: 2px solid #f7d51b !important;&#13;
+}&#13;
+&#13;
+.dts-leaderboard .leaderboard-table tbody tr.rank-gold td:last-child {&#13;
+  border-right: 2px solid #f7d51b !important;&#13;
+}&#13;
+&#13;
+/* Second place - silver blue */&#13;
+.dts-leaderboard .leaderboard-table tbody tr.rank-silver {&#13;
+  background: linear-gradient(90deg, #293e5e, #1b2d48);&#13;
+}&#13;
+&#13;
+.dts-leaderboard .leaderboard-table tbody tr.rank-silver td {&#13;
+  border-top: 1px solid #9bbce9 !important;&#13;
+  border-bottom: 1px solid #9bbce9 !important;&#13;
+}&#13;
+&#13;
+.dts-leaderboard .leaderboard-table tbody tr.rank-silver td:first-child {&#13;
+  border-left: 1px solid #9bbce9 !important;&#13;
+}&#13;
+&#13;
+.dts-leaderboard .leaderboard-table tbody tr.rank-silver td:last-child {&#13;
+  border-right: 1px solid #9bbce9 !important;&#13;
+}&#13;
+&#13;
+/* Third place - subtle bronze */&#13;
+.dts-leaderboard .leaderboard-table tbody tr.rank-bronze {&#13;
+  background: linear-gradient(90deg, #493025, #2c2222);&#13;
+}&#13;
+&#13;
+.dts-leaderboard .leaderboard-table tbody tr.rank-bronze td {&#13;
+  border-top: 1px solid #d98a45 !important;&#13;
+  border-bottom: 1px solid #d98a45 !important;&#13;
+}&#13;
+&#13;
+.dts-leaderboard .leaderboard-table tbody tr.rank-bronze td:first-child {&#13;
+  border-left: 1px solid #d98a45 !important;&#13;
+}&#13;
+&#13;
+.dts-leaderboard .leaderboard-table tbody tr.rank-bronze td:last-child {&#13;
+  border-right: 1px solid #d98a45 !important;&#13;
+}&#13;
+&#13;
+/* =========================================&#13;
+   CSS MEDALS WITH RIBBONS&#13;
+   ========================================= */&#13;
+&#13;
+.dts-leaderboard .rank-cell {&#13;
+  text-align: center;&#13;
+  white-space: nowrap;&#13;
+}&#13;
+&#13;
+.dts-leaderboard .medal {&#13;
+  position: relative;&#13;
+  display: inline-flex;&#13;
+  align-items: center;&#13;
+  justify-content: center;&#13;
+  width: 36px;&#13;
+  height: 39px;&#13;
+  vertical-align: middle;&#13;
+}&#13;
+&#13;
+.dts-leaderboard .medal-ribbon {&#13;
+  position: absolute;&#13;
+  z-index: 1;&#13;
+  top: 0;&#13;
+  left: 50%;&#13;
+  width: 18px;&#13;
+  height: 18px;&#13;
+  transform: translateX(-50%);&#13;
+  background: linear-gradient(110deg, #e84d66 0 45%, #b82649 45% 55%, #f26479 55%);&#13;
+  clip-path: polygon(10% 0, 45% 0, 50% 30%, 55% 0, 90% 0, 100% 75%, 65% 65%, 50% 100%, 35% 65%, 0 75%);&#13;
+}&#13;
+&#13;
+.dts-leaderboard .medal-face {&#13;
+  position: absolute;&#13;
+  z-index: 2;&#13;
+  bottom: 0;&#13;
+  left: 50%;&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+  justify-content: center;&#13;
+  width: 30px;&#13;
+  height: 30px;&#13;
+  transform: translateX(-50%);&#13;
+  border: 2px solid rgba(255, 255, 255, 0.45);&#13;
+  border-radius: 50%;&#13;
+  color: #fff;&#13;
+  font-size: 15px;&#13;
+  font-weight: 900;&#13;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);&#13;
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.16);&#13;
+}&#13;
+&#13;
+.dts-leaderboard .medal-gold .medal-face {&#13;
+  color: #fff8cf;&#13;
+  background: linear-gradient(145deg, #ffe989, #f9ad13 65%, #d77c08);&#13;
+  border-color: #ffdc54;&#13;
+}&#13;
+&#13;
+.dts-leaderboard .medal-silver .medal-ribbon {&#13;
+  background: linear-gradient(110deg, #729ef6 0 45%, #4068cb 45% 55%, #a7c3ff 55%);&#13;
+}&#13;
+&#13;
+.dts-leaderboard .medal-silver .medal-face {&#13;
+  color: #25344b;&#13;
+  background: linear-gradient(145deg, #ffffff, #c9d7ed 65%, #899db9);&#13;
+  border-color: #dce8fa;&#13;
+}&#13;
+&#13;
+.dts-leaderboard .medal-bronze .medal-ribbon {&#13;
+  background: linear-gradient(110deg, #43b7ef 0 45%, #2579bd 45% 55%, #87d7ff 55%);&#13;
+}&#13;
+&#13;
+.dts-leaderboard .medal-bronze .medal-face {&#13;
+  color: #572a12;&#13;
+  background: linear-gradient(145deg, #ffd3a4, #ee985a 65%, #b95e31);&#13;
+  border-color: #ffc18a;&#13;
+}&#13;
+&#13;
+.dts-leaderboard .rank-number {&#13;
+  display: inline-flex;&#13;
+  align-items: center;&#13;
+  justify-content: center;&#13;
+  min-width: 36px;&#13;
+  height: 30px;&#13;
+  padding: 0 7px;&#13;
+  color: #e9f3ff;&#13;
+  font-size: 14px;&#13;
+  font-weight: 800;&#13;
+  background: #102746;&#13;
+  border: 1px solid #28527e;&#13;
+  border-radius: 2px;&#13;
+}&#13;
+&#13;
+/* =========================================&#13;
+   PLAYER AVATAR AND NAME&#13;
+   ========================================= */&#13;
+&#13;
+.dts-leaderboard .talent-cell {&#13;
+  white-space: nowrap;&#13;
+}&#13;
+&#13;
+.dts-leaderboard .player-avatar {&#13;
+  display: inline-flex;&#13;
+  align-items: center;&#13;
+  justify-content: center;&#13;
+  width: 36px;&#13;
+  height: 36px;&#13;
+  margin-right: 17px;&#13;
+  color: #e9f4ff;&#13;
+  font-size: 18px;&#13;
+  background: #102039;&#13;
+  border: 1.5px solid var(--lb-cyan);&#13;
+  border-radius: 50%;&#13;
+  vertical-align: middle;&#13;
+}&#13;
+&#13;
+.dts-leaderboard .player-name {&#13;
+  color: #edf4ff;&#13;
+  font-weight: 500;&#13;
+  vertical-align: middle;&#13;
+}&#13;
+&#13;
+.dts-leaderboard .rank-gold .player-name,&#13;
+.dts-leaderboard .rank-silver .player-name,&#13;
+.dts-leaderboard .rank-bronze .player-name {&#13;
+  font-weight: 750;&#13;
+}&#13;
+&#13;
+/* =========================================&#13;
+   TRACK&#13;
+   ========================================= */&#13;
+&#13;
+.dts-leaderboard .track-cell {&#13;
+  color: #c8d9f4 !important;&#13;
+  white-space: nowrap;&#13;
+}&#13;
+&#13;
+.dts-leaderboard .track-icon {&#13;
+  display: inline-block;&#13;
+  width: 32px;&#13;
+  margin-right: 12px;&#13;
+  color: var(--lb-cyan);&#13;
+  font-size: 21px;&#13;
+  text-align: center;&#13;
+  vertical-align: middle;&#13;
+}&#13;
+&#13;
+.dts-leaderboard .rank-gold .track-icon,&#13;
+.dts-leaderboard .rank-silver .track-icon,&#13;
+.dts-leaderboard .rank-bronze .track-icon {&#13;
+  color: var(--lb-pink);&#13;
+}&#13;
+&#13;
+/* =========================================&#13;
+   LEVEL AND XP&#13;
+   ========================================= */&#13;
+&#13;
+.dts-leaderboard .level-cell {&#13;
+  text-align: center;&#13;
+}&#13;
+&#13;
+.dts-leaderboard .level-badge {&#13;
+  display: inline-block;&#13;
+  min-width: 90px;&#13;
+  padding: 6px 12px;&#13;
+  color: var(--lb-cyan);&#13;
+  font-size: 13px;&#13;
+  font-weight: 800;&#13;
+  letter-spacing: 0.7px;&#13;
+  text-align: center;&#13;
+  background: rgba(41,182,246, 0.055);&#13;
+  border: 1px solid #29b6f6;&#13;
+  border-radius: 2px;&#13;
+}&#13;
+&#13;
+.dts-leaderboard .xp-cell {&#13;
+  text-align: center;&#13;
+  white-space: nowrap;&#13;
+}&#13;
+&#13;
+.dts-leaderboard .xp-cell strong {&#13;
+  color: var(--lb-green);&#13;
+  font-size: 20px;&#13;
+  font-weight: 800;&#13;
+}&#13;
+&#13;
+.dts-leaderboard .rank-gold .xp-cell strong,&#13;
+.dts-leaderboard .rank-silver .xp-cell strong,&#13;
+.dts-leaderboard .rank-bronze .xp-cell strong {&#13;
+  color: var(--lb-green);&#13;
+}&#13;
+&#13;
+/* =========================================&#13;
+   FOOTER&#13;
+   ========================================= */&#13;
+&#13;
+.dts-leaderboard .leaderboard-footer {&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+  justify-content: space-between;&#13;
+  flex-wrap: wrap;&#13;
+  gap: 12px;&#13;
+  min-height: 54px;&#13;
+  padding: 15px 22px;&#13;
+  border-top: 1px solid #1b3a60;&#13;
+  background: linear-gradient(90deg, rgba(20, 23, 65, 0.55), rgba(7, 18, 38, 0.85));&#13;
+}&#13;
+&#13;
+.dts-leaderboard .footer-message,&#13;
+.dts-leaderboard .footer-count {&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+  gap: 12px;&#13;
+  color: var(--lb-muted);&#13;
+  font-size: 10px;&#13;
+  font-weight: 800;&#13;
+  letter-spacing: 1.5px;&#13;
+}&#13;
+&#13;
+.dts-leaderboard .footer-message &gt; i {&#13;
+  color: var(--lb-pink);&#13;
+  font-size: 20px;&#13;
+}&#13;
+&#13;
+.dts-leaderboard .footer-count &gt; i {&#13;
+  color: #86b7ff;&#13;
+  font-size: 17px;&#13;
+}&#13;
+&#13;
+.dts-leaderboard .empty-leaderboard {&#13;
+  padding: 55px 20px;&#13;
+  color: var(--lb-muted);&#13;
+  text-align: center;&#13;
+}&#13;
+&#13;
+.dts-leaderboard .empty-leaderboard i {&#13;
+  display: block;&#13;
+  margin-bottom: 12px;&#13;
+  color: var(--lb-cyan);&#13;
+  font-size: 32px;&#13;
+}&#13;
+&#13;
+.dts-leaderboard .empty-leaderboard p {&#13;
+  margin: 0;&#13;
+  color: var(--lb-muted);&#13;
+}&#13;
+&#13;
+/* =========================================&#13;
+   RESPONSIVE LAYOUT&#13;
+   ========================================= */&#13;
+&#13;
+@media (max-width: 900px) {&#13;
+  .dts-leaderboard {&#13;
+    padding: 14px;&#13;
+  }&#13;
+&#13;
+  .dts-leaderboard .leaderboard-hero {&#13;
+    gap: 16px;&#13;
+    padding: 18px;&#13;
+  }&#13;
+&#13;
+  .dts-leaderboard .hero-trophy {&#13;
+    flex-basis: 90px;&#13;
+  }&#13;
+&#13;
+  .dts-leaderboard .trophy-ring {&#13;
+    width: 82px;&#13;
+    height: 82px;&#13;
+    font-size: 30px;&#13;
+    border-width: 6px;&#13;
+  }&#13;
+&#13;
+  .dts-leaderboard .global-rank-card {&#13;
+    min-width: 0;&#13;
+    padding: 12px;&#13;
+  }&#13;
+&#13;
+  .dts-leaderboard .global-rank-card span {&#13;
+    display: none;&#13;
+  }&#13;
+&#13;
+  .dts-leaderboard .global-rank-card &gt; i {&#13;
+    font-size: 25px;&#13;
+  }&#13;
+&#13;
+  .dts-leaderboard .hero-title h1 {&#13;
+    font-size: 28px;&#13;
+  }&#13;
+&#13;
+  .dts-leaderboard .hero-title p {&#13;
+    font-size: 13px;&#13;
+  }&#13;
+}&#13;
+&#13;
+@media (max-width: 600px) {&#13;
+  .dts-leaderboard {&#13;
+    padding: 10px;&#13;
+    border-radius: 2px;&#13;
+  }&#13;
+&#13;
+  .dts-leaderboard .leaderboard-hero {&#13;
+    flex-wrap: wrap;&#13;
+    gap: 12px;&#13;
+    padding: 15px;&#13;
+  }&#13;
+&#13;
+  .dts-leaderboard .hero-trophy {&#13;
+    flex-basis: 65px;&#13;
+  }&#13;
+&#13;
+  .dts-leaderboard .trophy-ring {&#13;
+    width: 62px;&#13;
+    height: 62px;&#13;
+    font-size: 23px;&#13;
+    border-width: 4px;&#13;
+  }&#13;
+&#13;
+  .dts-leaderboard .hero-title {&#13;
+    flex: 1;&#13;
+  }&#13;
+&#13;
+  .dts-leaderboard .hero-title h1 {&#13;
+    font-size: 23px;&#13;
+  }&#13;
+&#13;
+  .dts-leaderboard .hero-title p {&#13;
+    font-size: 12px;&#13;
+  }&#13;
+&#13;
+  .dts-leaderboard .hero-title p span {&#13;
+    padding: 0 3px;&#13;
+  }&#13;
+&#13;
+  .dts-leaderboard .global-rank-card {&#13;
+    display: none;&#13;
+  }&#13;
+&#13;
+  .dts-leaderboard .panel-heading {&#13;
+    padding: 12px;&#13;
+  }&#13;
+&#13;
+  .dts-leaderboard .panel-title h2 {&#13;
+    font-size: 19px;&#13;
+  }&#13;
+&#13;
+  .dts-leaderboard .live-indicator {&#13;
+    padding: 8px;&#13;
+    font-size: 9px;&#13;
+    letter-spacing: 0.5px;&#13;
+  }&#13;
+&#13;
+  .dts-leaderboard .leaderboard-table-wrap {&#13;
+    padding: 0 8px 10px;&#13;
+  }&#13;
+&#13;
+  .dts-leaderboard .leaderboard-footer {&#13;
+    padding: 12px;&#13;
+  }&#13;
+&#13;
+  .dts-leaderboard .footer-message,&#13;
+  .dts-leaderboard .footer-count {&#13;
+    font-size: 9px;&#13;
+    letter-spacing: 0.7px;&#13;
+  }&#13;
+}&#13;
+/* =========================================&#13;
+   FUNNEL FILTER BUTTON&#13;
+   ========================================= */&#13;
+&#13;
+.filter-toggle-btn {&#13;
+    display: inline-flex;&#13;
+    align-items: center;&#13;
+    justify-content: center;&#13;
+    width: 36px;&#13;
+    height: 36px;&#13;
+    padding: 0;&#13;
+&#13;
+    background: #10243e !important;&#13;
+    color: #29b6f6 !important;&#13;
+&#13;
+    border: 1px solid #29b6f6 !important;&#13;
+    border-radius: 2px;&#13;
+&#13;
+    font-size: 17px;&#13;
+    cursor: pointer;&#13;
+&#13;
+    transition: all 0.2s ease;&#13;
+}&#13;
+&#13;
+/* Funnel hover */&#13;
+.filter-toggle-btn:hover {&#13;
+    background: #29b6f6 !important;&#13;
+    color: #071326 !important;&#13;
+    box-shadow: 0 0 12px rgba(41,182,246, 0.35);&#13;
+}&#13;
+&#13;
+/* Funnel active state */&#13;
+.filter-toggle-btn.filter-active {&#13;
+    background: #29b6f6 !important;&#13;
+    color: #071326 !important;&#13;
+    border-color: #29b6f6 !important;&#13;
+}&#13;
+&#13;
+/* Funnel icon */&#13;
+.filter-toggle-btn .fa-filter {&#13;
+    color: inherit !important;&#13;
+}&#13;
+&#13;
+&#13;
+/* =========================================&#13;
+   FILTER PANEL&#13;
+   ========================================= */&#13;
+&#13;
+.leaderboard-filters {&#13;
+    display: flex;&#13;
+    align-items: center;&#13;
+    flex-wrap: wrap;&#13;
+    gap: 16px;&#13;
+&#13;
+    padding: 18px 20px;&#13;
+&#13;
+    background: #0b1930 !important;&#13;
+    border-top: 1px solid #183654;&#13;
+    border-bottom: 1px solid #183654;&#13;
+}&#13;
+&#13;
+&#13;
+/* =========================================&#13;
+   FILTER LABELS&#13;
+   ========================================= */&#13;
+&#13;
+.filter-group {&#13;
+    display: flex;&#13;
+    align-items: center;&#13;
+    gap: 8px;&#13;
+}&#13;
+&#13;
+.filter-group label {&#13;
+    margin: 0;&#13;
+    color: #9dbce5 !important;&#13;
+    font-size: 13px;&#13;
+    font-weight: 600;&#13;
+}&#13;
+&#13;
+&#13;
+/* =========================================&#13;
+   TRACK AND LEVEL DROPDOWNS&#13;
+   ========================================= */&#13;
+&#13;
+.filter-group select {&#13;
+    min-width: 150px;&#13;
+    padding: 9px 12px;&#13;
+&#13;
+    background-color: #101f37 !important;&#13;
+    color: #eaf6ff !important;&#13;
+&#13;
+    border: 1px solid #245078 !important;&#13;
+    border-radius: 2px;&#13;
+&#13;
+    font-size: 13px;&#13;
+    outline: none;&#13;
+    cursor: pointer;&#13;
+}&#13;
+&#13;
+/* Dropdown focus */&#13;
+.filter-group select:focus {&#13;
+    border-color: #29b6f6 !important;&#13;
+    box-shadow: 0 0 8px rgba(41,182,246, 0.2);&#13;
+}&#13;
+&#13;
+/* Dropdown options */&#13;
+.filter-group select option {&#13;
+    background-color: #101f37;&#13;
+    color: #eaf6ff;&#13;
+}&#13;
+&#13;
+&#13;
+/* =========================================&#13;
+   RESET FILTERS BUTTON&#13;
+   ========================================= */&#13;
+&#13;
+.reset-filter-btn {&#13;
+    padding: 9px 13px;&#13;
+&#13;
+    background: #10243e !important;&#13;
+    color: #29b6f6 !important;&#13;
+&#13;
+    border: 1px solid #245078 !important;&#13;
+    border-radius: 2px;&#13;
+&#13;
+    font-size: 13px;&#13;
+    cursor: pointer;&#13;
+&#13;
+    transition: all 0.2s ease;&#13;
+}&#13;
+&#13;
+/* Reset button hover */&#13;
+.reset-filter-btn:hover {&#13;
+    background: #29b6f6 !important;&#13;
+    color: #071326 !important;&#13;
+    border-color: #29b6f6 !important;&#13;
+}&#13;
+&#13;
+/* Reset icon */&#13;
+.reset-filter-btn .fa {&#13;
+    color: inherit !important;&#13;
+}&#13;
+&#13;
+&#13;
+/* =========================================&#13;
+   RESPONSIVE FILTER LAYOUT&#13;
+   ========================================= */&#13;
+&#13;
+@media (max-width: 600px) {&#13;
+    .leaderboard-filters {&#13;
+        align-items: stretch;&#13;
+        flex-direction: column;&#13;
+    }&#13;
+&#13;
+    .filter-group {&#13;
+        align-items: stretch;&#13;
+        flex-direction: column;&#13;
+        gap: 6px;&#13;
+    }&#13;
+&#13;
+    .filter-group select {&#13;
+        width: 100%;&#13;
+    }&#13;
+&#13;
+    .reset-filter-btn {&#13;
+        align-self: flex-start;&#13;
+    }&#13;
+}</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>x_drtes_dts_tale_0_leaderboard_widget</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+}]]></link>
+        <name>DTS Leaderboard</name>
+        <option_schema/>
+        <public>false</public>
+        <roles>x_drtes_dts_tale_0.user</roles>
+        <script><![CDATA[(function() {
+    var svc = new x_drtes_dts_tale_0.DtsPortalService();
+    data.leaders = svc.getLeaderboard() || [];
+})();
+]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-05 20:28:25</sys_created_on>
+        <sys_id>89e582c7763f49d080e0c235ebf1ece8</sys_id>
+        <sys_mod_count>18</sys_mod_count>
+        <sys_name>DTS Leaderboard</sys_name>
+        <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
+        <sys_update_name>sp_widget_89e582c7763f49d080e0c235ebf1ece8</sys_update_name>
+        <sys_updated_by>udayavpsb@druthion.com</sys_updated_by>
+        <sys_updated_on>2026-11-27 08:18:01</sys_updated_on>
+        <template><![CDATA[<div class="dts-leaderboard">
+
+  <!-- Leaderboard Header -->
+  <div class="leaderboard-hero">
+
+    <div class="hero-trophy">
+      <div class="trophy-ring">
+        <i class="fa fa-trophy" aria-hidden="true"></i>
+      </div>
+    </div>
+
+    <div class="hero-title">
+      <span class="hero-eyebrow">RANKINGS</span>
+      <h1>XP Leaderboard</h1>
+      <p>
+        Top Performers
+        <span>•</span> Learn
+        <span>•</span> Play
+        <span>•</span> Grow
+      </p>
+    </div>
+
+    <div class="global-rank-card">
+      <i class="fa fa-signal" aria-hidden="true"></i>
+      <div>
+        <strong>GLOBAL RANKINGS</strong>
+        <span>Based on Total XP Earned</span>
+      </div>
+    </div>
+
+  </div>
+
+
+  <!-- Leaderboard Panel -->
+  <div class="leaderboard-panel">
+
+    <!-- Panel Heading -->
+    <div class="panel-heading">
+
+      <div class="panel-title">
+
+        <i class="fa fa-bar-chart" aria-hidden="true"></i>
+
+        <h2>Top Players</h2>
+
+        <!-- Funnel Filter Button -->
+        <button type="button"
+                class="filter-toggle-btn"
+                ng-click="c.showFilters = !c.showFilters"
+                ng-class="{'filter-active': c.showFilters}"
+                title="Filter leaderboard"
+                aria-label="Filter leaderboard">
+
+          <i class="fa fa-filter" aria-hidden="true"></i>
+
+        </button>
+
+      </div>
+
+      <!-- Live Rankings Indicator -->
+      <div class="live-indicator">
+        <span class="live-dot"></span>
+        LIVE RANKINGS
+      </div>
+
+    </div>
+
+
+    <!-- Filter Options: Visible Only After Clicking Funnel -->
+    <div class="leaderboard-filters" ng-if="c.showFilters">
+
+      <!-- Track Filter -->
+      <div class="filter-group">
+
+        <label for="trackFilter">Filter by Track</label>
+
+        <select id="trackFilter"
+                ng-model="c.trackFilter"
+                ng-options="track for track in c.trackOptions">
+
+          <option value="">All Tracks</option>
+
+        </select>
+
+      </div>
+
+
+      <!-- Level Filter -->
+      <div class="filter-group">
+
+        <label for="levelFilter">Filter by Level</label>
+
+        <select id="levelFilter"
+                ng-model="c.levelFilter"
+                ng-options="level as ('Level ' + level) for level in c.levelOptions">
+
+          <option value="">All Levels</option>
+
+        </select>
+
+      </div>
+
+
+      <!-- Reset Filters Button -->
+      <button type="button"
+              class="reset-filter-btn"
+              ng-click="c.resetFilters()">
+
+        <i class="fa fa-refresh" aria-hidden="true"></i>
+        Reset Filters
+
+      </button>
+
+    </div>
+
+
+    <!-- No Leaderboard Data -->
+    <div ng-if="!c.data.leaders || !c.data.leaders.length"
+         class="empty-leaderboard">
+
+      <i class="fa fa-trophy" aria-hidden="true"></i>
+
+      <p>No leaderboard data available.</p>
+
+    </div>
+
+
+    <!-- Leaderboard Table -->
+    <div class="leaderboard-table-wrap"
+         ng-if="c.data.leaders && c.data.leaders.length">
+
+      <table class="table leaderboard-table">
+
+        <!-- Table Headings -->
+        <thead>
+          <tr>
+
+            <th class="rank-column">#</th>
+
+            <th class="talent-column">TALENT</th>
+
+            <th class="track-column">TRACK</th>
+
+            <th class="level-column">LEVEL</th>
+
+            <th class="xp-column">TOTAL XP</th>
+
+          </tr>
+        </thead>
+
+
+        <!-- Table Body -->
+        <tbody>
+
+          <tr ng-repeat="l in (c.data.leaders | filter:c.leaderFilter | orderBy:'-total_xp') track by l.sys_id"
+              ng-class="{
+                'rank-gold': $index === 0,
+                'rank-silver': $index === 1,
+                'rank-bronze': $index === 2
+              }">
+
+            <!-- Rank and Medal -->
+            <td class="rank-cell">
+
+              <span class="rank-medal" ng-if="$index === 0">
+                ]]>🥇
+<![CDATA[              </span>
+
+              <span class="rank-medal" ng-if="$index === 1">
+                ]]>🥈
+<![CDATA[              </span>
+
+              <span class="rank-medal" ng-if="$index === 2">
+                ]]>🥉
+<![CDATA[              </span>
+
+              <span class="rank-number" ng-if="$index > 2">
+                {{$index + 1}}
+              </span>
+
+            </td>
+
+
+            <!-- Player Name -->
+            <td class="talent-cell">
+
+              <span class="player-avatar">
+                <i class="fa fa-user" aria-hidden="true"></i>
+              </span>
+
+              <span class="player-name">
+                {{l.user_display || 'Unknown Player'}}
+              </span>
+
+            </td>
+
+
+            <!-- Track -->
+            <td class="track-cell">
+
+              <span class="track-icon">
+
+                <i class="fa fa-code"
+                   aria-hidden="true"
+                   ng-if="l.primary_track === 'ServiceNow Developer'">
+                </i>
+
+                <i class="fa fa-database"
+                   aria-hidden="true"
+                   ng-if="l.primary_track === 'ITOM & CMDB Specialist'">
+                </i>
+
+                <i class="fa fa-cubes"
+                   aria-hidden="true"
+                   ng-if="l.primary_track === 'Solution Architect'">
+                </i>
+
+                <i class="fa fa-star"
+                   aria-hidden="true"
+                   ng-if="l.primary_track !== 'ServiceNow Developer'
+                       && l.primary_track !== 'ITOM & CMDB Specialist'
+                       && l.primary_track !== 'Solution Architect'">
+                </i>
+
+              </span>
+
+              <span>
+                {{l.primary_track || '—'}}
+              </span>
+
+            </td>
+
+
+            <!-- Player Level -->
+            <td class="level-cell">
+
+              <span class="level-badge">
+                LV {{l.current_level || 1}}
+              </span>
+
+            </td>
+
+
+            <!-- Total XP -->
+            <td class="xp-cell">
+
+              <strong>
+                {{l.total_xp || 0}}
+              </strong>
+
+            </td>
+
+          </tr>
+
+
+          <!-- No Matching Filter Results -->
+          <tr ng-if="(c.data.leaders | filter:c.leaderFilter).length === 0">
+
+            <td colspan="5" class="no-filter-results">
+
+              <i class="fa fa-search" aria-hidden="true"></i>
+
+              <p>No players found for the selected filters.</p>
+
+              <button type="button"
+                      class="reset-filter-btn"
+                      ng-click="c.resetFilters()">
+
+                <i class="fa fa-refresh" aria-hidden="true"></i>
+                Reset Filters
+
+              </button>
+
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+
+    <!-- Leaderboard Footer -->
+    <div class="leaderboard-footer">
+
+      <div class="footer-message">
+
+        <i class="fa fa-trophy" aria-hidden="true"></i>
+
+        <span>
+          EVERY QUEST COUNTS. EVERY XP MATTERS.
+        </span>
+
+      </div>
+
+      <div class="footer-count">
+
+        <i class="fa fa-users" aria-hidden="true"></i>
+
+        <span>
+          {{(c.data.leaders | filter:c.leaderFilter).length || 0}}
+          PLAYERS RANKED
+        </span>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>]]></template>
+    </sp_widget>
+</record_update>

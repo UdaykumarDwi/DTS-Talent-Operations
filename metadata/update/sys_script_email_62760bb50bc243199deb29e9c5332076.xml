@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_email">
+    <sys_script_email action="INSERT_OR_UPDATE">
+        <name>DTS Submitted Recipients</name>
+        <new_lines_to_html>false</new_lines_to_html>
+        <script><![CDATA[(function runMailScript(current, template, email, email_action, event) {
+    if (!current.reviewer.nil()) {
+        return;
+    }
+    var gr = new GlideRecord('sys_user_has_role');
+    gr.addQuery('role.name', 'x_drtes_dts_tale_0.reviewer');
+    gr.addQuery('user.active', true);
+    gr.query();
+    while (gr.next()) {
+        email.addAddress('to', gr.user.email.toString(), gr.user.name.toString());
+    }
+})(current, template, email, email_action, event);]]></script>
+        <sys_class_name>sys_script_email</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-05 19:48:26</sys_created_on>
+        <sys_id>62760bb50bc243199deb29e9c5332076</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>DTS Submitted Recipients</sys_name>
+        <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
+        <sys_update_name>sys_script_email_62760bb50bc243199deb29e9c5332076</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-05 19:48:26</sys_updated_on>
+    </sys_script_email>
+</record_update>

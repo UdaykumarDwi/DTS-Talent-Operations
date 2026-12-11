@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_notification_category">
+    <sys_notification_category action="INSERT_OR_UPDATE">
+        <name>Challenge Status</name>
+        <short_description>Ntification is sent if the challenge is Approved or Rejected</short_description>
+        <sys_class_name>sys_notification_category</sys_class_name>
+        <sys_created_by>Ranjitha.Sinha</sys_created_by>
+        <sys_created_on>2026-10-13 11:11:38</sys_created_on>
+        <sys_id>8345825b477fc350c54ce48b416d4333</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Challenge Status</sys_name>
+        <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
+        <sys_update_name>sys_notification_category_8345825b477fc350c54ce48b416d4333</sys_update_name>
+        <sys_updated_by>Ranjitha.Sinha</sys_updated_by>
+        <sys_updated_on>2026-10-13 11:11:38</sys_updated_on>
+    </sys_notification_category>
+    <sys_translated_text action="delete_multiple" query="documentkey=8345825b477fc350c54ce48b416d4333"/>
+</record_update>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sysevent_register">
+    <sysevent_register action="INSERT_OR_UPDATE">
+        <caller_access/>
+        <derived_priority/>
+        <description>Fired when a demo is scheduled for an assignment</description>
+        <event_name>x_drtes_dts_tale_0.asgn.demo_scheduled</event_name>
+        <fired_by>BR: DTS Assignment - lifecycle guard</fired_by>
+        <priority/>
+        <queue/>
+        <suffix>asgn.demo_scheduled</suffix>
+        <sys_class_name>sysevent_register</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-05 19:13:06</sys_created_on>
+        <sys_id>a2357818622546fe949ef7169e3c0685</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_drtes_dts_tale_0.asgn.demo_scheduled</sys_name>
+        <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
+        <sys_update_name>sysevent_register_a2357818622546fe949ef7169e3c0685</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-05 19:13:06</sys_updated_on>
+        <table>x_drtes_dts_tale_0_asgn</table>
+    </sysevent_register>
+</record_update>

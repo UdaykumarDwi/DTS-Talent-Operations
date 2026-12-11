@@ -1,0 +1,396 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function (spUtil) {
+  /* DTS Review Screen - client */
+  var c = this;
+  c.notes = ''; c.score = null; c.busy = false;
+
+  c.pct = function (qs) {
+    if (!qs) return null;
+    var tot = 0, got = 0, any = false;
+    qs.questions.forEach(function (x) {
+      if (x.type == 'text') return;
+      tot += x.weight * 100;
+      if (x.type == 'score_1_5' && x.score) { any = true; got += x.weight * (x.score - 1) * 25; }
+      if (x.type == 'yes_no' && x.yes !== null && x.yes !== undefined) { any = true; got += x.weight * (x.yes ? 100 : 0); }
+    });
+    return any && tot ? Math.round(got * 100 / tot) : null;
+  };
+
+  function answers(qs) {
+    return !qs ? [] : qs.questions.map(function (q) { return { id: q.id, type: q.type, score: q.score, yes: q.yes, comment: q.comment }; });
+  }
+
+  c.run = function (action, extra) {
+    var qs = action == 'demoPassed' || action == 'demoFailed' ? c.data.demo : c.data.review;
+    var req = { action: action, id: c.data.id, state: c.data.a.state, notes: c.notes, score: c.score,
+      qtype: c.data.canDemo ? 'demo' : 'review', answers: answers(c.data.canDemo ? c.data.demo : c.data.review) };
+    if (action == 'demoPassed' || action == 'demoFailed') req.answers = answers(qs);
+    angular.extend(req, extra || {});
+    c.busy = true;
+    c.server.get(req).then(function (r) {
+      c.data = r.data; c.busy = false;
+      if (c.data.msgType == 'success') { c.notes = ''; c.score = null; }
+    }, function () { c.busy = false; spUtil.addErrorMessage('Something went wrong - try again.'); });
+  };
+
+  c.scheduleDemo = function () { // DTS-SCHED-DEMO
+    var d = c.demoWhen; if (!d) return;
+    var p = function (x) { return (x < 10 ? '0' : '') + x; };
+    var s = d instanceof Date ? d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()) + ':00' : String(d).replace('T', ' ') + ':00';
+    c.run('scheduleDemo', { when: s });
+  };
+
+  c.requireDemo = function () {
+    var reason = window.prompt('Why does this submission need a demo?', '');
+    if (!reason) return;
+    c.run('requireDemo', { reason: reason });
+  };
+};
+]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.dts-review {&#13;
+  --bg: #07111f; --panel: #0d1b31; --line: #1b3256; --text: #e6efff; --muted: #8aa0c2;&#13;
+  --cyan: #29b6f6; --magenta: #81d4fa; --lime: #7dff5a; --amber: #ffc53d; --red: #ff6b6b;&#13;
+  background: var(--bg); color: var(--text); font-family: 'Rajdhani', 'Segoe UI', sans-serif; font-size: 16px; padding: 20px; border-radius: 2px;&#13;
+}&#13;
+.dts-review h1, .dts-review .rv-h, .dts-review .rv-tag, .dts-review .rv-btn, .dts-review .rv-state { font-family: 'Orbitron', 'Segoe UI', sans-serif; letter-spacing: .05em; }&#13;
+.dts-review a { color: var(--cyan); }&#13;
+.dts-review .rv-panel { background: var(--panel); border: 1px solid var(--line); border-radius: 2px; padding: 16px 18px; margin-bottom: 14px; }&#13;
+.dts-review .rv-head { display: flex; justify-content: space-between; gap: 16px; align-items: center; }&#13;
+.dts-review .rv-tag { font-size: 11px; color: var(--magenta); }&#13;
+.dts-review h1 { font-size: 22px; margin: 4px 0; font-weight: 800; }&#13;
+.dts-review .rv-sub, .dts-review .rv-meta, .dts-review .rv-muted { color: var(--muted); font-weight: 600; }&#13;
+.dts-review .rv-state { text-align: center; padding: 10px 16px; border-radius: 2px; border: 1px solid var(--line); font-size: 13px; font-weight: 800; min-width: 150px; }&#13;
+.dts-review .rv-state small { display: block; font-family: 'Rajdhani', sans-serif; color: var(--muted); font-size: 13px; margin-top: 2px; }&#13;
+.dts-review .rv-state.s30, .dts-review .rv-state.s40 { color: var(--amber); border-color: var(--amber); }&#13;
+.dts-review .rv-state.s45 { color: var(--magenta); border-color: var(--magenta); }&#13;
+.dts-review .rv-state.s60 { color: var(--lime); border-color: var(--lime); }&#13;
+.dts-review .rv-state.s50, .dts-review .rv-state.s70 { color: var(--red); border-color: var(--red); }&#13;
+.dts-review .rv-msg { padding: 10px 14px; border-radius: 2px; margin-bottom: 14px; font-weight: 700; border: 1px solid var(--line); }&#13;
+.dts-review .rv-msg.success { border-color: var(--lime); color: var(--lime); }&#13;
+.dts-review .rv-msg.error { border-color: var(--red); color: var(--red); }&#13;
+.dts-review .rv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }&#13;
+.dts-review .rv-h { font-size: 13px; font-weight: 800; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }&#13;
+.dts-review .rv-k { font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: .1em; display: block; margin: 10px 0 4px; }&#13;
+.dts-review .rv-box { background: #0a1628; border: 1px solid var(--line); border-radius: 2px; padding: 10px 12px; white-space: pre-wrap; }&#13;
+.dts-review .rv-file { display: block; margin: 4px 0; }&#13;
+.dts-review .rv-tl { border-top: 1px solid var(--line); padding: 6px 0; } .dts-review .rv-tl span { display: block; color: var(--muted); font-size: 13px; }&#13;
+.dts-review .rv-score { margin-left: auto; font-family: 'Rajdhani', sans-serif; font-size: 22px; font-weight: 700; }&#13;
+.dts-review .rv-score small { font-size: 13px; color: var(--muted); }&#13;
+.dts-review .rv-score.pass { color: var(--lime); } .dts-review .rv-score.fail { color: var(--red); }&#13;
+.dts-review .rv-q { border-top: 1px solid var(--line); padding: 10px 0; }&#13;
+.dts-review .rv-qt { font-weight: 700; } .dts-review .rv-qt .req { color: var(--red); }&#13;
+.dts-review .rv-qg { color: var(--muted); font-size: 14px; }&#13;
+.dts-review .rv-scale { display: flex; gap: 6px; margin: 8px 0; }&#13;
+.dts-review .rv-scale button { min-width: 44px; height: 38px; border-radius: 2px; border: 1px solid var(--line); background: #0a1628; color: var(--text); font-weight: 700; }&#13;
+.dts-review .rv-scale button.on { background: var(--cyan); color: #0a1628; border-color: var(--cyan); box-shadow: 0 0 12px rgba(41,182,246,.5); }&#13;
+.dts-review .rv-in { width: 100%; background: #0a1628; color: var(--text); border: 1px solid var(--line); border-radius: 2px; padding: 8px 10px; }&#13;
+.dts-review .rv-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }&#13;
+.dts-review .rv-btn { border: 0; border-radius: 2px; padding: 10px; font-size: 12px; font-weight: 800; background: var(--cyan); color: #0a1628; cursor: pointer; display: inline-block; text-align: center; text-decoration: none; }&#13;
+.dts-review .rv-btn.ok { background: var(--lime); } .dts-review .rv-btn.warn { background: var(--amber); } .dts-review .rv-btn.bad { background: var(--red); color: #fff; }&#13;
+.dts-review .rv-btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); margin-top: 8px; }&#13;
+.dts-review .rv-btn[disabled] { opacity: .4; cursor: not-allowed; }&#13;
+.dts-review button:focus-visible, .dts-review a:focus-visible, .dts-review .rv-in:focus { outline: 2px solid var(--cyan); outline-offset: 2px; }&#13;
+.dts-review .rv-back { display: inline-block; margin-top: 4px; font-weight: 700; }&#13;
+.dts-review .rv-empty { text-align: center; padding: 40px; }&#13;
+@media (max-width: 900px) { .dts-review .rv-grid { grid-template-columns: 1fr; } .dts-review .rv-head { flex-direction: column; align-items: flex-start; } .dts-review .rv-actions { grid-template-columns: 1fr; } }&#13;
+@media (prefers-reduced-motion: reduce) { .dts-review * { transition: none !important; } }&#13;
+/* Save Answers button - Green */&#13;
+.rv-btn.ghost {&#13;
+    background-color: #28a745 !important;&#13;
+    border-color: #28a745 !important;&#13;
+    color: #000000 !important;&#13;
+}&#13;
+</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>x_drtes_dts_tale_0_review_screen</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>DTS Review Screen</name>
+        <option_schema/>
+        <public>false</public>
+        <roles>x_drtes_dts_tale_0.reviewer</roles>
+        <script><![CDATA[(function () {
+  /* DTS Review Screen - server. Reviewer opens ?id=x_drtes_dts_tale_0_review&sys_id=<assignment>.
+     Uses the existing DtsAssignmentActions for every decision (no lifecycle logic here). */
+  var T = 'x_drtes_dts_tale_0_', S = 'x_drtes_dts_tale_0', me = gs.getUserID();
+  var isAdmin = gs.hasRole(S + '.admin'), isReviewer = gs.hasRole(S + '.reviewer');
+  var id = (input && input.id) || $sp.getParameter('sys_id');
+  data.msg = ''; data.msgType = 'info';
+
+  function n(v) { return parseInt(v, 10) || 0; }
+  function tableOk(t) { return new GlideRecordSecure(t).isValid(); }
+  function load() { var g = new GlideRecordSecure(T + 'asgn'); return (function (r, v) { if (!v) return false; r.addQuery('sys_id', v); r.setLimit(1); r.query(); return r.next(); })(g, id) ? g : null; }
+
+  var a = id ? load() : null;
+  if (!a) { data.denied = 'Assignment not found or you do not have access.'; return; }
+  var ownWork = a.participant_profile.user + '' == me;
+  var mine = a.reviewer + '' == me;
+  var st = a.getValue('state');
+  var canClaim = st == '30' && a.reviewer.nil() && isReviewer && !ownWork;
+  if (ownWork || (!mine && !isAdmin && !canClaim)) { data.denied = 'This review is not assigned to you.'; return; }
+
+  // ---------- questionnaires ----------
+  var Q_OK = tableOk(T + 'qnr') && tableOk(T + 'qnr_q') && tableOk(T + 'qnr_a');
+  function pickQnr(type) {
+    if (!Q_OK) return null;
+    var tries = [['challenge', a.getValue('challenge')], ['category', a.challenge.category + ''], ['default', '']];
+    for (var i = 0; i < tries.length; i++) {
+      var q = new GlideRecordSecure(T + 'qnr'); q.addQuery('type', type); q.addQuery('active', true);
+      if (tries[i][0] == 'challenge') q.addQuery('challenge', tries[i][1]);
+      else if (tries[i][0] == 'category') { if (!tries[i][1]) continue; q.addNullQuery('challenge'); q.addQuery('category', tries[i][1]); }
+      else { q.addNullQuery('challenge'); q.addNullQuery('category'); }
+      q.setLimit(1); q.query();
+      if (q.next()) return q;
+    }
+    return null;
+  }
+  function buildQnr(type) {
+    var q = pickQnr(type); if (!q) return null;
+    var res = { id: q.getUniqueValue(), name: q.getValue('name'), pass: n(q.getValue('pass_percent')) || 70, questions: [] };
+    var qq = new GlideRecordSecure(T + 'qnr_q'); qq.addQuery('questionnaire', q.getUniqueValue()); qq.orderBy('order'); qq.query();
+    while (qq.next()) {
+      var item = { id: qq.getUniqueValue(), text: qq.getValue('text'), guidance: qq.getValue('guidance') || '', type: qq.getValue('answer_type') || 'score_1_5',
+        weight: n(qq.getValue('weight')) || 1, mandatory: qq.getValue('mandatory') == '1', score: null, yes: null, comment: '' };
+      var an = new GlideRecordSecure(T + 'qnr_a'); an.addQuery('assignment', a.getUniqueValue()); an.addQuery('question', item.id); an.setLimit(1); an.query();
+      if (an.next()) { item.score = an.getValue('score') ? n(an.getValue('score')) : null; item.yes = an.getValue('yes_no') == '' ? null : an.getValue('yes_no') == '1'; item.comment = an.getValue('comment') || ''; }
+      res.questions.push(item);
+    }
+    return res;
+  }
+  function pct(qn) {
+    if (!qn) return null; var tot = 0, got = 0, any = false;
+    qn.questions.forEach(function (x) {
+      if (x.type == 'text') return;
+      tot += x.weight * 100;
+      if (x.type == 'score_1_5' && x.score) { any = true; got += x.weight * (x.score - 1) * 25; }
+      if (x.type == 'yes_no' && x.yes !== null) { any = true; got += x.weight * (x.yes ? 100 : 0); }
+    });
+    return any && tot ? Math.round(got * 100 / tot) : null;
+  }
+  function missing(qn) { return !qn ? [] : qn.questions.filter(function (x) { return x.mandatory && ((x.type == 'score_1_5' && !x.score) || (x.type == 'yes_no' && x.yes === null) || (x.type == 'text' && !x.comment)); }); }
+  function saveAnswers(qnType, answers) {
+    if (!Q_OK || !answers) return;
+    answers.forEach(function (x) {
+      var an = new GlideRecordSecure(T + 'qnr_a'); an.addQuery('assignment', a.getUniqueValue()); an.addQuery('question', x.id); an.setLimit(1); an.query();
+      if (!an.next()) { an.initialize(); an.setValue('assignment', a.getUniqueValue()); an.setValue('question', x.id); }
+      if (an.isValidField('type')) an.setValue('type', qnType);
+      if (x.type == 'score_1_5') an.setValue('score', x.score || '');
+      if (x.type == 'yes_no' && an.isValidField('yes_no')) an.setValue('yes_no', x.yes === null ? '' : !!x.yes);
+      an.setValue('comment', x.comment || '');
+      if (an.isValidField('answered_by')) an.setValue('answered_by', me);
+      if (an.isValidField('answered_on')) an.setValue('answered_on', new GlideDateTime());
+      if (an.isNewRecord()) an.insert(); else an.update();
+    });
+  }
+
+  // ---------- actions ----------
+  if (input && input.action) {
+    var A = new DtsAssignmentActions(), act = input.action, notes = input.notes || '';
+    try {
+      if (act == 'save') { saveAnswers(input.qtype, input.answers); data.msg = 'Answers saved.'; }
+      else if (act == 'claim') { A.claim(id); }
+      else {
+        if (!mine && !isAdmin) throw 'Claim the review first.';
+        if (act == 'approve') {
+          saveAnswers('review', input.answers);
+          var rq = buildQnr('review'), miss = missing(rq);
+          if (miss.length) throw 'Answer all mandatory questions first (' + miss.length + ' left).';
+          var score = pct(rq); if (score === null) score = n(input.score);
+          if (!score) throw 'Enter a score or answer the questionnaire.';
+          A.approve(id, String(score), notes);
+        }
+        else if (act == 'changes') { if (!notes) throw 'Review notes are required.'; saveAnswers('review', input.answers); A.requestChanges(id, notes); }
+        else if (act == 'reject') { if (!notes) throw 'Review notes are required.'; saveAnswers('review', input.answers); A.reject(id, notes); }
+        else if (act == 'requireDemo') {
+          // uses the TESTED demo gate: the assignment stays Under Review (40) with Demo Required = true,
+          // so Approve stays blocked until the demo is marked passed (no state 45 needed)
+          var reason = input.reason || '';
+          var g = new GlideRecordSecure(T + 'asgn'); (function (r, v) { if (!v) return false; r.addQuery('sys_id', v); r.setLimit(1); r.query(); return r.next(); })(g, id);
+          if (g.getValue('state') != '40') throw 'Require Demo is only possible while Under Review.';
+          if (g.getValue('demo_required') == '1') throw 'A demo is already required.';
+          if (!reason) throw 'Give a reason for requiring a demo.';
+          if (g.isValidField('demo_required_reason')) g.setValue('demo_required_reason', reason);
+          g.setValue('demo_required', true); g.setValue('demo_status', 'none');
+          g.work_notes = 'Demo required by reviewer: ' + reason;
+          g.update();
+          a = load(); data.msg = a.getValue('demo_required') == '1' ? 'Demo required - the participant can now schedule it.' : 'Refused by the rules.'; data.msgType = a.getValue('demo_required') == '1' ? 'success' : 'error';
+        }
+        else if (act == 'scheduleDemo') { /* DTS-SCHED-DEMO */
+          var w = String(input.when || ''); if (!w) throw 'Pick the demo date and time.';
+          var gdt = new GlideDateTime(); gdt.setDisplayValueInternal(w);
+          A.scheduleDemo(id, gdt.getValue(), notes);
+          a = load(); data.msg = a.getValue('demo_status') == 'scheduled' ? 'Demo scheduled. The participant has been notified.' : 'Refused by the rules - check the date (must be in the future).'; data.msgType = a.getValue('demo_status') == 'scheduled' ? 'success' : 'error';
+        }
+        else if (act == 'demoPassed' || act == 'demoFailed') { saveAnswers('demo', input.answers); A.demoOutcome(id, act == 'demoPassed', notes);
+          a = load(); var ds = a.getValue('demo_status'); var okd = ds == (act == 'demoPassed' ? 'passed' : 'failed');
+          data.msg = okd ? (act == 'demoPassed' ? 'Demo passed - you can approve now.' : 'Demo marked failed - schedule it again when ready.') : 'Refused by the rules.'; data.msgType = okd ? 'success' : 'error'; }
+      }
+    } catch (e) { data.msg = String(e); data.msgType = 'error'; }
+    a = load();
+    if (!data.msg) {
+      var before = input.state, after = a ? a.getValue('state') : '';
+      data.msg = before != after ? 'Done - state is now ' + a.getDisplayValue('state') + '.' : (act == 'save' ? 'Saved.' : 'Nothing changed - the rules refused it (check the pass score, evidence or demo status).');
+      data.msgType = before != after || act == 'save' ? 'success' : 'error';
+    }
+    mine = a.reviewer + '' == me; st = a.getValue('state');
+  }
+
+  // ---------- view data ----------
+  data.id = a.getUniqueValue();
+  data.a = {
+    number: a.getValue('number'), state: st, stateLabel: a.getDisplayValue('state'), reviewState: a.getDisplayValue('review_state'),
+    participant: a.participant_profile.user.getDisplayValue(), code: a.challenge.code + '', title: a.challenge.title + '',
+    criteria: a.challenge.acceptance_criteria + '', passScore: n(a.challenge.pass_score + ''), xp: n(a.challenge.base_xp + ''),
+    summary: a.getValue('submission_summary') || '', url: a.getValue('evidence_url') || '', notes: a.getValue('review_notes') || '',
+    demoRequired: a.getValue('demo_required') == '1', demoStatus: a.getDisplayValue('demo_status'), demoReason: a.isValidField('demo_required_reason') ? a.getValue('demo_required_reason') || '' : '',
+    reviewer: a.reviewer.getDisplayValue(), score: a.getValue('score') || '', due: a.getDisplayValue('due_date'), submittedOn: a.getDisplayValue('submitted_on')
+  };
+  data.files = [];
+  var att = new GlideRecordSecure('sys_attachment'); att.addQuery('table_name', T + 'asgn'); att.addQuery('table_sys_id', a.getUniqueValue()); att.query();
+  while (att.next()) data.files.push({ name: att.getValue('file_name'), link: '/sys_attachment.do?sys_id=' + att.getUniqueValue() });
+  data.timeline = [];
+  var j = new GlideRecordSecure('sys_journal_field'); j.addQuery('name', T + 'asgn'); j.addQuery('element_id', a.getUniqueValue()); j.orderByDesc('sys_created_on'); j.setLimit(10); j.query();
+  while (j.next()) data.timeline.push({ when: j.getDisplayValue('sys_created_on'), who: j.getValue('sys_created_by'), text: j.getValue('value') });
+  data.canClaim = st == '30' && a.reviewer.nil() && isReviewer && !ownWork;
+  var demoReq = a.getValue('demo_required') == '1', demoSt = a.getValue('demo_status');
+  data.canDecide = (mine || isAdmin) && (st == '30' || st == '40');
+  data.canDemo = (mine || isAdmin) && (st == '40' || st == '45') && demoReq && demoSt == 'scheduled';
+  data.demoBlocksApprove = demoReq && demoSt != 'passed';
+  data.canSchedule = (mine || isAdmin) && st == '40' && demoReq && demoSt != 'scheduled' && demoSt != 'passed'; // DTS-SCHED-DEMO
+  data.demoWhen = ''; ['demo_scheduled_on', 'demo_date', 'demo_datetime', 'demo_scheduled'].forEach(function (f) { if (!data.demoWhen && a.isValidField(f) && a.getValue(f)) data.demoWhen = a.getDisplayValue(f); });
+  data.review = buildQnr('review'); data.reviewPct = pct(data.review);
+  data.demo = buildQnr('demo'); data.demoPct = pct(data.demo);
+  data.qMissing = !Q_OK;
+})();
+]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-12 13:37:30</sys_created_on>
+        <sys_id>986d598793b30f904096fb97dd03d6eb</sys_id>
+        <sys_mod_count>18</sys_mod_count>
+        <sys_name>DTS Review Screen</sys_name>
+        <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
+        <sys_update_name>sp_widget_986d598793b30f904096fb97dd03d6eb</sys_update_name>
+        <sys_updated_by>hemanthkumar@druthion.com</sys_updated_by>
+        <sys_updated_on>2026-12-01 17:21:42</sys_updated_on>
+        <template><![CDATA[<div class="dts-review">
+  <div ng-if="c.data.denied" class="rv-panel rv-empty">
+    <div class="rv-h">ACCESS DENIED</div><p>{{c.data.denied}}</p>
+    <a class="rv-btn ghost" href="?id=x_drtes_dts_tale_0_review_queue">Back to Review Arena</a>
+  </div>
+
+  <div ng-if="!c.data.denied">
+    <!-- header -->
+    <div class="rv-panel rv-head">
+      <div>
+        <div class="rv-tag">REVIEW ARENA &middot; {{c.data.a.number}}</div>
+        <h1>{{c.data.a.code}} &middot; {{c.data.a.title}}</h1>
+        <div class="rv-sub">Player: <b>{{c.data.a.participant}}</b> &middot; Reviewer: <b>{{c.data.a.reviewer || 'unclaimed'}}</b> &middot; Pass {{c.data.a.passScore}} &middot; +{{c.data.a.xp}} XP</div>
+      </div>
+      <div class="rv-state s{{c.data.a.state}}">{{c.data.a.stateLabel}}<small>{{c.data.a.reviewState}}</small></div>
+    </div>
+
+    <div class="rv-msg {{c.data.msgType}}" ng-if="c.data.msg" role="status">{{c.data.msg}}</div>
+
+    <div class="rv-grid">
+      <!-- LEFT: submission -->
+      <div class="rv-col">
+        <div class="rv-panel">
+          <div class="rv-h">SUBMISSION</div>
+          <p class="rv-meta">Submitted {{c.data.a.submittedOn || '-'}} &middot; Due {{c.data.a.due || '-'}}</p>
+          <div class="rv-box" ng-if="c.data.a.summary">{{c.data.a.summary}}</div>
+          <p ng-if="!c.data.a.summary" class="rv-muted">No summary yet.</p>
+          <p ng-if="c.data.a.url">Evidence: <a ng-href="{{c.data.a.url}}" target="_blank" rel="noopener">{{c.data.a.url}}</a></p>
+          <div ng-if="c.data.files.length"><div class="rv-k">ATTACHMENTS</div>
+            <a class="rv-file" ng-repeat="f in c.data.files" ng-href="{{f.link}}" target="_blank">&#128206; {{f.name}}</a></div>
+        </div>
+        <div class="rv-panel">
+          <div class="rv-h">ACCEPTANCE CRITERIA</div>
+          <div class="rv-box">{{c.data.a.criteria || '-'}}</div>
+        </div>
+        <div class="rv-panel" ng-if="c.data.a.notes">
+          <div class="rv-h">PREVIOUS REVIEW NOTES</div><div class="rv-box">{{c.data.a.notes}}</div>
+        </div>
+        <div class="rv-panel" ng-if="c.data.a.demoRequired">
+          <div class="rv-h">DEMO</div>
+          <p>Status: <b>{{c.data.a.demoStatus}}</b><span ng-if="c.data.a.demoReason"> &middot; Reason: {{c.data.a.demoReason}}</span></p>
+          <p ng-if="c.data.demoWhen">Scheduled for: <b>{{c.data.demoWhen}}</b></p>
+          <div class="rv-actions" ng-if="c.data.canSchedule"><input type="datetime-local" class="rv-in" ng-model="c.demoWhen" aria-label="Demo date and time"><button class="rv-btn ok" ng-click="c.scheduleDemo()" ng-disabled="c.busy || !c.demoWhen">&#128197; SCHEDULE DEMO</button></div>
+          <p class="rv-muted" ng-if="c.data.canSchedule">Pick the date and time agreed with the participant. After the demo, mark it passed or failed here.</p>
+        </div>
+        <div class="rv-panel" ng-if="c.data.timeline.length">
+          <div class="rv-h">ACTIVITY</div>
+          <div class="rv-tl" ng-repeat="t in c.data.timeline"><span>{{t.when}} &middot; {{t.who}}</span>{{t.text}}</div>
+        </div>
+      </div>
+
+      <!-- RIGHT: questionnaire + decision -->
+      <div class="rv-col">
+        <div class="rv-panel" ng-if="c.data.canClaim">
+          <div class="rv-h">UNCLAIMED</div><p>Claim this review to start scoring.</p>
+          <button class="rv-btn" ng-click="c.run('claim')" ng-disabled="c.busy">&#9654; CLAIM REVIEW</button>
+        </div>
+
+        <div class="rv-panel" ng-repeat="qs in [c.data.canDemo ? c.data.demo : c.data.review]" ng-if="(c.data.canDecide || c.data.canDemo)">
+          <div class="rv-h">{{c.data.canDemo ? 'DEMO' : 'REVIEW'}} QUESTIONNAIRE
+            <span class="rv-score" ng-if="qs" ng-class="{pass: c.pct(qs) >= qs.pass, fail: c.pct(qs) !== null && c.pct(qs) < qs.pass}">{{c.pct(qs) === null ? '--' : c.pct(qs) + '%'}} <small>/ pass {{qs.pass}}%</small></span>
+          </div>
+          <p class="rv-muted" ng-if="!qs">No questionnaire configured{{c.data.qMissing ? ' (questionnaire tables not installed)' : ''}} - enter a score below.</p>
+          <div class="rv-q" ng-repeat="q in qs.questions">
+            <div class="rv-qt">{{$index + 1}}. {{q.text}} <b ng-if="q.mandatory" class="req" aria-label="mandatory">*</b></div>
+            <div class="rv-qg" ng-if="q.guidance">{{q.guidance}}</div>
+            <div class="rv-scale" ng-if="q.type == 'score_1_5'" role="radiogroup" aria-label="{{q.text}}">
+              <button type="button" ng-repeat="v in [1,2,3,4,5]" ng-class="{on: q.score == v}" ng-click="q.score = v" aria-pressed="{{q.score == v}}">{{v}}</button>
+            </div>
+            <div class="rv-scale" ng-if="q.type == 'yes_no'">
+              <button type="button" ng-class="{on: q.yes === true}" ng-click="q.yes = true">YES</button>
+              <button type="button" ng-class="{on: q.yes === false}" ng-click="q.yes = false">NO</button>
+            </div>
+            <input class="rv-in" type="text" ng-model="q.comment" placeholder="Comment" aria-label="Comment for question {{$index + 1}}">
+          </div>
+          <button class="rv-btn ghost" ng-if="qs" ng-click="c.run('save')" ng-disabled="c.busy">SAVE ANSWERS</button>
+        </div>
+
+        <div class="rv-panel" ng-if="c.data.canDecide || c.data.canDemo">
+          <div class="rv-h">DECISION</div>
+          <label class="rv-k" for="rvScore" ng-if="c.data.canDecide && !c.data.review">SCORE (0-100)</label>
+          <input id="rvScore" class="rv-in" type="number" min="0" max="100" ng-model="c.score" ng-if="c.data.canDecide && !c.data.review">
+          <label class="rv-k" for="rvNotes">REVIEW NOTES</label>
+          <textarea id="rvNotes" class="rv-in" rows="4" ng-model="c.notes" placeholder="What was good, what to fix"></textarea>
+          <div class="rv-actions" ng-if="c.data.canDecide">
+            <button class="rv-btn ok" ng-click="c.run('approve')" ng-disabled="c.busy || c.data.a.state != '40' || c.data.demoBlocksApprove">&#10004; APPROVE</button>
+            <button class="rv-btn warn" ng-click="c.run('changes')" ng-disabled="c.busy || c.data.a.state != '40'">&#8634; REQUEST CHANGES</button>
+            <button class="rv-btn bad" ng-click="c.run('reject')" ng-disabled="c.busy || c.data.a.state != '40'">&#10006; REJECT</button>
+            <button class="rv-btn ghost" ng-click="c.requireDemo()" ng-disabled="c.busy || c.data.a.state != '40' || c.data.a.demoRequired">&#127918; REQUIRE DEMO</button>
+          </div>
+          <p class="rv-muted" ng-if="c.data.canDecide && c.data.demoBlocksApprove && c.data.a.state == '40'">Approve unlocks when the demo is marked passed (demo status: {{c.data.a.demoStatus}}).</p>
+          <p class="rv-muted" ng-if="c.data.canDecide && c.data.a.state == '30'">Claim the review to unlock the decision buttons.</p>
+          <div class="rv-actions" ng-if="c.data.canDemo">
+            <button class="rv-btn ok" ng-click="c.run('demoPassed')" ng-disabled="c.busy">&#10004; MARK DEMO PASSED</button>
+            <button class="rv-btn bad" ng-click="c.run('demoFailed')" ng-disabled="c.busy">&#10006; MARK DEMO FAILED</button>
+          </div>
+        </div>
+
+        <div class="rv-panel" ng-if="!c.data.canDecide && !c.data.canDemo && !c.data.canClaim">
+          <div class="rv-h">RESULT</div>
+          <p>State: <b>{{c.data.a.stateLabel}}</b> &middot; Review: <b>{{c.data.a.reviewState}}</b> &middot; Score: <b>{{c.data.a.score || '-'}}</b></p>
+        </div>
+        <a class="rv-back" href="?id=x_drtes_dts_tale_0_review_queue">&larr; Back to Review Arena</a>
+      </div>
+    </div>
+  </div>
+</div>
+]]></template>
+    </sp_widget>
+</record_update>

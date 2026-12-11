@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="a013155eebc85750021bf0840bd0cd50" label="Quest Request" max_length="40" name="x_drtes_dts_tale_0_qreq" type="collection">
+        <element display="true" label="Challenge" max_length="32" name="challenge" reference="x_drtes_dts_tale_0_challenge" type="reference"/>
+        <element label="Decision Notes" max_length="1000" name="decision_notes" type="string"/>
+        <element label="Requested By" max_length="32" name="requested_by" reference="sys_user" type="reference"/>
+        <element label="Reason" max_length="1000" name="reason" type="string"/>
+        <element label="Decided By" max_length="32" name="decided_by" reference="sys_user" type="reference"/>
+        <element label="Talent Profile" max_length="32" name="profile" reference="x_drtes_dts_tale_0_prof" type="reference"/>
+        <element label="Decided On" max_length="40" name="decided_on" type="glide_date_time"/>
+        <element label="Assignment" max_length="32" name="assignment" reference="x_drtes_dts_tale_0_asgn" type="reference"/>
+        <element label="Approver" max_length="32" name="approver" reference="sys_user" type="reference"/>
+        <element choice="1" default="pending" label="State" max_length="40" name="state" type="string">
+            <choice>
+                <element inactive_on_update="false" label="Approved" sequence="20" value="approved"/>
+                <element inactive_on_update="false" label="Pending" sequence="10" value="pending"/>
+                <element inactive_on_update="false" label="Cancelled" sequence="40" value="cancelled"/>
+                <element inactive_on_update="false" label="Declined" sequence="30" value="declined"/>
+            </choice>
+        </element>
+        <index name="index">
+            <element name="assignment"/>
+        </index>
+        <index name="index2">
+            <element name="profile"/>
+        </index>
+        <index name="index3">
+            <element name="challenge"/>
+        </index>
+        <index name="index4">
+            <element name="requested_by"/>
+        </index>
+        <index name="index5">
+            <element name="approver"/>
+        </index>
+        <index name="index6">
+            <element name="decided_by"/>
+        </index>
+    </element>
+</database>

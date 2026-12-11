@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_documentation element="assignment" label="Assignment" language="en" table="x_drtes_dts_tale_0_qreq">
+        <sys_documentation action="INSERT_OR_UPDATE">
+            <element>assignment</element>
+            <help/>
+            <hint/>
+            <label>Assignment</label>
+            <language>en</language>
+            <name>x_drtes_dts_tale_0_qreq</name>
+            <plural>Assignments</plural>
+            <sys_class_name>sys_documentation</sys_class_name>
+            <sys_created_by>udayavpsb@druthion.com</sys_created_by>
+            <sys_created_on>2026-10-22 15:12:50</sys_created_on>
+            <sys_id>9613955eebc85750021bf0840bd0cd43</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>Assignment</sys_name>
+            <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
+            <sys_update_name>sys_documentation_x_drtes_dts_tale_0_qreq_assignment_en</sys_update_name>
+            <sys_updated_by>udayavpsb@druthion.com</sys_updated_by>
+            <sys_updated_on>2026-10-22 15:12:50</sys_updated_on>
+            <url/>
+            <url_target/>
+        </sys_documentation>
+    </sys_documentation>
+</record_update>

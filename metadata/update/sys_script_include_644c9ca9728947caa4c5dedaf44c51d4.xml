@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <active>true</active>
+        <api_name>x_drtes_dts_tale_0.DtsMyNotifications</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Returns current user DTS email notifications from sys_email.</description>
+        <mobile_callable>false</mobile_callable>
+        <name>DtsMyNotifications</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var DtsMyNotifications = Class.create();
+DtsMyNotifications.prototype = {
+    initialize: function() {},
+    list: function(limit) {
+        var results = [];
+        var email = gs.getUser().getEmail();
+        var gr = new GlideRecordSecure('sys_email');
+        gr.addQuery('target_table', 'STARTSWITH', 'x_drtes_dts_tale_0_');
+        gr.addQuery('recipients', 'CONTAINS', email);
+        gr.addQuery('type', 'IN', 'sent,send-ready');
+        gr.orderByDesc('sys_created_on');
+        gr.setLimit(limit || 50);
+        gr.query();
+        while (gr.next()) {
+            results.push({
+                subject: gr.getValue('subject'),
+                sent: gr.getDisplayValue('sys_created_on'),
+                table: gr.getValue('target_table'),
+                record: gr.getValue('instance'),
+                link: gr.getValue('target_table') + '.do?sys_id=' + gr.getValue('instance')
+            });
+        }
+        return results;
+    },
+    type: 'DtsMyNotifications'
+};
+]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-05 22:13:15</sys_created_on>
+        <sys_id>644c9ca9728947caa4c5dedaf44c51d4</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>DtsMyNotifications</sys_name>
+        <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
+        <sys_update_name>sys_script_include_644c9ca9728947caa4c5dedaf44c51d4</sys_update_name>
+        <sys_updated_by>hemanthkumar@druthion.com</sys_updated_by>
+        <sys_updated_on>2026-12-01 17:22:12</sys_updated_on>
+    </sys_script_include>
+</record_update>

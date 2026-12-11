@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function () {
+  /* DTS Quest Requests - approve / decline */
+  var c = this;
+  c.busy = false; c.notes = {};
+  c.decide = function (r, action) {
+    var notes = c.notes[r.id] || '';
+    if (action == 'decline' && !notes.trim()) { c.data.msg = 'Write a reason in the note box before you decline.'; c.data.msgType = 'error'; return; }
+    c.busy = true;
+    c.server.get({ action: action, id: r.id, notes: notes }).then(function (res) { c.data = res.data; c.busy = false; });
+  };
+c.formatTechnicalText = function(text) {
+    if (!text) return '';
+
+    return text
+        .replace(/\bsql\b/gi, 'SQL')
+        .replace(/\bai\b/gi, 'AI')
+        .replace(/\bllms\b/gi, 'LLMs')
+        .replace(/\band\b/gi, 'and')
+        .replace(/\bapi\b/gi, 'API')
+        .replace(/\baws\b/gi, 'AWS')
+        .replace(/\bml\b/gi, 'ML')
+        .replace(/\bsla\b/gi, 'SLA')
+        .replace(/\bci\s*\/\s*cd\b/gi, 'CI/CD')
+        .replace(/\bservicenow\b/gi, 'ServiceNow');
+};
+};	
+]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.qr { max-width:1200px; margin:24px auto 8px; padding:24px; background:#0f1f3a; border:1px solid #1e3a5f; border-radius:2px; color:#e6efff; font-family:'Rajdhani','Segoe UI',Arial,sans-serif; }
+.qr-kicker { color:#81d4fa; font-size:13px; font-weight:700; letter-spacing:2px; }
+.qr-head h2 { font-size:26px; font-weight:700; margin:4px 0; color:#e6efff; }
+.qr-head p { color:#9db1d1; font-size:15px; margin:0 0 8px; }
+.qr-count { font-size:15px; background:#0a1628; border:1px solid #1e3a5f; border-radius:2px; padding:2px 10px; vertical-align:middle; color:#29b6f6; }
+.qr-msg { margin:12px 0; padding:10px 14px; border-radius:2px; font-size:15px; }
+.qr-msg.success { background:rgba(74,222,128,.1); border:1px solid rgba(74,222,128,.4); color:#4ade80; }
+.qr-msg.error { background:rgba(248,113,113,.1); border:1px solid rgba(248,113,113,.4); color:#ff6b6b; }
+.qr-empty { color:#9db1d1; font-size:16px; padding:16px 0; }
+.qr-card { display:flex; gap:20px; align-items:center; justify-content:space-between; flex-wrap:wrap; margin-top:14px; padding:16px 18px; background:#142849; border:1px solid #1e3a5f; border-left:4px solid #81d4fa; border-radius:2px; }
+.qr-main { flex:1; min-width:280px; }
+.qr-who { font-size:18px; font-weight:700; } .qr-who span { font-size:14px; color:#9db1d1; font-weight:500; margin-left:6px; }
+.qr-who em { font-style:normal; font-size:12px; color:#fbbf24; border:1px solid rgba(251,191,36,.4); border-radius:2px; padding:1px 8px; margin-left:6px; }
+.qr-quest { display:block; margin-top:4px; font-size:16px; color:#e6efff; text-decoration:none; } .qr-quest b { color:#29b6f6; margin-left:6px; }
+.qr-code { font-family:Consolas,monospace; font-size:13px; color:#9db1d1; background:#0a1628; border:1px solid #1e3a5f; border-radius:2px; padding:2px 7px; }
+.qr-reason { margin-top:6px; color:#9db1d1; font-size:15px; font-style:italic; }
+.qr-note { width:100%; margin-top:10px; height:38px; background:#0a1628; border:1px solid #1e3a5f; border-radius:2px; color:#e6efff; font-size:15px; padding:0 12px; }
+.qr-note:focus { outline:none; border-color:#29b6f6; }
+.qr-btns { display:flex; gap:8px; }
+.qr-ok, .qr-no { border:0; border-radius:2px; padding:11px 18px; font-size:15px; font-weight:700; cursor:pointer; }
+.qr-ok { background:#4ade80; color:#0a1628; } .qr-no { background:transparent; color:#ff6b6b; border:1px solid rgba(248,113,113,.5); }
+.qr-ok[disabled], .qr-no[disabled] { opacity:.6; cursor:wait; }
+.qr-sub { margin:20px 0 8px; font-size:13px; letter-spacing:2px; text-transform:uppercase; color:#9db1d1; font-weight:700; }
+.qr-line { font-size:15px; padding:6px 0; border-top:1px solid #1e3a5f; }
+.qr-st { font-size:12px; font-weight:700; text-transform:uppercase; padding:2px 8px; border-radius:2px; margin-right:6px; }
+.qr-st.approved { color:#4ade80; border:1px solid rgba(74,222,128,.4); } .qr-st.declined { color:#ff6b6b; border:1px solid rgba(248,113,113,.4); }
+</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>x_drtes_dts_tale_0_quest_requests</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>DTS Quest Requests</name>
+        <option_schema/>
+        <public>false</public>
+        <roles>x_drtes_dts_tale_0.user</roles>
+        <script><![CDATA[(function () {
+  /* DTS Quest Requests - managers (and DTS admins) approve or decline quest requests from their people.
+     Approve creates the assignment through the normal rules (published, prerequisites, one open assignment). */
+  var T = 'x_drtes_dts_tale_0_', S = 'x_drtes_dts_tale_0';
+  var me = gs.getUserID(), isAdmin = gs.hasRole(S + '.admin');
+  data.msg = ''; data.msgType = '';
+
+  if (input && input.action && input.id) {
+    var q = new GlideRecordSecure(T + 'qreq');
+    if (!q.get(input.id)) { data.msg = 'Request not found.'; data.msgType = 'error'; }
+    else if (q.getValue('state') != 'pending') { data.msg = 'This request was already decided.'; data.msgType = 'error'; }
+    else if (q.getValue('approver') != me && !isAdmin) { data.msg = 'Only the participant\'s manager or a DTS admin can decide this request.'; data.msgType = 'error'; }
+    else if (String(q.profile.user) == me) { data.msg = 'You cannot approve your own request.'; data.msgType = 'error'; }
+    else if (input.action == 'decline') {
+      var why = String(input.notes || '').trim();
+      if (!why) { data.msg = 'Give a reason when you decline.'; data.msgType = 'error'; }
+      else {
+        q.setValue('state', 'declined'); q.setValue('decision_notes', why); q.setValue('decided_by', me); q.setValue('decided_on', new GlideDateTime()); q.update();
+        gs.eventQueue(S + '.qreq.decided', q, 'declined', '');
+        data.msg = 'Request declined - ' + q.profile.getDisplayValue() + ' has been told why.'; data.msgType = 'success';
+      }
+    } else if (input.action == 'approve') {
+      var ch = q.challenge.getRefRecord();
+      var days = parseInt(ch.isValidField('time_limit_days') ? ch.getValue('time_limit_days') : '', 10) || 14;
+      var due = new GlideDateTime(); due.addDaysUTC(days);
+      var a = new GlideRecordSecure(T + 'asgn'); a.initialize();
+      a.setValue('challenge', q.getValue('challenge')); a.setValue('participant_profile', q.getValue('profile'));
+      if (a.isValidField('assigned_by')) a.setValue('assigned_by', me);
+      if (a.isValidField('due_date')) a.setValue('due_date', due);
+      var aid = a.insert();
+      if (!aid) { data.msg = 'The assignment was refused by the rules (see the message above) - the request stays pending.'; data.msgType = 'error'; }
+      else {
+        q.setValue('state', 'approved'); q.setValue('decided_by', me); q.setValue('decided_on', new GlideDateTime()); q.setValue('assignment', aid);
+        if (input.notes) q.setValue('decision_notes', String(input.notes));
+        q.update();
+        gs.eventQueue(S + '.qreq.decided', q, 'approved', '');
+        data.msg = 'Approved - ' + q.profile.getDisplayValue() + ' now has the quest (' + a.getValue('number') + ', due in ' + days + ' days).'; data.msgType = 'success';
+      }
+    }
+  }
+
+  function row(r) {
+    return { id: r.getUniqueValue(), who: r.profile.getDisplayValue(), code: r.challenge.code + '', title: r.challenge.title + '' || r.challenge.getDisplayValue(),
+      xp: parseInt(r.challenge.base_xp + '', 10) || 0, reason: r.getValue('reason') || '', when: r.getDisplayValue('sys_created_on').split(' ')[0],
+      state: r.getValue('state'), stateLabel: r.getDisplayValue('state'), notes: r.getValue('decision_notes') || '', by: r.decided_by.getDisplayValue(),
+      noManager: r.approver.nil() };
+  }
+  data.pending = []; data.recent = [];
+  var p = new GlideRecordSecure(T + 'qreq'); p.addQuery('state', 'pending');
+  if (!isAdmin) p.addQuery('approver', me);
+  p.orderBy('sys_created_on'); p.query();
+  while (p.next()) if (String(p.profile.user) != me) data.pending.push(row(p));
+  var d = new GlideRecordSecure(T + 'qreq'); d.addQuery('state', 'IN', 'approved,declined'); d.addQuery('decided_by', me); d.orderByDesc('decided_on'); d.setLimit(5); d.query();
+  while (d.next()) data.recent.push(row(d));
+  data.show = isAdmin || data.pending.length || data.recent.length;
+  data.isAdmin = isAdmin;
+})();
+]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>udayavpsb@druthion.com</sys_created_by>
+        <sys_created_on>2026-10-22 15:12:51</sys_created_on>
+        <sys_id>2a13955eebc85750021bf0840bd0cd69</sys_id>
+        <sys_mod_count>8</sys_mod_count>
+        <sys_name>DTS Quest Requests</sys_name>
+        <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
+        <sys_update_name>sp_widget_2a13955eebc85750021bf0840bd0cd69</sys_update_name>
+        <sys_updated_by>hemanthkumar@druthion.com</sys_updated_by>
+        <sys_updated_on>2026-12-01 17:06:11</sys_updated_on>
+        <template><![CDATA[<div class="qr" ng-if="data.show">
+  <div class="qr-head">
+    <div class="qr-kicker">QUEST REQUESTS</div>
+    <h2>Waiting for your decision <span class="qr-count">{{data.pending.length}}</span></h2>
+    <p ng-if="data.isAdmin">As a DTS admin you see every pending request, including people without a manager.</p>
+  </div>
+  <div class="qr-msg" ng-if="data.msg" ng-class="data.msgType">{{data.msg}}</div>
+  <div class="qr-empty" ng-if="!data.pending.length">No quest requests waiting.</div>
+  <div class="qr-card" ng-repeat="r in data.pending">
+    <div class="qr-main">
+      <div class="qr-who">{{r.who}} <span>requested {{r.when}}</span> <em ng-if="r.noManager">no manager set</em></div>
+      <div class="qr-quest"><span class="qr-code">{{r.code}}</span> {{r.title}} <b>+{{r.xp}} XP</b></div>
+      <div class="qr-reason" ng-if="r.reason">&ldquo;{{r.reason}}&rdquo;</div>
+      <input class="qr-note" type="text" ng-model="c.notes[r.id]" placeholder="Note to the participant (required to decline)">
+    </div>
+    <div class="qr-btns">
+      <button type="button" class="qr-ok" ng-click="c.decide(r, 'approve')" ng-disabled="c.busy">&#10003; Approve</button>
+      <button type="button" class="qr-no" ng-click="c.decide(r, 'decline')" ng-disabled="c.busy">&#10005; Decline</button>
+    </div>
+  </div>
+  <div ng-if="data.recent.length">
+    <div class="qr-sub">Recently decided by you</div>
+    <div class="qr-line" ng-repeat="r in data.recent"><span class="qr-st" ng-class="r.state">{{r.stateLabel}}</span> {{r.who}} &middot; {{r.code}} {{r.title}}
+      {{request.challenge_title}}
+    </div>
+  </div>
+</div>
+]]></template>
+    </sp_widget>
+</record_update>

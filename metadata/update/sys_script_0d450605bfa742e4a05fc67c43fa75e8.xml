@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script">
+    <sys_script action="INSERT_OR_UPDATE">
+        <abort_action>false</abort_action>
+        <access>package_private</access>
+        <action_delete>false</action_delete>
+        <action_insert>false</action_insert>
+        <action_query>false</action_query>
+        <action_update>true</action_update>
+        <active>true</active>
+        <add_message>false</add_message>
+        <advanced>true</advanced>
+        <change_fields>false</change_fields>
+        <client_callable>false</client_callable>
+        <collection>x_drtes_dts_tale_0_asgn</collection>
+        <condition/>
+        <description/>
+        <execute_function>false</execute_function>
+        <filter_condition/>
+        <is_rest>false</is_rest>
+        <message/>
+        <name>DTS Assignment - lifecycle guard</name>
+        <order>100</order>
+        <priority>100</priority>
+        <rest_method/>
+        <rest_method_text/>
+        <rest_service/>
+        <rest_service_text/>
+        <rest_variables/>
+        <role_conditions/>
+        <script><![CDATA[(function (current, previous) {
+    var S = 'x_drtes_dts_tale_0';
+    var T = S + '_';
+    var oldState = String(previous.state);
+    var newState = String(current.state);
+    var stateChanged = oldState != newState;
+
+    // ── Reviewer cannot be the participant (at any time) ──
+    if (!current.reviewer.nil()) {
+        var prof = new GlideRecord(T + 'prof');
+        if ((function (r, v) { if (!v) return false; r.addQuery('sys_id', v); r.setLimit(1); r.query(); return r.next(); })(prof, String(current.participant_profile)) &&
+            String(current.reviewer) == String(prof.user)) {
+            gs.addErrorMessage('A participant cannot review their own work.');
+            current.setAbortAction(true);
+            return;
+        }
+    }
+
+    // ── Demo-status validations ──
+    var oldDemo = String(previous.demo_status);
+    var newDemo = String(current.demo_status);
+    if (oldDemo != newDemo) {
+        if (newDemo == 'passed' || newDemo == 'failed') {
+            if (current.reviewer.nil() || String(current.reviewer) != gs.getUserID()) {
+                gs.addErrorMessage('Only the named reviewer can record the demo outcome.');
+                current.setAbortAction(true);
+                return;
+            }
+        }
+        if (newDemo == 'scheduled' && current.demo_scheduled_on.nil()) {
+            gs.addErrorMessage('A demo scheduled date is required.');
+            current.setAbortAction(true);
+            return;
+        }
+        // Fire demo events
+        var demoEvents = {
+            'scheduled': '.asgn.demo_scheduled',
+            'passed':    '.asgn.demo_passed',
+            'failed':    '.asgn.demo_failed'
+        };
+        if (demoEvents[newDemo]) {
+            gs.eventQueue(S + demoEvents[newDemo], current, newDemo, oldDemo);
+        }
+    }
+
+    // ── If state did not change, nothing more to validate ──
+    if (!stateChanged) return;
+
+    // ── Allowed transitions ──
+    var allowed = {
+        '10': ['20'],
+        '20': ['30'],
+        '50': ['30'],
+        '30': ['40'],
+        '40': ['50', '60', '70']
+    };
+    // 60 and 70 are terminal – no outbound transitions
+    var targets = allowed[oldState] || [];
+    if (targets.indexOf(newState) == -1) {
+        gs.addErrorMessage('State change ' + oldState + ' to ' + newState + ' is not allowed.');
+        current.setAbortAction(true);
+        return;
+    }
+
+    // ── To 20 (In Progress) ──
+    if (newState == '20') {
+        current.setValue('started_on', new GlideDateTime());
+    }
+
+    // ── To 30 (Submitted): evidence checks ──
+    if (newState == '30') {
+        var missing = [];
+        if (current.submission_summary.nil()) missing.push('submission_summary');
+
+        var ch = new GlideRecord(T + 'challenge');
+        (function (r, v) { if (!v) return false; r.addQuery('sys_id', v); r.setLimit(1); r.query(); return r.next(); })(ch, String(current.challenge));
+        if (ch.getValue('attachment_required') == '1') {
+            var att = new GlideRecord('sys_attachment');
+            att.addQuery('table_name', T + 'asgn');
+            att.addQuery('table_sys_id', current.getUniqueValue());
+            att.setLimit(1);
+            att.query();
+            if (!att.hasNext()) missing.push('attachment');
+        }
+        if (ch.getValue('evidence_url_required') == '1') {
+            if (current.evidence_url.nil()) missing.push('evidence_url');
+        }
+        if (missing.length > 0) {
+            gs.addErrorMessage('Cannot submit. Missing evidence: ' + missing.join(', '));
+            current.setAbortAction(true);
+            return;
+        }
+        current.setValue('submitted_on', new GlideDateTime());
+
+        // AI review
+        var chAi = new GlideRecord(T + 'challenge');
+        (function (r, v) { if (!v) return false; r.addQuery('sys_id', v); r.setLimit(1); r.query(); return r.next(); })(chAi, String(current.challenge));
+        if (chAi.getValue('ai_review_enabled') == '1' &&
+            gs.getProperty(S + '.ai.enabled', 'false') == 'true') {
+            current.setValue('ai_state', 'running');
+        } else {
+            current.setValue('ai_state', 'not_requested');
+        }
+
+        current.setValue('review_state', 'pending');
+    }
+
+    // ── To 40 (Under Review) ──
+    if (newState == '40') {
+        current.setValue('review_state', 'in_review');
+    }
+
+    // ── To 60 (Approved): score and demo gate ──
+    if (newState == '60') {
+        var passScore = parseInt(current.getValue('pass_score_snapshot'), 10) || 0;
+        var score = parseInt(current.getValue('score'), 10) || 0;
+        if (score < passScore) {
+            gs.addErrorMessage('Score must be at least the pass score of ' + passScore + '.');
+            current.setAbortAction(true);
+            return;
+        }
+        if (current.getValue('demo_required') == '1' &&
+            current.getValue('demo_status') != 'passed') {
+            gs.addErrorMessage('The demo has not passed yet.');
+            current.setAbortAction(true);
+            return;
+        }
+        current.setValue('completed_on', new GlideDateTime());
+        current.setValue('reviewed_by', gs.getUserID());
+        current.setValue('reviewed_on', new GlideDateTime());
+        current.setValue('decision', 'approve');
+        current.setValue('review_state', 'approved');
+    }
+
+    // ── To 50 (Changes Requested) or 70 (Rejected): review_notes required ──
+    if (newState == '50' || newState == '70') {
+        if (current.review_notes.nil()) {
+            gs.addErrorMessage('Review notes are required when requesting changes or rejecting.');
+            current.setAbortAction(true);
+            return;
+        }
+    }
+
+    // ── To 50 (Changes Requested): stamps ──
+    if (newState == '50') {
+        current.setValue('reviewed_by', gs.getUserID());
+        current.setValue('reviewed_on', new GlideDateTime());
+        current.setValue('decision', 'request_changes');
+        current.setValue('review_state', 'changes_requested');
+    }
+
+    // ── To 70 (Rejected): stamps ──
+    if (newState == '70') {
+        current.setValue('completed_on', new GlideDateTime());
+        current.setValue('reviewed_by', gs.getUserID());
+        current.setValue('reviewed_on', new GlideDateTime());
+        current.setValue('decision', 'reject');
+        current.setValue('review_state', 'rejected');
+    }
+
+    // ── Reset reminder/escalation on every state change ──
+    current.setValue('reminder_stage', 0);
+    current.setValue('escalation_state', 'none');
+
+    // ── Stamp last_meaningful_update on every state change ──
+    current.setValue('last_meaningful_update', new GlideDateTime());
+
+    // ── Fire state-transition events ──
+    var stateEvents = {
+        '30': '.asgn.submitted',
+        '40': '.asgn.claimed',
+        '50': '.asgn.changes_req',
+        '70': '.asgn.rejected'
+    };
+    // asgn.approved is fired from the approval-effects after-rule
+    if (stateEvents[newState]) {
+        gs.eventQueue(S + stateEvents[newState], current, newState, oldState);
+    }
+
+})(current, previous);
+]]></script>
+        <sys_class_name>sys_script</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-05 19:12:53</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>0d450605bfa742e4a05fc67c43fa75e8</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>DTS Assignment - lifecycle guard</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
+        <sys_update_name>sys_script_0d450605bfa742e4a05fc67c43fa75e8</sys_update_name>
+        <sys_updated_by>udayavpsb@druthion.com</sys_updated_by>
+        <sys_updated_on>2026-11-27 14:44:49</sys_updated_on>
+        <template/>
+        <when>before</when>
+    </sys_script>
+    <sys_translated_text action="delete_multiple" query="documentkey=0d450605bfa742e4a05fc67c43fa75e8"/>
+</record_update>

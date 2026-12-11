@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_wizard_answer">
+    <sys_wizard_answer action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <answer>Challenge Assignment</answer>
+        <button_label/>
+        <dependent_value/>
+        <element/>
+        <name>Challenge Assignment</name>
+        <next_question/>
+        <order>100</order>
+        <payload_name/>
+        <question display_value="Task" name="Task">27eac1af2b3103100047f76dce91bf84</question>
+        <roles/>
+        <script/>
+        <sys_class_name>sys_wizard_answer</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-05 18:30:46</sys_created_on>
+        <sys_id>446dd234c3b7cb50f3777addd401312e</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Challenge Assignment</sys_name>
+        <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
+        <sys_update_name>sys_wizard_answer_446dd234c3b7cb50f3777addd401312e</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-05 18:30:46</sys_updated_on>
+        <table/>
+        <target_url>x_drtes_dts_tale_0_asgn.do</target_url>
+        <type>1</type>
+    </sys_wizard_answer>
+</record_update>

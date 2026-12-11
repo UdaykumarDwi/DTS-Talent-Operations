@@ -1,0 +1,385 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function($location) {
+  /* DTS-SAFE-NAV: only same-portal links (?id=...) - instance scan: open redirection */
+  var dtsGo = function (u) { u = String(u || ''); var i = u.indexOf('?'); if (i < 0) return; var pre = u.substring(0, i).replace(/^\/+/, ''); if (pre.indexOf('/') > -1 || pre.indexOf(':') > -1) return; var o = {}; u.substring(i + 1).split('#')[0].split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) o[decodeURIComponent(p[0])] = decodeURIComponent(p.slice(1).join('=') || ''); }); $location.search(o); };
+
+    var c = this;
+    c.viewAssignment = function(id) {
+        dtsGo('?id=x_drtes_dts_tale_0_assignment&sys_id=' + id);
+    };
+};
+]]></client_script>
+        <controller_as>c</controller_as>
+        <css>/* =========================================&#13;
+   MY ASSIGNMENTS - MAIN BOX&#13;
+   ========================================= */&#13;
+&#13;
+.dts-my-assignments .my-assignments-panel {&#13;
+    width: 100%;&#13;
+    padding: 22px;&#13;
+&#13;
+    background: #071226 !important;&#13;
+    color: #edf4ff !important;&#13;
+&#13;
+    border: 1px solid #24517c;&#13;
+    border-top: 2px solid #19d9f5;&#13;
+    border-radius: 2px;&#13;
+&#13;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.22);&#13;
+    box-sizing: border-box;&#13;
+}&#13;
+&#13;
+/* Header */&#13;
+.dts-my-assignments .my-assignments-header {&#13;
+    display: flex;&#13;
+    align-items: center;&#13;
+    justify-content: space-between;&#13;
+    flex-wrap: wrap;&#13;
+    gap: 12px;&#13;
+&#13;
+    margin-bottom: 20px;&#13;
+    padding-bottom: 16px;&#13;
+&#13;
+    border-bottom: 1px solid #19385b;&#13;
+}&#13;
+&#13;
+.dts-my-assignments .my-assignments-header h3 {&#13;
+    display: flex;&#13;
+    align-items: center;&#13;
+    gap: 10px;&#13;
+&#13;
+    margin: 0;&#13;
+    color: #edf4ff !important;&#13;
+    font-size: 23px;&#13;
+    font-weight: 700;&#13;
+}&#13;
+&#13;
+.dts-my-assignments .my-assignments-header h3 .fa {&#13;
+    color: #19d9f5 !important;&#13;
+}&#13;
+&#13;
+/* Assignment count */&#13;
+.dts-my-assignments .assignments-count {&#13;
+    padding: 8px 12px;&#13;
+&#13;
+    background: #10243e;&#13;
+    color: #9db9e7;&#13;
+&#13;
+    border: 1px solid #245078;&#13;
+    border-radius: 2px;&#13;
+&#13;
+    font-size: 12px;&#13;
+    font-weight: 700;&#13;
+}&#13;
+&#13;
+.dts-my-assignments .assignments-count .fa {&#13;
+    margin-right: 5px;&#13;
+    color: #19d9f5;&#13;
+}&#13;
+&#13;
+/* Table wrapper */&#13;
+.dts-my-assignments .my-assignments-table-wrap {&#13;
+    width: 100%;&#13;
+    overflow-x: auto;&#13;
+}&#13;
+&#13;
+/* Table */&#13;
+.dts-my-assignments .my-assignments-table {&#13;
+    width: 100%;&#13;
+    min-width: 650px;&#13;
+    margin-bottom: 0;&#13;
+&#13;
+    background: transparent !important;&#13;
+    color: #edf4ff !important;&#13;
+&#13;
+    border-collapse: separate !important;&#13;
+    border-spacing: 0 4px !important;&#13;
+}&#13;
+&#13;
+/* Column headings */&#13;
+.dts-my-assignments .my-assignments-table thead th {&#13;
+    padding: 14px 12px;&#13;
+&#13;
+    background: #081429 !important;&#13;
+    color: #9db9e7 !important;&#13;
+&#13;
+    border: none !important;&#13;
+    border-bottom: 1px solid #19385b !important;&#13;
+&#13;
+    font-size: 12px;&#13;
+    font-weight: 800;&#13;
+    text-align: left;&#13;
+    white-space: nowrap;&#13;
+}&#13;
+&#13;
+/* Table cells */&#13;
+.dts-my-assignments .my-assignments-table tbody td {&#13;
+    padding: 14px 12px;&#13;
+&#13;
+    background: #0b172c !important;&#13;
+    color: #edf4ff !important;&#13;
+&#13;
+    border-top: 1px solid #19385b !important;&#13;
+    border-bottom: 1px solid #19385b !important;&#13;
+&#13;
+    vertical-align: middle;&#13;
+}&#13;
+&#13;
+/* Alternating rows */&#13;
+.dts-my-assignments .my-assignments-table tbody tr:nth-child(even) td {&#13;
+    background: #10213a !important;&#13;
+}&#13;
+&#13;
+/* Rounded row corners */&#13;
+.dts-my-assignments .my-assignments-table tbody td:first-child {&#13;
+    border-left: 1px solid #19385b !important;&#13;
+    border-radius: 2px 0 0 2px;&#13;
+}&#13;
+&#13;
+.dts-my-assignments .my-assignments-table tbody td:last-child {&#13;
+    border-right: 1px solid #19385b !important;&#13;
+    border-radius: 0 2px 2px 0;&#13;
+}&#13;
+&#13;
+/* Row hover */&#13;
+.dts-my-assignments .my-assignments-table tbody tr:hover td {&#13;
+    background: #163653 !important;&#13;
+    color: #ffffff !important;&#13;
+}&#13;
+&#13;
+/* Number */&#13;
+.dts-my-assignments .assignment-number {&#13;
+    color: #19d9f5 !important;&#13;
+    font-weight: 700;&#13;
+    white-space: nowrap;&#13;
+}&#13;
+&#13;
+/* Score */&#13;
+.dts-my-assignments .assignment-score {&#13;
+    font-weight: 700;&#13;
+}&#13;
+&#13;
+/* Status badge */&#13;
+.dts-my-assignments .assignment-status {&#13;
+    display: inline-block;&#13;
+    padding: 5px 9px;&#13;
+&#13;
+    border: none !important;&#13;
+    border-radius: 2px;&#13;
+&#13;
+    font-size: 12px;&#13;
+    font-weight: 700;&#13;
+    white-space: nowrap;&#13;
+}&#13;
+&#13;
+/* Assigned - Yellow */&#13;
+.dts-my-assignments .assignment-status.label-default,&#13;
+.dts-my-assignments .assignment-status.badge-default {&#13;
+    background: #ffc107 !important;&#13;
+    color: #111827 !important;&#13;
+}&#13;
+&#13;
+/* Submitted - Blue */&#13;
+.dts-my-assignments .assignment-status.label-info,&#13;
+.dts-my-assignments .assignment-status.badge-info {&#13;
+    background: #19a9c9 !important;&#13;
+    color: #ffffff !important;&#13;
+}&#13;
+&#13;
+/* Completed - Green */&#13;
+.dts-my-assignments .assignment-status.label-success,&#13;
+.dts-my-assignments .assignment-status.badge-success {&#13;
+    background: #28a745 !important;&#13;
+    color: #ffffff !important;&#13;
+}&#13;
+&#13;
+/* In Progress - Orange */&#13;
+.dts-my-assignments .assignment-status.label-warning,&#13;
+.dts-my-assignments .assignment-status.badge-warning {&#13;
+    background: #ff9800 !important;&#13;
+    color: #111827 !important;&#13;
+}&#13;
+&#13;
+/* Empty state */&#13;
+.dts-my-assignments .my-assignments-empty {&#13;
+    padding: 45px 20px;&#13;
+&#13;
+    background: #0b172c;&#13;
+    color: #9db9e7;&#13;
+&#13;
+    border: 1px dashed #24517c;&#13;
+    border-radius: 2px;&#13;
+}&#13;
+&#13;
+.dts-my-assignments .my-assignments-empty &gt; .fa {&#13;
+    color: #19d9f5;&#13;
+    margin-bottom: 12px;&#13;
+}&#13;
+&#13;
+.dts-my-assignments .my-assignments-empty h4 {&#13;
+    color: #edf4ff;&#13;
+    font-weight: 700;&#13;
+}&#13;
+&#13;
+.dts-my-assignments .my-assignments-empty p {&#13;
+    margin-bottom: 0;&#13;
+}&#13;
+&#13;
+/* Responsive layout */&#13;
+@media (max-width: 768px) {&#13;
+    .dts-my-assignments .my-assignments-panel {&#13;
+        padding: 14px;&#13;
+        border-radius: 2px;&#13;
+    }&#13;
+&#13;
+    .dts-my-assignments .my-assignments-header h3 {&#13;
+        font-size: 20px;&#13;
+    }&#13;
+&#13;
+    .dts-my-assignments .my-assignments-table {&#13;
+        min-width: 650px;&#13;
+    }&#13;
+}</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>x_drtes_dts_tale_0_my_assignments_widget</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+}]]></link>
+        <name>DTS My Assignments</name>
+        <option_schema/>
+        <public>false</public>
+        <roles>x_drtes_dts_tale_0.user</roles>
+        <script><![CDATA[(function() {
+    var svc = new x_drtes_dts_tale_0.DtsPortalService();
+    data.assignments = svc.getMyAssignments();
+    var STATE_CLASS = { '10': 'label-default', '20': 'label-primary', '30': 'label-info', '40': 'label-warning', '50': 'label-danger', '60': 'label-success', '70': 'label-danger' };
+    for (var i = 0; i < data.assignments.length; i++) {
+        data.assignments[i].stateClass = STATE_CLASS[data.assignments[i].state_val] || 'label-default';
+    }
+})();
+]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-05 20:28:25</sys_created_on>
+        <sys_id>ec01b41ad8bd4c6a96f18f2bd9d458a9</sys_id>
+        <sys_mod_count>8</sys_mod_count>
+        <sys_name>DTS My Assignments</sys_name>
+        <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
+        <sys_update_name>sp_widget_ec01b41ad8bd4c6a96f18f2bd9d458a9</sys_update_name>
+        <sys_updated_by>udayavpsb@druthion.com</sys_updated_by>
+        <sys_updated_on>2026-11-27 08:18:03</sys_updated_on>
+        <template><![CDATA[<div class="dts-my-assignments">
+
+  <!-- My Assignments Main Box -->
+  <div class="my-assignments-panel">
+
+    <!-- Header -->
+    <div class="my-assignments-header">
+
+      <h3>
+        <i class="fa fa-tasks" aria-hidden="true"></i>
+        My Assignments
+      </h3>
+
+      <div class="assignments-count"
+           ng-if="c.data.assignments.length">
+
+        <i class="fa fa-list-alt" aria-hidden="true"></i>
+        {{c.data.assignments.length}} Assignments
+
+      </div>
+
+    </div>
+
+
+    <!-- Empty State -->
+    <div ng-if="!c.data.assignments.length"
+         class="my-assignments-empty text-center">
+
+      <i class="fa fa-inbox fa-3x" aria-hidden="true"></i>
+
+      <h4>No Assignments Found</h4>
+
+      <p>You currently have no assignments to display.</p>
+
+    </div>
+
+
+    <!-- Assignments Table -->
+    <div class="my-assignments-table-wrap"
+         ng-if="c.data.assignments.length">
+
+      <table class="table table-hover my-assignments-table">
+
+        <!-- Table Headings -->
+        <thead>
+          <tr>
+            <th>Number</th>
+            <th>Description</th>
+            <th>Challenge</th>
+            <th>State</th>
+            <th>Score</th>
+          </tr>
+        </thead>
+
+        <!-- Assignment Records -->
+        <tbody>
+
+          <tr ng-repeat="a in c.data.assignments track by a.sys_id"
+              ng-click="c.viewAssignment(a.sys_id)"
+              class="my-assignment-row"
+              tabindex="0"
+              role="button"
+              aria-label="View assignment {{a.number}}">
+
+            <!-- Number -->
+            <td class="assignment-number">
+              {{a.number}}
+            </td>
+
+            <!-- Description -->
+            <td class="assignment-description">
+              {{a.short_description}}
+            </td>
+
+            <!-- Challenge -->
+            <td>
+              {{a.challenge}}
+            </td>
+
+            <!-- State -->
+            <td>
+              <span class="label assignment-status"
+                    ng-class="a.stateClass">
+                {{a.state}}
+              </span>
+            </td>
+
+            <!-- Score -->
+            <td class="assignment-score">
+              {{a.score || '-'}}
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</div>]]></template>
+    </sp_widget>
+</record_update>

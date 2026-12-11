@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_app_module">
+    <sys_app_module action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <application display_value="DTS Talent Administration">f9ca0c84d1974cdc9db4047ec6f227d2</application>
+        <assessment/>
+        <device_type/>
+        <filter/>
+        <hint/>
+        <homepage/>
+        <image/>
+        <link_type>DIRECT</link_type>
+        <map_page/>
+        <mobile_title>Quest Requests</mobile_title>
+        <mobile_view_name>Mobile</mobile_view_name>
+        <name/>
+        <order>405</order>
+        <override_menu_roles>false</override_menu_roles>
+        <query>x_drtes_dts_tale_0_qreq_list.do?sysparm_query=ORDERBYDESCsys_created_on</query>
+        <report/>
+        <require_confirmation>true</require_confirmation>
+        <roles>x_drtes_dts_tale_0.admin</roles>
+        <route/>
+        <screen/>
+        <sys_class_name>sys_app_module</sys_class_name>
+        <sys_created_by>udayavpsb@druthion.com</sys_created_by>
+        <sys_created_on>2026-10-22 15:12:53</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>fe13955eebc85750021bf0840bd0cdbc</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Quest Requests</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
+        <sys_update_name>sys_app_module_fe13955eebc85750021bf0840bd0cdbc</sys_update_name>
+        <sys_updated_by>udayavpsb@druthion.com</sys_updated_by>
+        <sys_updated_on>2026-10-22 15:12:53</sys_updated_on>
+        <timeline_page/>
+        <title>Quest Requests</title>
+        <uncancelable>false</uncancelable>
+        <ux_list/>
+        <view_name/>
+        <window_name/>
+    </sys_app_module>
+</record_update>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="e8fad5e66ab84dbb8f0c6de8040e34ad" label="Learning Track" name="x_drtes_dts_tale_0_ltrack" type="collection">
+        <element display="true" label="Name" mandatory="true" max_length="100" name="name" type="string"/>
+        <element choice="1" label="Level" max_length="40" name="track_level" type="integer">
+            <choice>
+                <element inactive_on_update="false" label="Level 1" sequence="10" value="1"/>
+                <element inactive_on_update="false" label="Level 2" sequence="20" value="2"/>
+                <element inactive_on_update="false" label="Level 3" sequence="30" value="3"/>
+                <element inactive_on_update="false" label="Level 4" sequence="40" value="4"/>
+                <element inactive_on_update="false" label="Level 5" sequence="50" value="5"/>
+            </choice>
+        </element>
+        <element default="true" label="Active" max_length="40" name="active" type="boolean"/>
+        <element label="Owner" max_length="32" name="owner" reference="sys_user" type="reference"/>
+        <element label="Parent Track" max_length="32" name="parent_track" reference="x_drtes_dts_tale_0_ltrack" type="reference"/>
+        <element label="Status" max_length="40" name="status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Draft" sequence="1" value="draft"/>
+                <element inactive_on_update="false" label="Active" sequence="2" value="active"/>
+                <element inactive_on_update="false" label="Retired" sequence="3" value="retired"/>
+            </choice>
+        </element>
+        <element label="Code" mandatory="true" max_length="40" name="code" type="string" unique="true"/>
+        <element label="Description" max_length="1000" name="description" type="string"/>
+        <index name="index" unique="true">
+            <element name="code"/>
+        </index>
+        <index name="index2">
+            <element name="owner"/>
+        </index>
+        <index name="index3">
+            <element name="parent_track"/>
+        </index>
+    </element>
+</database>

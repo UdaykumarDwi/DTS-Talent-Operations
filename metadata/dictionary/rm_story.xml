@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="ignore_delete_children=true" audit="true" db_object_id="31fa6023fb8e0310955bff5a55efdc63" extends="rm_feature" label="Story" max_length="40" name="rm_story" type="collection">
+        <element attributes="edge_encryption_enabled=true" label="MicroService" max_length="40" name="x_drtes_dts_tale_0_microservice" type="string"/>
+    </element>
+</database>

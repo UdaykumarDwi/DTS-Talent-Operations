@@ -1,0 +1,436 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function() {
+    var c = this;
+    c.activeTab = 'skills';
+    c.setTab = function(tab) { c.activeTab = tab; };
+};
+]]></client_script>
+        <controller_as>c</controller_as>
+        <css>```css&#13;
+/* =========================================&#13;
+   COMPLETE PROFILE - SINGLE OUTER BOX&#13;
+   ========================================= */&#13;
+&#13;
+.dts-my-profile {&#13;
+    width: 100%;&#13;
+    max-width: 1280px;&#13;
+    margin: 12px auto 30px;&#13;
+    color: #eaf2ff;&#13;
+}&#13;
+&#13;
+/* One box surrounding the entire profile */&#13;
+.dts-my-profile .dts-profile-main-card {&#13;
+    position: relative;&#13;
+    padding: 24px 25px 28px;&#13;
+    background: #08152b !important;&#13;
+    border: 1px solid #087fa5 !important;&#13;
+    border-radius: 2px !important;&#13;
+    overflow: hidden;&#13;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.28);&#13;
+}&#13;
+&#13;
+/* Cyan top border */&#13;
+.dts-my-profile .dts-profile-main-card::before {&#13;
+    content: "";&#13;
+    position: absolute;&#13;
+    top: 0;&#13;
+    left: 0;&#13;
+    right: 0;&#13;
+    height: 3px;&#13;
+    background: linear-gradient(&#13;
+        90deg,&#13;
+        #00d9f5,&#13;
+        #087fa5,&#13;
+        #8b5cf6&#13;
+    );&#13;
+}&#13;
+&#13;
+/* Profile heading */&#13;
+.dts-my-profile .dts-profile-header {&#13;
+    margin: 4px 0 25px !important;&#13;
+}&#13;
+&#13;
+/* Profile summary cards */&#13;
+.dts-my-profile .dts-profile-summary {&#13;
+    display: grid;&#13;
+    grid-template-columns: repeat(4, minmax(0, 1fr));&#13;
+    gap: 14px;&#13;
+    margin-bottom: 28px;&#13;
+}&#13;
+&#13;
+/* Individual summary cards */&#13;
+.dts-my-profile .dts-profile-stat {&#13;
+    min-width: 0;&#13;
+    padding: 17px;&#13;
+    background: linear-gradient(&#13;
+        145deg,&#13;
+        #142541,&#13;
+        #0d1b32&#13;
+    ) !important;&#13;
+    border: 1px solid #244469 !important;&#13;
+    border-radius: 2px !important;&#13;
+    transition: border-color 0.25s ease,&#13;
+                transform 0.25s ease,&#13;
+                box-shadow 0.25s ease;&#13;
+}&#13;
+&#13;
+.dts-my-profile .dts-profile-stat:hover {&#13;
+    border-color: #00d9f5 !important;&#13;
+    transform: translateY(-2px);&#13;
+    box-shadow: 0 0 15px rgba(0, 217, 245, 0.09);&#13;
+}&#13;
+&#13;
+/* Overview section stays inside the main box */&#13;
+.dts-my-profile .dts-profile-overview {&#13;
+    padding: 21px;&#13;
+    background: #0b1930;&#13;
+    border: 1px solid #203d61;&#13;
+    border-radius: 2px;&#13;
+}&#13;
+&#13;
+/* Overview heading */&#13;
+.dts-my-profile .dts-profile-content-heading {&#13;
+    padding: 0 0 18px;&#13;
+    margin-bottom: 15px;&#13;
+    border-bottom: 1px solid #203d61;&#13;
+}&#13;
+&#13;
+.dts-my-profile .dts-profile-content-heading h3 {&#13;
+    color: #ffffff !important;&#13;
+    font-size: 21px;&#13;
+    font-weight: 800;&#13;
+}&#13;
+&#13;
+.dts-my-profile .dts-profile-content-heading h3 i {&#13;
+    color: #00d9f5 !important;&#13;
+}&#13;
+&#13;
+/* Tabs */&#13;
+.dts-my-profile .dts-profile-tabs {&#13;
+    border-bottom: 1px solid #245078 !important;&#13;
+    margin-bottom: 20px;&#13;
+}&#13;
+&#13;
+.dts-my-profile .dts-profile-tabs &gt; li &gt; a {&#13;
+    color: #dbeafe !important;&#13;
+    background: #10243e !important;&#13;
+    border: 1px solid #245078 !important;&#13;
+    border-radius: 2px 2px 0 0 !important;&#13;
+    padding: 12px 18px !important;&#13;
+    font-weight: 700 !important;&#13;
+}&#13;
+&#13;
+.dts-my-profile .dts-profile-tabs &gt; li &gt; a:hover {&#13;
+    color: #ffffff !important;&#13;
+    background: #16466b !important;&#13;
+    border-color: #00d9f5 !important;&#13;
+}&#13;
+&#13;
+.dts-my-profile .dts-profile-tabs &gt; li.active &gt; a,&#13;
+.dts-my-profile .dts-profile-tabs &gt; li.active &gt; a:hover,&#13;
+.dts-my-profile .dts-profile-tabs &gt; li.active &gt; a:focus {&#13;
+    color: #ffffff !important;&#13;
+    background: #087fa5 !important;&#13;
+    border: 1px solid #00d9f5 !important;&#13;
+    border-bottom-color: #087fa5 !important;&#13;
+}&#13;
+&#13;
+.dts-my-profile .dts-profile-tabs &gt; li &gt; a i {&#13;
+    margin-right: 7px;&#13;
+}&#13;
+&#13;
+/* Tab content */&#13;
+.dts-my-profile .dts-profile-tab-content {&#13;
+    padding-top: 4px;&#13;
+    color: #ffffff !important;&#13;
+    background: transparent !important;&#13;
+}&#13;
+&#13;
+/* Table wrapper */&#13;
+.dts-my-profile .dts-profile-table-wrap {&#13;
+    border: 1px solid #244469 !important;&#13;
+    border-radius: 2px !important;&#13;
+    overflow-x: auto;&#13;
+}&#13;
+&#13;
+/* Table */&#13;
+.dts-my-profile .dts-profile-table {&#13;
+    width: 100%;&#13;
+    margin-bottom: 0 !important;&#13;
+    background: #0b1930 !important;&#13;
+}&#13;
+&#13;
+/* Table headings */&#13;
+.dts-my-profile .dts-profile-table thead th {&#13;
+    padding: 14px 12px !important;&#13;
+    color: #8ccaff !important;&#13;
+    background: #10243e !important;&#13;
+    border-bottom: 1px solid #245078 !important;&#13;
+    font-size: 13px;&#13;
+    font-weight: 800;&#13;
+}&#13;
+&#13;
+/* Table cells */&#13;
+.dts-my-profile .dts-profile-table tbody td {&#13;
+    padding: 14px 12px !important;&#13;
+    color: #ffffff !important;&#13;
+    background: #0b1930 !important;&#13;
+    border-top: 1px solid #183654 !important;&#13;
+}&#13;
+&#13;
+/* Alternating rows */&#13;
+.dts-my-profile .dts-profile-table tbody tr:nth-child(even) td {&#13;
+    background: #10243e !important;&#13;
+}&#13;
+&#13;
+/* Table hover */&#13;
+.dts-my-profile .dts-profile-table tbody tr:hover td {&#13;
+    background: #16466b !important;&#13;
+}&#13;
+&#13;
+/* Mobile */&#13;
+@media (max-width: 991px) {&#13;
+    .dts-my-profile .dts-profile-summary {&#13;
+        grid-template-columns: repeat(2, minmax(0, 1fr));&#13;
+    }&#13;
+}&#13;
+&#13;
+@media (max-width: 600px) {&#13;
+    .dts-my-profile .dts-profile-main-card {&#13;
+        padding: 17px 12px 18px;&#13;
+        border-radius: 2px !important;&#13;
+    }&#13;
+&#13;
+    .dts-my-profile .dts-profile-summary {&#13;
+        gap: 9px;&#13;
+        margin-bottom: 20px;&#13;
+    }&#13;
+&#13;
+    .dts-my-profile .dts-profile-stat {&#13;
+        padding: 11px;&#13;
+    }&#13;
+&#13;
+    .dts-my-profile .dts-profile-overview {&#13;
+        padding: 13px;&#13;
+    }&#13;
+&#13;
+    .dts-my-profile .dts-profile-content-heading h3 {&#13;
+        font-size: 17px;&#13;
+    }&#13;
+&#13;
+    .dts-my-profile .dts-profile-tabs &gt; li &gt; a {&#13;
+        padding: 10px 12px !important;&#13;
+        font-size: 12px;&#13;
+    }&#13;
+&#13;
+    .dts-my-profile .dts-profile-table thead th,&#13;
+    .dts-my-profile .dts-profile-table tbody td {&#13;
+        padding: 10px 8px !important;&#13;
+        font-size: 11px !important;&#13;
+    }&#13;
+}&#13;
+```&#13;
+</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>x_drtes_dts_tale_0_my_profile_widget</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+}]]></link>
+        <name>DTS My Profile</name>
+        <option_schema/>
+        <public>false</public>
+        <roles>x_drtes_dts_tale_0.user</roles>
+        <script><![CDATA[(function() {
+    var svc = new x_drtes_dts_tale_0.DtsPortalService();
+    data.profile = svc.getMyProfile();
+    data.skills = [];
+    data.xpHistory = [];
+    if (data.profile) {
+        var grS = new GlideRecordSecure('x_drtes_dts_tale_0_pskill');
+        grS.addEncodedQuery('profile=' + data.profile.sys_id);
+        grS.setLimit(50);
+        grS.query();
+        while (grS.next()) {
+            data.skills.push({
+                sys_id: grS.getUniqueValue(),
+                skill: grS.getDisplayValue('skill'),
+                proficiency: grS.getDisplayValue('proficiency'),
+                verified: grS.getValue('verified') == '1'
+            });
+        }
+        var grX = new GlideRecordSecure('x_drtes_dts_tale_0_xp');
+        grX.addEncodedQuery('profile=' + data.profile.sys_id + '^ORDERBYDESCsys_created_on');
+        grX.setLimit(20);
+        grX.query();
+        while (grX.next()) {
+            data.xpHistory.push({
+                sys_id: grX.getUniqueValue(),
+                points: grX.getValue('points'),
+                reason: grX.getValue('reason'),
+                source_type: grX.getDisplayValue('source_type'),
+                created: grX.getValue('sys_created_on')
+            });
+        }
+    }
+})();
+]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-05 20:28:25</sys_created_on>
+        <sys_id>a0c7e1ce00d14d5abdb673da5174f402</sys_id>
+        <sys_mod_count>5</sys_mod_count>
+        <sys_name>DTS My Profile</sys_name>
+        <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
+        <sys_update_name>sp_widget_a0c7e1ce00d14d5abdb673da5174f402</sys_update_name>
+        <sys_updated_by>udayavpsb@druthion.com</sys_updated_by>
+        <sys_updated_on>2026-11-27 08:18:02</sys_updated_on>
+        <template><![CDATA[```html
+<div class="dts-my-profile">
+
+  <!-- PROFILE NOT FOUND -->
+  <div ng-if="!c.data.profile" class="dts-profile-empty-state">
+    <i class="fa fa-user-circle fa-3x"></i>
+    <h3>No Profile Found</h3>
+    <p>Your profile information is currently unavailable.</p>
+  </div>
+
+  <!-- COMPLETE PROFILE INSIDE ONE BOX -->
+  <div ng-if="c.data.profile" class="dts-profile-main-card">
+
+    <!-- PROFILE HEADER -->
+    <div class="dts-profile-header">
+      <div class="dts-profile-avatar">
+        <i class="fa fa-user" aria-hidden="true"></i>
+      </div>
+
+      <div class="dts-profile-heading">
+        <span class="dts-profile-eyebrow">TALENT PROFILE</span>
+        <h2>{{c.data.profile.user_display}}</h2>
+        <span class="dts-profile-subtitle">
+          <i class="fa fa-shield"></i>
+          Professional Skills &amp; Experience
+        </span>
+      </div>
+    </div>
+
+    <!-- PROFILE SUMMARY -->
+    <div class="dts-profile-summary">
+
+      <div class="dts-profile-stat">
+        <div class="dts-profile-stat-icon xp-icon">
+          <i class="fa fa-star"></i>
+        </div>
+        <div class="dts-profile-stat-content">
+          <span class="dts-profile-stat-label">TOTAL XP</span>
+          <strong>{{c.data.profile.total_xp}}</strong>
+        </div>
+      </div>
+
+      <div class="dts-profile-stat">
+        <div class="dts-profile-stat-icon level-icon">
+          <i class="fa fa-trophy"></i>
+        </div>
+        <div class="dts-profile-stat-content">
+          <span class="dts-profile-stat-label">LEVEL</span>
+          <strong>{{c.data.profile.current_level}}</strong>
+        </div>
+      </div>
+
+      <div class="dts-profile-stat">
+        <div class="dts-profile-stat-icon track-icon">
+          <i class="fa fa-code-fork"></i>
+        </div>
+        <div class="dts-profile-stat-content">
+          <span class="dts-profile-stat-label">LEARNING TRACK</span>
+          <strong>{{c.data.profile.primary_track}}</strong>
+        </div>
+      </div>
+
+      <div class="dts-profile-stat">
+        <div class="dts-profile-stat-icon status-icon">
+          <i class="fa fa-check-circle"></i>
+        </div>
+        <div class="dts-profile-stat-content">
+          <span class="dts-profile-stat-label">STATUS</span>
+          <strong class="dts-profile-status">
+            {{c.data.profile.status}}
+          </strong>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- PROFILE OVERVIEW -->
+    <div class="dts-profile-overview">
+
+      <div class="dts-profile-content-heading">
+        <div>
+          <h3>
+            <i class="fa fa-address-card"></i>
+            Profile Overview
+          </h3>
+          <p>Review your skills and experience history.</p>
+        </div>
+
+        <span class="dts-profile-badge">MY PROFILE</span>
+      </div>
+
+      <!-- TABS -->
+      <ul class="nav nav-tabs dts-profile-tabs">
+
+        <li ng-class="{active: c.activeTab === 'skills'}">
+          <a href="javascript:void(0)"
+             ng-click="c.setTab('skills')">
+            <i class="fa fa-certificate"></i>
+            Skills
+          </a>
+        </li>
+
+        <li ng-class="{active: c.activeTab === 'xp'}">
+          <a href="javascript:void(0)"
+             ng-click="c.setTab('xp')">
+            <i class="fa fa-history"></i>
+            XP History
+          </a>
+        </li>
+
+      </ul>
+
+      <!-- TAB CONTENT -->
+      <div class="tab-content dts-profile-tab-content">
+
+        <!-- SKILLS -->
+        <div ng-if="c.activeTab === 'skills'">
+
+          <div class="dts-tab-section-heading">
+            <div class="dts-tab-section-icon">
+              <i class="fa fa-certificate"></i>
+            </div>
+
+            <div>
+              <h4>My Skills</h4>
+              <p>Your recorded skills and verification status.</p>
+            </div>
+          </div>
+
+          <div class="dts-profile-table-wrap"
+               ng-if="c.data.skills.length">
+
+            <table class="table table-striped dts-profile-table">
+              <thead>
+                <tr>
+                  <th>Skill</th
+```
+]]></template>
+    </sp_widget>
+</record_update>

@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <active>true</active>
+        <api_name>x_drtes_dts_tale_0.DtsPortalService</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Portal data service — returns flat objects from GlideRecordSecure for all portal widgets.</description>
+        <mobile_callable>false</mobile_callable>
+        <name>DtsPortalService</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var DtsPortalService = Class.create();
+DtsPortalService.prototype = {
+    initialize: function() {
+        this.T = 'x_drtes_dts_tale_0_';
+    },
+
+    _query: function(table, eq, limit) {
+        var gr = new GlideRecordSecure(this.T + table);
+        if (eq) gr.addEncodedQuery(eq);
+        if (limit) gr.setLimit(limit);
+        gr.query();
+        return gr;
+    },
+
+    getMyProfile: function() {
+        var gr = this._query('prof', 'user=' + gs.getUserID(), 1);
+        if (!gr.next()) return null;
+        return {
+            sys_id: gr.getUniqueValue(),
+            number: gr.getValue('number'),
+            user: gr.getValue('user'),
+            user_display: gr.getDisplayValue('user'),
+            talent_type: gr.getDisplayValue('talent_type'),
+            manager: gr.getDisplayValue('manager'),
+            primary_track: gr.getDisplayValue('primary_track'),
+            status: gr.getDisplayValue('status'),
+            total_xp: parseInt(gr.getValue('total_xp') || '0', 10),
+            current_level: parseInt(gr.getValue('current_level') || '1', 10),
+            csa_eligible: gr.getValue('csa_eligible') == '1',
+            readiness_met: parseInt(gr.getValue('readiness_met') || '0', 10),
+            readiness_required: parseInt(gr.getValue('readiness_required') || '0', 10),
+            active: gr.getValue('active') == '1'
+        };
+    },
+
+    getMyAssignments: function() {
+        var prof = this.getMyProfile();
+        if (!prof) return [];
+        var gr = this._query('asgn', 'participant_profile=' + prof.sys_id, 50);
+        var results = [];
+        while (gr.next()) {
+            results.push({
+                sys_id: gr.getUniqueValue(),
+                number: gr.getValue('number'),
+                short_description: gr.getValue('short_description'),
+                state: gr.getDisplayValue('state'),
+                state_val: gr.getValue('state'),
+                challenge: gr.getDisplayValue('challenge'),
+                challenge_id: gr.getValue('challenge'),
+                score: gr.getValue('score'),
+                reviewer: gr.getDisplayValue('reviewer'),
+                assigned_to: gr.getDisplayValue('assigned_to'),
+                sys_updated_on: gr.getValue('sys_updated_on')
+            });
+        }
+        return results;
+    },
+
+    getAssignment: function(id) {
+        var gr = new GlideRecordSecure(this.T + 'asgn');
+        if (!gr.get(id)) return null;
+        var actions = new x_drtes_dts_tale_0.DtsAssignmentActions();
+        return {
+            sys_id: gr.getUniqueValue(),
+            number: gr.getValue('number'),
+            short_description: gr.getValue('short_description'),
+            description: gr.getValue('description'),
+            state: gr.getDisplayValue('state'),
+            state_val: gr.getValue('state'),
+            challenge: gr.getDisplayValue('challenge'),
+            challenge_id: gr.getValue('challenge'),
+            participant_profile: gr.getDisplayValue('participant_profile'),
+            participant_profile_id: gr.getValue('participant_profile'),
+            reviewer: gr.getDisplayValue('reviewer'),
+            reviewer_id: gr.getValue('reviewer'),
+            score: gr.getValue('score'),
+            submission_summary: gr.getValue('submission_summary'),
+            evidence_url: gr.getValue('evidence_url'),
+            review_notes: gr.getValue('review_notes'),
+            demo_status: gr.getDisplayValue('demo_status'),
+            demo_scheduled_on: gr.getValue('demo_scheduled_on'),
+            sys_created_on: gr.getValue('sys_created_on'),
+            sys_updated_on: gr.getValue('sys_updated_on'),
+            can_start: actions.can('start', gr),
+            can_submit: actions.can('submit', gr),
+            can_claim: actions.can('claim', gr),
+            can_approve: actions.can('approve', gr),
+            can_request_changes: actions.can('requestChanges', gr),
+            can_reject: actions.can('reject', gr),
+            can_schedule_demo: actions.can('scheduleDemo', gr),
+            can_assign_reviewer: actions.can('assignReviewer', gr)
+        };
+    },
+
+    getChallenges: function(filter) {
+        var eq = 'state=published';
+        if (filter) eq += '^' + filter;
+        var gr = this._query('challenge', eq, 100);
+        var results = [];
+        while (gr.next()) {
+            results.push({
+                sys_id: gr.getUniqueValue(),
+                number: gr.getValue('number'),
+                name: gr.getValue('name'),
+                short_description: gr.getValue('short_description'),
+                difficulty: gr.getDisplayValue('difficulty'),
+                xp_reward: gr.getValue('xp_reward'),
+                demo_required: gr.getValue('demo_required') == '1',
+                category: gr.getDisplayValue('category'),
+                sys_created_on: gr.getValue('sys_created_on')
+            });
+        }
+        return results;
+    },
+
+    getChallenge: function(id) {
+        var gr = new GlideRecordSecure(this.T + 'challenge');
+        if (!gr.get(id)) return null;
+        return {
+            sys_id: gr.getUniqueValue(),
+            number: gr.getValue('number'),
+            name: gr.getValue('name'),
+            short_description: gr.getValue('short_description'),
+            description: gr.getValue('description'),
+            difficulty: gr.getDisplayValue('difficulty'),
+            xp_reward: gr.getValue('xp_reward'),
+            demo_required: gr.getValue('demo_required') == '1',
+            category: gr.getDisplayValue('category'),
+            state: gr.getDisplayValue('state'),
+            author: gr.getDisplayValue('author'),
+            acceptance_criteria: gr.getValue('acceptance_criteria'),
+            max_attempts: gr.getValue('max_attempts'),
+            time_limit_days: gr.getValue('time_limit_days'),
+            sys_created_on: gr.getValue('sys_created_on')
+        };
+    },
+
+    getLeaderboard: function() {
+        var gr = this._query('prof', 'active=true^total_xp>0^ORDERBYDESCtotal_xp', 25);
+        var results = [];
+        var rank = 1;
+        while (gr.next()) {
+            results.push({
+                rank: rank++,
+                sys_id: gr.getUniqueValue(),
+                user_display: gr.getDisplayValue('user'),
+                total_xp: parseInt(gr.getValue('total_xp') || '0', 10),
+                current_level: parseInt(gr.getValue('current_level') || '1', 10),
+                primary_track: gr.getDisplayValue('primary_track')
+            });
+        }
+        return results;
+    },
+
+    getReviewQueue: function() {
+        var me = gs.getUserID();
+        var gr = this._query('asgn', 'state=30^reviewerISEMPTY^NQstate=30^reviewer=' + me + '^NQstate=40^reviewer=' + me, 50);
+        var results = [];
+        while (gr.next()) {
+            results.push({
+                sys_id: gr.getUniqueValue(),
+                number: gr.getValue('number'),
+                short_description: gr.getValue('short_description'),
+                state: gr.getDisplayValue('state'),
+                state_val: gr.getValue('state'),
+                challenge: gr.getDisplayValue('challenge'),
+                participant: gr.getDisplayValue('participant_profile'),
+                reviewer: gr.getDisplayValue('reviewer'),
+                submitted_on: gr.getValue('sys_updated_on')
+            });
+        }
+        return results;
+    },
+
+    getMyTeam: function() {
+        var gr = this._query('prof', 'manager=' + gs.getUserID(), 50);
+        var results = [];
+        while (gr.next()) {
+            results.push({
+                sys_id: gr.getUniqueValue(),
+                user_display: gr.getDisplayValue('user'),
+                total_xp: parseInt(gr.getValue('total_xp') || '0', 10),
+                current_level: parseInt(gr.getValue('current_level') || '1', 10),
+                status: gr.getDisplayValue('status'),
+                primary_track: gr.getDisplayValue('primary_track'),
+                readiness_met: parseInt(gr.getValue('readiness_met') || '0', 10),
+                readiness_required: parseInt(gr.getValue('readiness_required') || '0', 10)
+            });
+        }
+        return results;
+    },
+
+    getHomeData: function() {
+        var profile = this.getMyProfile();
+        if (!profile) return { hasProfile: false };
+        var xpForNext = profile.current_level * 500;
+        var progress = xpForNext > 0 ? Math.min(100, Math.round((profile.total_xp % 500) / 5)) : 0;
+        var milestones = [];
+        if (profile.csa_eligible) milestones.push('CSA Eligible');
+        if (profile.readiness_met >= profile.readiness_required && profile.readiness_required > 0)
+            milestones.push('All Readiness Criteria Met');
+        return {
+            hasProfile: true,
+            profile: profile,
+            nextLevelXp: xpForNext,
+            progress: progress,
+            milestones: milestones,
+            nextActions: this.getNextActions()
+        };
+    },
+
+    getNextActions: function() {
+        var actions = [];
+        var prof = this.getMyProfile();
+        if (!prof) return actions;
+        var gr = this._query('asgn', 'participant_profile=' + prof.sys_id + '^state=10', 3);
+        while (gr.next()) {
+            actions.push({
+                label: 'Start: ' + gr.getValue('short_description'),
+                type: 'assignment',
+                id: gr.getUniqueValue()
+            });
+        }
+        var gr2 = this._query('asgn', 'participant_profile=' + prof.sys_id + '^state=50', 3);
+        while (gr2.next()) {
+            actions.push({
+                label: 'Resubmit: ' + gr2.getValue('short_description'),
+                type: 'assignment',
+                id: gr2.getUniqueValue()
+            });
+        }
+        var policy = new x_drtes_dts_tale_0.DtsTalentAccessPolicy();
+        if (policy.has('reviewer')) {
+            var gr3 = this._query('asgn', 'state=30^reviewerISEMPTY', 3);
+            while (gr3.next()) {
+                actions.push({
+                    label: 'Review: ' + gr3.getValue('short_description'),
+                    type: 'review',
+                    id: gr3.getUniqueValue()
+                });
+            }
+        }
+        return actions;
+    },
+
+    type: 'DtsPortalService'
+};
+]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-05 20:28:50</sys_created_on>
+        <sys_id>d4e07e1f708747f9a59ad6944f89775b</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_name>DtsPortalService</sys_name>
+        <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
+        <sys_update_name>sys_script_include_d4e07e1f708747f9a59ad6944f89775b</sys_update_name>
+        <sys_updated_by>sai.sudharshan</sys_updated_by>
+        <sys_updated_on>2026-10-26 09:51:22</sys_updated_on>
+    </sys_script_include>
+</record_update>

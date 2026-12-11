@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_ui_form_sections form_id="c9dd44e6d3694c779a20531fdcbe8a05" sys_domain="global" table="x_drtes_dts_tale_0_prof" version="3">
+        <sys_ui_form_section action="INSERT_OR_UPDATE">
+            <position>0</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-10-05 22:29:49</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>8f3f08edb59f40b1a3b6d242a9f60bef</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_overrides/>
+            <sys_ui_form display_value="x_drtes_dts_tale_0_prof" name="x_drtes_dts_tale_0_prof" sys_domain="global" view="Default view">c9dd44e6d3694c779a20531fdcbe8a05</sys_ui_form>
+            <sys_ui_section caption="Talent Profile" display_value="Talent Profile" name="x_drtes_dts_tale_0_prof" sys_domain="global" view="Default view">80a81b21faf74035b24a66f93d156705</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-10-05 22:29:49</sys_updated_on>
+        </sys_ui_form_section>
+        <sys_ui_form_section action="INSERT_OR_UPDATE">
+            <position>1</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-10-05 22:29:49</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>4148eeef55fd4d6489386496e09c6353</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_overrides/>
+            <sys_ui_form display_value="x_drtes_dts_tale_0_prof" name="x_drtes_dts_tale_0_prof" sys_domain="global" view="Default view">c9dd44e6d3694c779a20531fdcbe8a05</sys_ui_form>
+            <sys_ui_section caption="Progress" display_value="Progress" name="x_drtes_dts_tale_0_prof" sys_domain="global" view="Default view">ddc89fa6e4cd4ac6b21c86a79b6b9b7f</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-10-05 22:29:49</sys_updated_on>
+        </sys_ui_form_section>
+        <sys_ui_form_section action="INSERT_OR_UPDATE">
+            <position>2</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-10-05 22:29:49</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>359e43b6d7d2401db0a4fe5e68201d77</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_overrides/>
+            <sys_ui_form display_value="x_drtes_dts_tale_0_prof" name="x_drtes_dts_tale_0_prof" sys_domain="global" view="Default view">c9dd44e6d3694c779a20531fdcbe8a05</sys_ui_form>
+            <sys_ui_section caption="Conversion" display_value="Conversion" name="x_drtes_dts_tale_0_prof" sys_domain="global" view="Default view">9e45c16b86d4404080846a9f8d95c8bc</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-10-05 22:29:49</sys_updated_on>
+        </sys_ui_form_section>
+        <sys_ui_form_section action="INSERT_OR_UPDATE">
+            <position>3</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-10-05 22:29:49</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>a3def94321ce4f36871413d6892e8439</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_overrides/>
+            <sys_ui_form display_value="x_drtes_dts_tale_0_prof" name="x_drtes_dts_tale_0_prof" sys_domain="global" view="Default view">c9dd44e6d3694c779a20531fdcbe8a05</sys_ui_form>
+            <sys_ui_section caption="XP Adjustment" display_value="XP Adjustment" name="x_drtes_dts_tale_0_prof" sys_domain="global" view="Default view">c500ecf3628645ef994d0478dfbeac58</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-10-05 22:29:49</sys_updated_on>
+        </sys_ui_form_section>
+        <sys_ui_form_section action="INSERT_OR_UPDATE">
+            <position>4</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-10-05 22:29:49</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>d0be1a86628d424e87a39b49df7c79d2</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_overrides/>
+            <sys_ui_form display_value="x_drtes_dts_tale_0_prof" name="x_drtes_dts_tale_0_prof" sys_domain="global" view="Default view">c9dd44e6d3694c779a20531fdcbe8a05</sys_ui_form>
+            <sys_ui_section caption="Profile Skills" display_value="Profile Skills" name="x_drtes_dts_tale_0_prof" sys_domain="global" view="Default view">b76277b2266e4291bdd166113d5a6572</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-10-05 22:29:49</sys_updated_on>
+        </sys_ui_form_section>
+        <sys_ui_form_section action="INSERT_OR_UPDATE">
+            <position>5</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-10-05 22:29:49</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>92c509e777624df39ae85e264bd7fb56</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_overrides/>
+            <sys_ui_form display_value="x_drtes_dts_tale_0_prof" name="x_drtes_dts_tale_0_prof" sys_domain="global" view="Default view">c9dd44e6d3694c779a20531fdcbe8a05</sys_ui_form>
+            <sys_ui_section caption="Challenge Assignments" display_value="Challenge Assignments" name="x_drtes_dts_tale_0_prof" sys_domain="global" view="Default view">61c23407b5f0447b87e8bc1ea10f3dd8</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-10-05 22:29:49</sys_updated_on>
+        </sys_ui_form_section>
+        <sys_ui_form_section action="INSERT_OR_UPDATE">
+            <position>6</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-10-05 22:29:49</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>5f925ffefc6548858222a186f8146017</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_overrides/>
+            <sys_ui_form display_value="x_drtes_dts_tale_0_prof" name="x_drtes_dts_tale_0_prof" sys_domain="global" view="Default view">c9dd44e6d3694c779a20531fdcbe8a05</sys_ui_form>
+            <sys_ui_section caption="XP Ledger" display_value="XP Ledger" name="x_drtes_dts_tale_0_prof" sys_domain="global" view="Default view">83310c5245a94ce5869264e57a5a12b9</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-10-05 22:29:49</sys_updated_on>
+        </sys_ui_form_section>
+        <sys_ui_form action="INSERT_OR_UPDATE">
+            <name>x_drtes_dts_tale_0_prof</name>
+            <roles/>
+            <sys_class_name>sys_ui_form</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-10-05 18:22:08</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>c9dd44e6d3694c779a20531fdcbe8a05</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>x_drtes_dts_tale_0_prof</sys_name>
+            <sys_overrides/>
+            <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
+            <sys_update_name>sys_ui_form_sections_c9dd44e6d3694c779a20531fdcbe8a05</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-10-05 18:22:08</sys_updated_on>
+            <sys_user/>
+            <view display_value="Default view" name="NULL">Default view</view>
+            <view_name/>
+        </sys_ui_form>
+    </sys_ui_form_sections>
+</record_update>

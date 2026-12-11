@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_rectangle_menu_item">
+    <sp_rectangle_menu_item action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <color>default</color>
+        <condition>gs.hasRole('x_drtes_dts_tale_0.reviewer')</condition>
+        <display_1/>
+        <display_2/>
+        <display_date/>
+        <filter/>
+        <glyph>check</glyph>
+        <hint/>
+        <kb_article/>
+        <kb_category/>
+        <kb_topic/>
+        <label>Review Arena</label>
+        <order>700</order>
+        <record_script/>
+        <sc_cat_item/>
+        <sc_category/>
+        <short_description/>
+        <sp_page display_value="x_drtes_dts_tale_0_review_queue">166d1645a73448e995e6282a4ab12bdb</sp_page>
+        <sp_rectangle_menu display_value="DRUTHI Quest Menu">7d86e2fa497b408e85d156601f3f031a</sp_rectangle_menu>
+        <sp_rectangle_menu_item/>
+        <sys_class_name>sp_rectangle_menu_item</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-05 20:28:23</sys_created_on>
+        <sys_id>50dedfbcf9b14e9c80fe8e696dcc55b5</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>Review Arena</sys_name>
+        <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
+        <sys_update_name>sp_rectangle_menu_item_50dedfbcf9b14e9c80fe8e696dcc55b5</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-12 15:13:38</sys_updated_on>
+        <table/>
+        <type>page</type>
+        <url/>
+        <url_target/>
+    </sp_rectangle_menu_item>
+    <sys_translated_text action="delete_multiple" query="documentkey=50dedfbcf9b14e9c80fe8e696dcc55b5"/>
+</record_update>

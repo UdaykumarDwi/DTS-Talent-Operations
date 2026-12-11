@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_ui_section caption="Challenge" section_id="80b263301fb0407e8c86a32948de3558" sys_domain="global" table="x_drtes_dts_tale_0_challenge" version="3" view="">
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>number</element>
+            <position>0</position>
+            <sys_created_by>Mounikak@druthion.com</sys_created_by>
+            <sys_created_on>2026-11-13 17:45:23</sys_created_on>
+            <sys_id>aff8875d47685f10c54ce48b416d43eb</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Challenge" display_value="Challenge" name="x_drtes_dts_tale_0_challenge" sys_domain="global" view="Default view">80b263301fb0407e8c86a32948de3558</sys_ui_section>
+            <sys_updated_by>Mounikak@druthion.com</sys_updated_by>
+            <sys_updated_on>2026-11-13 17:45:23</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>code</element>
+            <position>1</position>
+            <sys_created_by>Mounikak@druthion.com</sys_created_by>
+            <sys_created_on>2026-11-13 17:45:23</sys_created_on>
+            <sys_id>27f8875d47685f10c54ce48b416d43ed</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Challenge" display_value="Challenge" name="x_drtes_dts_tale_0_challenge" sys_domain="global" view="Default view">80b263301fb0407e8c86a32948de3558</sys_ui_section>
+            <sys_updated_by>Mounikak@druthion.com</sys_updated_by>
+            <sys_updated_on>2026-11-13 17:45:23</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>base_xp</element>
+            <position>2</position>
+            <sys_created_by>Mounikak@druthion.com</sys_created_by>
+            <sys_created_on>2026-11-13 17:45:23</sys_created_on>
+            <sys_id>63f8875d47685f10c54ce48b416d43ee</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Challenge" display_value="Challenge" name="x_drtes_dts_tale_0_challenge" sys_domain="global" view="Default view">80b263301fb0407e8c86a32948de3558</sys_ui_section>
+            <sys_updated_by>Mounikak@druthion.com</sys_updated_by>
+            <sys_updated_on>2026-11-13 17:45:23</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>demo_required</element>
+            <position>3</position>
+            <sys_created_by>Mounikak@druthion.com</sys_created_by>
+            <sys_created_on>2026-11-13 17:45:23</sys_created_on>
+            <sys_id>aff8875d47685f10c54ce48b416d43ee</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Challenge" display_value="Challenge" name="x_drtes_dts_tale_0_challenge" sys_domain="global" view="Default view">80b263301fb0407e8c86a32948de3558</sys_ui_section>
+            <sys_updated_by>Mounikak@druthion.com</sys_updated_by>
+            <sys_updated_on>2026-11-13 17:45:23</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>attachment_required</element>
+            <position>4</position>
+            <sys_created_by>Mounikak@druthion.com</sys_created_by>
+            <sys_created_on>2026-11-13 17:45:23</sys_created_on>
+            <sys_id>ebf8875d47685f10c54ce48b416d43ef</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Challenge" display_value="Challenge" name="x_drtes_dts_tale_0_challenge" sys_domain="global" view="Default view">80b263301fb0407e8c86a32948de3558</sys_ui_section>
+            <sys_updated_by>Mounikak@druthion.com</sys_updated_by>
+            <sys_updated_on>2026-11-13 17:45:23</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>default_due_days</element>
+            <position>5</position>
+            <sys_created_by>Mounikak@druthion.com</sys_created_by>
+            <sys_created_on>2026-11-13 17:45:23</sys_created_on>
+            <sys_id>2bf8875d47685f10c54ce48b416d43f0</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Challenge" display_value="Challenge" name="x_drtes_dts_tale_0_challenge" sys_domain="global" view="Default view">80b263301fb0407e8c86a32948de3558</sys_ui_section>
+            <sys_updated_by>Mounikak@druthion.com</sys_updated_by>
+            <sys_updated_on>2026-11-13 17:45:23</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>state</element>
+            <position>6</position>
+            <sys_created_by>Mounikak@druthion.com</sys_created_by>
+            <sys_created_on>2026-11-13 17:45:23</sys_created_on>
+            <sys_id>67f8875d47685f10c54ce48b416d43f1</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Challenge" display_value="Challenge" name="x_drtes_dts_tale_0_challenge" sys_domain="global" view="Default view">80b263301fb0407e8c86a32948de3558</sys_ui_section>
+            <sys_updated_by>Mounikak@druthion.com</sys_updated_by>
+            <sys_updated_on>2026-11-13 17:45:23</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>version</element>
+            <position>7</position>
+            <sys_created_by>Mounikak@druthion.com</sys_created_by>
+            <sys_created_on>2026-11-13 17:45:23</sys_created_on>
+            <sys_id>a3f8875d47685f10c54ce48b416d43f2</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Challenge" display_value="Challenge" name="x_drtes_dts_tale_0_challenge" sys_domain="global" view="Default view">80b263301fb0407e8c86a32948de3558</sys_ui_section>
+            <sys_updated_by>Mounikak@druthion.com</sys_updated_by>
+            <sys_updated_on>2026-11-13 17:45:23</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.split</element>
+            <position>8</position>
+            <sys_created_by>Mounikak@druthion.com</sys_created_by>
+            <sys_created_on>2026-11-13 17:45:23</sys_created_on>
+            <sys_id>eff8875d47685f10c54ce48b416d43f2</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Challenge" display_value="Challenge" name="x_drtes_dts_tale_0_challenge" sys_domain="global" view="Default view">80b263301fb0407e8c86a32948de3558</sys_ui_section>
+            <sys_updated_by>Mounikak@druthion.com</sys_updated_by>
+            <sys_updated_on>2026-11-13 17:45:23</sys_updated_on>
+            <sys_user/>
+            <type>.split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>category</element>
+            <position>9</position>
+            <sys_created_by>Mounikak@druthion.com</sys_created_by>
+            <sys_created_on>2026-11-13 17:45:23</sys_created_on>
+            <sys_id>2ff8875d47685f10c54ce48b416d43f3</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Challenge" display_value="Challenge" name="x_drtes_dts_tale_0_challenge" sys_domain="global" view="Default view">80b263301fb0407e8c86a32948de3558</sys_ui_section>
+            <sys_updated_by>Mounikak@druthion.com</sys_updated_by>
+            <sys_updated_on>2026-11-13 17:45:23</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>title</element>
+            <position>10</position>
+            <sys_created_by>Mounikak@druthion.com</sys_created_by>
+            <sys_created_on>2026-11-13 17:45:23</sys_created_on>
+            <sys_id>6bf8875d47685f10c54ce48b416d43f4</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Challenge" display_value="Challenge" name="x_drtes_dts_tale_0_challenge" sys_domain="global" view="Default view">80b263301fb0407e8c86a32948de3558</sys_ui_section>
+            <sys_updated_by>Mounikak@druthion.com</sys_updated_by>
+            <sys_updated_on>2026-11-13 17:45:23</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>difficulty</element>
+            <position>11</position>
+            <sys_created_by>Mounikak@druthion.com</sys_created_by>
+            <sys_created_on>2026-11-13 17:45:23</sys_created_on>
+            <sys_id>a7f8875d47685f10c54ce48b416d43f5</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Challenge" display_value="Challenge" name="x_drtes_dts_tale_0_challenge" sys_domain="global" view="Default view">80b263301fb0407e8c86a32948de3558</sys_ui_section>
+            <sys_updated_by>Mounikak@druthion.com</sys_updated_by>
+            <sys_updated_on>2026-11-13 17:45:23</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>pass_score</element>
+            <position>12</position>
+            <sys_created_by>Mounikak@druthion.com</sys_created_by>
+            <sys_created_on>2026-11-13 17:45:23</sys_created_on>
+            <sys_id>e3f8875d47685f10c54ce48b416d43f6</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Challenge" display_value="Challenge" name="x_drtes_dts_tale_0_challenge" sys_domain="global" view="Default view">80b263301fb0407e8c86a32948de3558</sys_ui_section>
+            <sys_updated_by>Mounikak@druthion.com</sys_updated_by>
+            <sys_updated_on>2026-11-13 17:45:23</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>evidence_url_required</element>
+            <position>13</position>
+            <sys_created_by>Mounikak@druthion.com</sys_created_by>
+            <sys_created_on>2026-11-13 17:45:23</sys_created_on>
+            <sys_id>23f8875d47685f10c54ce48b416d43f7</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Challenge" display_value="Challenge" name="x_drtes_dts_tale_0_challenge" sys_domain="global" view="Default view">80b263301fb0407e8c86a32948de3558</sys_ui_section>
+            <sys_updated_by>Mounikak@druthion.com</sys_updated_by>
+            <sys_updated_on>2026-11-13 17:45:23</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>ai_review_enabled</element>
+            <position>14</position>
+            <sys_created_by>Mounikak@druthion.com</sys_created_by>
+            <sys_created_on>2026-11-13 17:45:23</sys_created_on>
+            <sys_id>6ff8875d47685f10c54ce48b416d43f7</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Challenge" display_value="Challenge" name="x_drtes_dts_tale_0_challenge" sys_domain="global" view="Default view">80b263301fb0407e8c86a32948de3558</sys_ui_section>
+            <sys_updated_by>Mounikak@druthion.com</sys_updated_by>
+            <sys_updated_on>2026-11-13 17:45:23</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>estimated_effort</element>
+            <position>15</position>
+            <sys_created_by>Mounikak@druthion.com</sys_created_by>
+            <sys_created_on>2026-11-13 17:45:23</sys_created_on>
+            <sys_id>abf8875d47685f10c54ce48b416d43f8</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Challenge" display_value="Challenge" name="x_drtes_dts_tale_0_challenge" sys_domain="global" view="Default view">80b263301fb0407e8c86a32948de3558</sys_ui_section>
+            <sys_updated_by>Mounikak@druthion.com</sys_updated_by>
+            <sys_updated_on>2026-11-13 17:45:23</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>short_description</element>
+            <position>16</position>
+            <sys_created_by>Mounikak@druthion.com</sys_created_by>
+            <sys_created_on>2026-11-13 17:45:23</sys_created_on>
+            <sys_id>e7f8875d47685f10c54ce48b416d43f9</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Challenge" display_value="Challenge" name="x_drtes_dts_tale_0_challenge" sys_domain="global" view="Default view">80b263301fb0407e8c86a32948de3558</sys_ui_section>
+            <sys_updated_by>Mounikak@druthion.com</sys_updated_by>
+            <sys_updated_on>2026-11-13 17:45:23</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>active</element>
+            <position>17</position>
+            <sys_created_by>Mounikak@druthion.com</sys_created_by>
+            <sys_created_on>2026-11-13 17:45:23</sys_created_on>
+            <sys_id>27f8875d47685f10c54ce48b416d43fa</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Challenge" display_value="Challenge" name="x_drtes_dts_tale_0_challenge" sys_domain="global" view="Default view">80b263301fb0407e8c86a32948de3558</sys_ui_section>
+            <sys_updated_by>Mounikak@druthion.com</sys_updated_by>
+            <sys_updated_on>2026-11-13 17:45:23</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_section action="INSERT_OR_UPDATE">
+            <caption>Challenge</caption>
+            <header>false</header>
+            <name>x_drtes_dts_tale_0_challenge</name>
+            <roles/>
+            <sys_class_name>sys_ui_section</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-10-05 18:12:22</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>80b263301fb0407e8c86a32948de3558</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>x_drtes_dts_tale_0_challenge</sys_name>
+            <sys_overrides/>
+            <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
+            <sys_update_name>sys_ui_section_80b263301fb0407e8c86a32948de3558</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-10-05 18:12:22</sys_updated_on>
+            <sys_user/>
+            <title>false</title>
+            <view display_value="Default view" name="NULL">Default view</view>
+            <view_name/>
+        </sys_ui_section>
+    </sys_ui_section>
+</record_update>

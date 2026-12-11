@@ -1,0 +1,320 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_choice action="INSERT_OR_UPDATE" field="title" table="x_drtes_dts_tale_0_challenge" version="3">
+        <sys_choice_set action="INSERT_OR_UPDATE">
+            <element>title</element>
+            <name>x_drtes_dts_tale_0_challenge</name>
+            <sys_class_name>sys_choice_set</sys_class_name>
+            <sys_created_by>Siriramidi</sys_created_by>
+            <sys_created_on>2026-10-13 09:41:51</sys_created_on>
+            <sys_id>4a01f15347fbc350c54ce48b416d4338</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>title</sys_name>
+            <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
+            <sys_update_name>sys_choice_x_drtes_dts_tale_0_challenge_title</sys_update_name>
+            <sys_updated_by>Siriramidi</sys_updated_by>
+            <sys_updated_on>2026-10-13 09:41:51</sys_updated_on>
+        </sys_choice_set>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value>full stack</dependent_value>
+            <element>title</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>CI/CD Pipeline</label>
+            <language>en</language>
+            <name>x_drtes_dts_tale_0_challenge</name>
+            <sequence/>
+            <synonyms/>
+            <sys_created_by>Siriramidi</sys_created_by>
+            <sys_created_on>2026-10-13 10:17:23</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>cc29fd93473fc350c54ce48b416d43fc</sys_id>
+            <sys_mod_count>2</sys_mod_count>
+            <sys_updated_by>Siriramidi</sys_updated_by>
+            <sys_updated_on>2026-10-13 10:43:20</sys_updated_on>
+            <value>ci/cd pipeline</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value>full stack</dependent_value>
+            <element>title</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Docker</label>
+            <language>en</language>
+            <name>x_drtes_dts_tale_0_challenge</name>
+            <sequence/>
+            <synonyms/>
+            <sys_created_by>Siriramidi</sys_created_by>
+            <sys_created_on>2026-10-13 10:17:13</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>5709bd93473fc350c54ce48b416d4343</sys_id>
+            <sys_mod_count>2</sys_mod_count>
+            <sys_updated_by>Siriramidi</sys_updated_by>
+            <sys_updated_on>2026-10-13 10:43:25</sys_updated_on>
+            <value>docker</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value>ai</dependent_value>
+            <element>title</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Generative AI and LLMs</label>
+            <language>en</language>
+            <name>x_drtes_dts_tale_0_challenge</name>
+            <sequence/>
+            <synonyms/>
+            <sys_created_by>Siriramidi</sys_created_by>
+            <sys_created_on>2026-10-13 10:21:12</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>2f39f1d3473fc350c54ce48b416d4331</sys_id>
+            <sys_mod_count>3</sys_mod_count>
+            <sys_updated_by>Siriramidi</sys_updated_by>
+            <sys_updated_on>2026-10-13 10:44:03</sys_updated_on>
+            <value>generative ai and llms</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value>full stack</dependent_value>
+            <element>title</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>GitHub</label>
+            <language>en</language>
+            <name>x_drtes_dts_tale_0_challenge</name>
+            <sequence/>
+            <synonyms/>
+            <sys_created_by>Siriramidi</sys_created_by>
+            <sys_created_on>2026-10-13 10:16:53</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>4c097d93473fc350c54ce48b416d4329</sys_id>
+            <sys_mod_count>2</sys_mod_count>
+            <sys_updated_by>Siriramidi</sys_updated_by>
+            <sys_updated_on>2026-10-13 10:43:28</sys_updated_on>
+            <value>github</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value>ai</dependent_value>
+            <element>title</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Prompt Engineering</label>
+            <language>en</language>
+            <name>x_drtes_dts_tale_0_challenge</name>
+            <sequence/>
+            <synonyms/>
+            <sys_created_by>Siriramidi</sys_created_by>
+            <sys_created_on>2026-10-13 10:24:04</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>2e0ab517473fc350c54ce48b416d431b</sys_id>
+            <sys_mod_count>2</sys_mod_count>
+            <sys_updated_by>Siriramidi</sys_updated_by>
+            <sys_updated_on>2026-10-13 10:43:59</sys_updated_on>
+            <value>prompt engineering</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value>full stack</dependent_value>
+            <element>title</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>SQL</label>
+            <language>en</language>
+            <name>x_drtes_dts_tale_0_challenge</name>
+            <sequence/>
+            <synonyms/>
+            <sys_created_by>Siriramidi</sys_created_by>
+            <sys_created_on>2026-10-13 10:16:39</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>6633b1d747fbc350c54ce48b416d433b</sys_id>
+            <sys_mod_count>2</sys_mod_count>
+            <sys_updated_by>Siriramidi</sys_updated_by>
+            <sys_updated_on>2026-10-13 10:43:23</sys_updated_on>
+            <value>sql</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value>full stack</dependent_value>
+            <element>title</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>System Design</label>
+            <language>en</language>
+            <name>x_drtes_dts_tale_0_challenge</name>
+            <sequence/>
+            <synonyms/>
+            <sys_created_by>Siriramidi</sys_created_by>
+            <sys_created_on>2026-10-13 10:17:44</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>3e2931d3473fc350c54ce48b416d43c2</sys_id>
+            <sys_mod_count>2</sys_mod_count>
+            <sys_updated_by>Siriramidi</sys_updated_by>
+            <sys_updated_on>2026-10-13 10:43:30</sys_updated_on>
+            <value>system design</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value>service now</dependent_value>
+            <element>title</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Platform Overview and User Administration</label>
+            <language>en</language>
+            <name>x_drtes_dts_tale_0_challenge</name>
+            <sequence>1</sequence>
+            <synonyms/>
+            <sys_created_by>Siriramidi</sys_created_by>
+            <sys_created_on>2026-10-13 09:50:25</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>5cd2b15b47fbc350c54ce48b416d4378</sys_id>
+            <sys_mod_count>4</sys_mod_count>
+            <sys_updated_by>Siriramidi</sys_updated_by>
+            <sys_updated_on>2026-10-13 10:34:55</sys_updated_on>
+            <value>platform overview and user administration</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value>servicenow</dependent_value>
+            <element>title</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Incident and Problem Management</label>
+            <language>en</language>
+            <name>x_drtes_dts_tale_0_challenge</name>
+            <sequence>2</sequence>
+            <synonyms/>
+            <sys_created_by>Siriramidi</sys_created_by>
+            <sys_created_on>2026-10-13 09:41:51</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>614da95f47bbc350c54ce48b416d434b</sys_id>
+            <sys_mod_count>7</sys_mod_count>
+            <sys_updated_by>Mounikak@druthion.com</sys_updated_by>
+            <sys_updated_on>2026-11-16 15:56:12</sys_updated_on>
+            <value>incident and problem management</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value>servicenow</dependent_value>
+            <element>title</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Change and knowledge Management</label>
+            <language>en</language>
+            <name>x_drtes_dts_tale_0_challenge</name>
+            <sequence>3</sequence>
+            <synonyms/>
+            <sys_created_by>Siriramidi</sys_created_by>
+            <sys_created_on>2026-10-13 09:42:57</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>5e01759747fbc350c54ce48b416d4306</sys_id>
+            <sys_mod_count>6</sys_mod_count>
+            <sys_updated_by>Mounikak@druthion.com</sys_updated_by>
+            <sys_updated_on>2026-11-16 15:56:35</sys_updated_on>
+            <value>change and knowledge management</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value>servicenow</dependent_value>
+            <element>title</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Service Catalog ,Order Guide and Record Producer</label>
+            <language>en</language>
+            <name>x_drtes_dts_tale_0_challenge</name>
+            <sequence>4</sequence>
+            <synonyms/>
+            <sys_created_by>Siriramidi</sys_created_by>
+            <sys_created_on>2026-10-13 09:44:07</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>0e41f99747fbc350c54ce48b416d43a7</sys_id>
+            <sys_mod_count>5</sys_mod_count>
+            <sys_updated_by>Mounikak@druthion.com</sys_updated_by>
+            <sys_updated_on>2026-11-13 17:56:07</sys_updated_on>
+            <value>service catalog ,order guide and record producer</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value>servicenow</dependent_value>
+            <element>title</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>SLA and Workflow Management</label>
+            <language>en</language>
+            <name>x_drtes_dts_tale_0_challenge</name>
+            <sequence>5</sequence>
+            <synonyms/>
+            <sys_created_by>Siriramidi</sys_created_by>
+            <sys_created_on>2026-10-13 09:46:41</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>5381b1d747fbc350c54ce48b416d433a</sys_id>
+            <sys_mod_count>5</sys_mod_count>
+            <sys_updated_by>Mounikak@druthion.com</sys_updated_by>
+            <sys_updated_on>2026-11-16 15:53:15</sys_updated_on>
+            <value>sla and workflow management</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value>servicenow</dependent_value>
+            <element>title</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Update Set and ACL</label>
+            <language>en</language>
+            <name>x_drtes_dts_tale_0_challenge</name>
+            <sequence>6</sequence>
+            <synonyms/>
+            <sys_created_by>Siriramidi</sys_created_by>
+            <sys_created_on>2026-10-13 09:49:39</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>66a2bd1b47fbc350c54ce48b416d4344</sys_id>
+            <sys_mod_count>4</sys_mod_count>
+            <sys_updated_by>Mounikak@druthion.com</sys_updated_by>
+            <sys_updated_on>2026-11-16 15:57:18</sys_updated_on>
+            <value>update set and acl</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value>servicenow</dependent_value>
+            <element>title</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Dashboards and Notifications</label>
+            <language>en</language>
+            <name>x_drtes_dts_tale_0_challenge</name>
+            <sequence>7</sequence>
+            <synonyms/>
+            <sys_created_by>Siriramidi</sys_created_by>
+            <sys_created_on>2026-10-13 09:48:59</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>cb42751b47fbc350c54ce48b416d4315</sys_id>
+            <sys_mod_count>4</sys_mod_count>
+            <sys_updated_by>Mounikak@druthion.com</sys_updated_by>
+            <sys_updated_on>2026-11-16 15:57:52</sys_updated_on>
+            <value>dashboards and notifications</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value>servicenow</dependent_value>
+            <element>title</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Scripting</label>
+            <language>en</language>
+            <name>x_drtes_dts_tale_0_challenge</name>
+            <sequence>8</sequence>
+            <synonyms/>
+            <sys_created_by>Siriramidi</sys_created_by>
+            <sys_created_on>2026-10-13 09:47:22</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>f822b59747fbc350c54ce48b416d434c</sys_id>
+            <sys_mod_count>4</sys_mod_count>
+            <sys_updated_by>Mounikak@druthion.com</sys_updated_by>
+            <sys_updated_on>2026-11-16 15:58:33</sys_updated_on>
+            <value>scripting</value>
+        </sys_choice>
+    </sys_choice>
+</record_update>
