@@ -15,7 +15,7 @@
         <condition/>
         <description/>
         <execute_function>false</execute_function>
-        <filter_condition table="x_drtes_dts_tale_0_asgn">stateVALCHANGES^stateIN60,70<item endquery="false" field="state" goto="false" newquery="false" operator="VALCHANGES" or="false" value=""/>
+        <filter_condition table="x_drtes_dts_tale_0_asgn">stateVALCHANGES^stateIN60,70<item display_value="-- None --" endquery="false" field="state" goto="false" newquery="false" operator="VALCHANGES" or="false" value=""/>
             <item display_value="60,70" endquery="false" field="state" goto="false" newquery="false" operator="IN" or="false" value="60,70"/>
         </filter_condition>
         <is_rest>false</is_rest>

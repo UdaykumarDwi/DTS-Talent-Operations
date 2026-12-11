@@ -4,7 +4,7 @@
         <application display_value="DTS Talent Administration">f9ca0c84d1974cdc9db4047ec6f227d2</application>
         <assessment/>
         <device_type/>
-        <filter table="x_drtes_dts_tale_0_prof">status=active<item endquery="false" field="status" goto="false" newquery="false" operator="=" or="false" value="active"/>
+        <filter table="x_drtes_dts_tale_0_prof">status=active<item display_value="Active" endquery="false" field="status" goto="false" newquery="false" operator="=" or="false" value="active"/>
         </filter>
         <hint/>
         <homepage/>

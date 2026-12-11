@@ -5,6 +5,7 @@
         <alter_access>true</alter_access>
         <caller_access/>
         <client_scripts_access>true</client_scripts_access>
+        <columnar_table>false</columnar_table>
         <configuration_access>false</configuration_access>
         <create_access>true</create_access>
         <create_access_controls>false</create_access_controls>

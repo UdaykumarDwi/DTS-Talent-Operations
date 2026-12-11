@@ -15,7 +15,7 @@
         <condition/>
         <description/>
         <execute_function>false</execute_function>
-        <filter_condition table="x_drtes_dts_tale_0_asgn">stateVALCHANGES^state=30^ai_state=running<item endquery="false" field="state" goto="false" newquery="false" operator="VALCHANGES" or="false" value=""/>
+        <filter_condition table="x_drtes_dts_tale_0_asgn">stateVALCHANGES^state=30^ai_state=running<item display_value="-- None --" endquery="false" field="state" goto="false" newquery="false" operator="VALCHANGES" or="false" value=""/>
             <item display_value="Submitted" endquery="false" field="state" goto="false" newquery="false" operator="=" or="false" value="30"/>
             <item endquery="false" field="ai_state" goto="false" newquery="false" operator="=" or="false" value="running"/>
         </filter_condition>
