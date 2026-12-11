@@ -3,122 +3,137 @@
         <sys_ui_list_element action="INSERT_OR_UPDATE">
             <average_value>false</average_value>
             <element>number</element>
-            <list_id display_value="x_drtes_dts_tale_0_prof" element="NULL" name="x_drtes_dts_tale_0_prof" parent="NULL" relationship="NULL" sys_domain="global" view="Default view">ee43bc97ced442d99caf7e20d2ab6949</list_id>
+            <list_id display_value="x_drtes_dts_tale_0_prof" element="NULL" name="x_drtes_dts_tale_0_prof" parent="NULL" relationship="NULL" sys_domain="global" view="Default view">1088ea5feb770310021bf0840bd0cde5</list_id>
             <max_value>false</max_value>
             <min_value>false</min_value>
             <position>0</position>
             <sum>false</sum>
-            <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-10-05 22:29:51</sys_created_on>
-            <sys_id>9843ac103cc4459a8648eb41865d8fce</sys_id>
+            <sys_created_by>udayavpsb@druthion.com</sys_created_by>
+            <sys_created_on>2026-10-13 13:44:13</sys_created_on>
+            <sys_id>d488ea5feb770310021bf0840bd0cde6</sys_id>
             <sys_mod_count>0</sys_mod_count>
-            <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-10-05 22:29:51</sys_updated_on>
+            <sys_updated_by>udayavpsb@druthion.com</sys_updated_by>
+            <sys_updated_on>2026-10-13 13:44:13</sys_updated_on>
         </sys_ui_list_element>
         <sys_ui_list_element action="INSERT_OR_UPDATE">
             <average_value>false</average_value>
             <element>user</element>
-            <list_id display_value="x_drtes_dts_tale_0_prof" element="NULL" name="x_drtes_dts_tale_0_prof" parent="NULL" relationship="NULL" sys_domain="global" view="Default view">ee43bc97ced442d99caf7e20d2ab6949</list_id>
+            <list_id display_value="x_drtes_dts_tale_0_prof" element="NULL" name="x_drtes_dts_tale_0_prof" parent="NULL" relationship="NULL" sys_domain="global" view="Default view">1088ea5feb770310021bf0840bd0cde5</list_id>
             <max_value>false</max_value>
             <min_value>false</min_value>
             <position>1</position>
             <sum>false</sum>
-            <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-10-05 22:29:51</sys_created_on>
-            <sys_id>7bb4ac48b1a046acb3fb8e7933950d56</sys_id>
+            <sys_created_by>udayavpsb@druthion.com</sys_created_by>
+            <sys_created_on>2026-10-13 13:44:13</sys_created_on>
+            <sys_id>d488ea5feb770310021bf0840bd0cde7</sys_id>
             <sys_mod_count>0</sys_mod_count>
-            <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-10-05 22:29:51</sys_updated_on>
+            <sys_updated_by>udayavpsb@druthion.com</sys_updated_by>
+            <sys_updated_on>2026-10-13 13:44:13</sys_updated_on>
         </sys_ui_list_element>
         <sys_ui_list_element action="INSERT_OR_UPDATE">
             <average_value>false</average_value>
-            <element>talent_type</element>
-            <list_id display_value="x_drtes_dts_tale_0_prof" element="NULL" name="x_drtes_dts_tale_0_prof" parent="NULL" relationship="NULL" sys_domain="global" view="Default view">ee43bc97ced442d99caf7e20d2ab6949</list_id>
+            <element>user.email</element>
+            <list_id display_value="x_drtes_dts_tale_0_prof" element="NULL" name="x_drtes_dts_tale_0_prof" parent="NULL" relationship="NULL" sys_domain="global" view="Default view">1088ea5feb770310021bf0840bd0cde5</list_id>
             <max_value>false</max_value>
             <min_value>false</min_value>
             <position>2</position>
             <sum>false</sum>
-            <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-10-05 22:29:51</sys_created_on>
-            <sys_id>52929416f31a4eff91bcd1778fe4d73d</sys_id>
+            <sys_created_by>udayavpsb@druthion.com</sys_created_by>
+            <sys_created_on>2026-10-13 13:44:13</sys_created_on>
+            <sys_id>5c88ea5feb770310021bf0840bd0cde7</sys_id>
             <sys_mod_count>0</sys_mod_count>
-            <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-10-05 22:29:51</sys_updated_on>
+            <sys_updated_by>udayavpsb@druthion.com</sys_updated_by>
+            <sys_updated_on>2026-10-13 13:44:13</sys_updated_on>
         </sys_ui_list_element>
         <sys_ui_list_element action="INSERT_OR_UPDATE">
             <average_value>false</average_value>
-            <element>primary_track</element>
-            <list_id display_value="x_drtes_dts_tale_0_prof" element="NULL" name="x_drtes_dts_tale_0_prof" parent="NULL" relationship="NULL" sys_domain="global" view="Default view">ee43bc97ced442d99caf7e20d2ab6949</list_id>
+            <element>talent_type</element>
+            <list_id display_value="x_drtes_dts_tale_0_prof" element="NULL" name="x_drtes_dts_tale_0_prof" parent="NULL" relationship="NULL" sys_domain="global" view="Default view">1088ea5feb770310021bf0840bd0cde5</list_id>
             <max_value>false</max_value>
             <min_value>false</min_value>
             <position>3</position>
             <sum>false</sum>
-            <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-10-05 22:29:51</sys_created_on>
-            <sys_id>d9b4a5dde70d451caaafabd644f73e11</sys_id>
+            <sys_created_by>udayavpsb@druthion.com</sys_created_by>
+            <sys_created_on>2026-10-13 13:44:13</sys_created_on>
+            <sys_id>d088ea5feb770310021bf0840bd0cde8</sys_id>
             <sys_mod_count>0</sys_mod_count>
-            <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-10-05 22:29:51</sys_updated_on>
+            <sys_updated_by>udayavpsb@druthion.com</sys_updated_by>
+            <sys_updated_on>2026-10-13 13:44:13</sys_updated_on>
         </sys_ui_list_element>
         <sys_ui_list_element action="INSERT_OR_UPDATE">
             <average_value>false</average_value>
-            <element>total_xp</element>
-            <list_id display_value="x_drtes_dts_tale_0_prof" element="NULL" name="x_drtes_dts_tale_0_prof" parent="NULL" relationship="NULL" sys_domain="global" view="Default view">ee43bc97ced442d99caf7e20d2ab6949</list_id>
+            <element>primary_track</element>
+            <list_id display_value="x_drtes_dts_tale_0_prof" element="NULL" name="x_drtes_dts_tale_0_prof" parent="NULL" relationship="NULL" sys_domain="global" view="Default view">1088ea5feb770310021bf0840bd0cde5</list_id>
             <max_value>false</max_value>
             <min_value>false</min_value>
             <position>4</position>
             <sum>false</sum>
-            <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-10-05 22:29:51</sys_created_on>
-            <sys_id>2f30bae5ad3f46d48df582604a2a8e38</sys_id>
+            <sys_created_by>udayavpsb@druthion.com</sys_created_by>
+            <sys_created_on>2026-10-13 13:44:13</sys_created_on>
+            <sys_id>5888ea5feb770310021bf0840bd0cde8</sys_id>
             <sys_mod_count>0</sys_mod_count>
-            <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-10-05 22:29:51</sys_updated_on>
+            <sys_updated_by>udayavpsb@druthion.com</sys_updated_by>
+            <sys_updated_on>2026-10-13 13:44:13</sys_updated_on>
         </sys_ui_list_element>
         <sys_ui_list_element action="INSERT_OR_UPDATE">
             <average_value>false</average_value>
-            <element>current_level</element>
-            <list_id display_value="x_drtes_dts_tale_0_prof" element="NULL" name="x_drtes_dts_tale_0_prof" parent="NULL" relationship="NULL" sys_domain="global" view="Default view">ee43bc97ced442d99caf7e20d2ab6949</list_id>
+            <element>total_xp</element>
+            <list_id display_value="x_drtes_dts_tale_0_prof" element="NULL" name="x_drtes_dts_tale_0_prof" parent="NULL" relationship="NULL" sys_domain="global" view="Default view">1088ea5feb770310021bf0840bd0cde5</list_id>
             <max_value>false</max_value>
             <min_value>false</min_value>
             <position>5</position>
             <sum>false</sum>
-            <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-10-05 22:29:51</sys_created_on>
-            <sys_id>fb729498e81d40d29a05858202a9704d</sys_id>
+            <sys_created_by>udayavpsb@druthion.com</sys_created_by>
+            <sys_created_on>2026-10-13 13:44:13</sys_created_on>
+            <sys_id>dc88ea5feb770310021bf0840bd0cde8</sys_id>
             <sys_mod_count>0</sys_mod_count>
-            <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-10-05 22:29:51</sys_updated_on>
+            <sys_updated_by>udayavpsb@druthion.com</sys_updated_by>
+            <sys_updated_on>2026-10-13 13:44:13</sys_updated_on>
         </sys_ui_list_element>
         <sys_ui_list_element action="INSERT_OR_UPDATE">
             <average_value>false</average_value>
-            <element>csa_eligible</element>
-            <list_id display_value="x_drtes_dts_tale_0_prof" element="NULL" name="x_drtes_dts_tale_0_prof" parent="NULL" relationship="NULL" sys_domain="global" view="Default view">ee43bc97ced442d99caf7e20d2ab6949</list_id>
+            <element>current_level</element>
+            <list_id display_value="x_drtes_dts_tale_0_prof" element="NULL" name="x_drtes_dts_tale_0_prof" parent="NULL" relationship="NULL" sys_domain="global" view="Default view">1088ea5feb770310021bf0840bd0cde5</list_id>
             <max_value>false</max_value>
             <min_value>false</min_value>
             <position>6</position>
             <sum>false</sum>
-            <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-10-05 22:29:51</sys_created_on>
-            <sys_id>53d8c513de46443db36fb0636265ffe1</sys_id>
+            <sys_created_by>udayavpsb@druthion.com</sys_created_by>
+            <sys_created_on>2026-10-13 13:44:13</sys_created_on>
+            <sys_id>5488ea5feb770310021bf0840bd0cde9</sys_id>
             <sys_mod_count>0</sys_mod_count>
-            <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-10-05 22:29:51</sys_updated_on>
+            <sys_updated_by>udayavpsb@druthion.com</sys_updated_by>
+            <sys_updated_on>2026-10-13 13:44:13</sys_updated_on>
         </sys_ui_list_element>
         <sys_ui_list_element action="INSERT_OR_UPDATE">
             <average_value>false</average_value>
-            <element>status</element>
-            <list_id display_value="x_drtes_dts_tale_0_prof" element="NULL" name="x_drtes_dts_tale_0_prof" parent="NULL" relationship="NULL" sys_domain="global" view="Default view">ee43bc97ced442d99caf7e20d2ab6949</list_id>
+            <element>csa_eligible</element>
+            <list_id display_value="x_drtes_dts_tale_0_prof" element="NULL" name="x_drtes_dts_tale_0_prof" parent="NULL" relationship="NULL" sys_domain="global" view="Default view">1088ea5feb770310021bf0840bd0cde5</list_id>
             <max_value>false</max_value>
             <min_value>false</min_value>
             <position>7</position>
             <sum>false</sum>
-            <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-10-05 22:29:51</sys_created_on>
-            <sys_id>9781b0bd246946ffba9c907b5e1930e5</sys_id>
+            <sys_created_by>udayavpsb@druthion.com</sys_created_by>
+            <sys_created_on>2026-10-13 13:44:13</sys_created_on>
+            <sys_id>d888ea5feb770310021bf0840bd0cde9</sys_id>
             <sys_mod_count>0</sys_mod_count>
-            <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-10-05 22:29:51</sys_updated_on>
+            <sys_updated_by>udayavpsb@druthion.com</sys_updated_by>
+            <sys_updated_on>2026-10-13 13:44:13</sys_updated_on>
+        </sys_ui_list_element>
+        <sys_ui_list_element action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element>status</element>
+            <list_id display_value="x_drtes_dts_tale_0_prof" element="NULL" name="x_drtes_dts_tale_0_prof" parent="NULL" relationship="NULL" sys_domain="global" view="Default view">1088ea5feb770310021bf0840bd0cde5</list_id>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <position>8</position>
+            <sum>false</sum>
+            <sys_created_by>udayavpsb@druthion.com</sys_created_by>
+            <sys_created_on>2026-10-13 13:44:13</sys_created_on>
+            <sys_id>5088ea5feb770310021bf0840bd0cdea</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>udayavpsb@druthion.com</sys_updated_by>
+            <sys_updated_on>2026-10-13 13:44:13</sys_updated_on>
         </sys_ui_list_element>
         <sys_ui_list action="INSERT_OR_UPDATE">
             <average_value>false</average_value>
@@ -131,19 +146,19 @@
             <relationship/>
             <sum>false</sum>
             <sys_class_name>sys_ui_list</sys_class_name>
-            <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-10-05 22:29:51</sys_created_on>
+            <sys_created_by>udayavpsb@druthion.com</sys_created_by>
+            <sys_created_on>2026-10-13 13:44:13</sys_created_on>
             <sys_domain>global</sys_domain>
             <sys_domain_path>/</sys_domain_path>
-            <sys_id>ee43bc97ced442d99caf7e20d2ab6949</sys_id>
+            <sys_id>1088ea5feb770310021bf0840bd0cde5</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_name>x_drtes_dts_tale_0_prof</sys_name>
             <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
             <sys_policy/>
             <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
             <sys_update_name>sys_ui_list_x_drtes_dts_tale_0_prof_null</sys_update_name>
-            <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-10-05 22:29:51</sys_updated_on>
+            <sys_updated_by>udayavpsb@druthion.com</sys_updated_by>
+            <sys_updated_on>2026-10-13 13:44:13</sys_updated_on>
             <sys_user/>
             <view display_value="Default view" name="NULL">Default view</view>
             <view_name/>

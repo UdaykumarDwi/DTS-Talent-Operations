@@ -59,7 +59,7 @@
         <group/>
         <import_table/>
         <interval/>
-        <is_published>true</is_published>
+        <is_published>false</is_published>
         <is_real_time>false</is_real_time>
         <is_scheduled>false</is_scheduled>
         <legend_align_columns>false</legend_align_columns>
@@ -108,7 +108,7 @@
         <show_legend_border>false</show_legend_border>
         <show_marker>false</show_marker>
         <show_zero>false</show_zero>
-        <source_type/>
+        <source_type>table</source_type>
         <start_time/>
         <style_config/>
         <sumfield/>
@@ -118,14 +118,14 @@
         <sys_domain>global</sys_domain>
         <sys_domain_path>/</sys_domain_path>
         <sys_id>19bd19028b2443da96ec8999816e161b</sys_id>
-        <sys_mod_count>0</sys_mod_count>
+        <sys_mod_count>1</sys_mod_count>
         <sys_name>DTS Demo Calendar</sys_name>
         <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
         <sys_policy/>
         <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
         <sys_update_name>sys_report_19bd19028b2443da96ec8999816e161b</sys_update_name>
-        <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-10-05 22:13:14</sys_updated_on>
+        <sys_updated_by>sreeja.voleti</sys_updated_by>
+        <sys_updated_on>2026-10-13 08:54:33</sys_updated_on>
         <table>x_drtes_dts_tale_0_asgn</table>
         <title>DTS Demo Calendar</title>
         <title_horizontal_alignment/>

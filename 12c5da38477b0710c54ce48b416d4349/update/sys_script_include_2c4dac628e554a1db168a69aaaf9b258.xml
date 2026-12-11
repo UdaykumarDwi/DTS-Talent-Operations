@@ -17,8 +17,8 @@ DtsAssignmentActions.prototype = {
     },
 
     _load: function(id) {
-        var gr = new GlideRecord(this.T + 'asgn');
-        if (!gr.get(id)) return null;
+        var gr = new GlideRecordSecure(this.T + 'asgn');
+        if (!(function (r, v) { if (!v) return false; r.addQuery('sys_id', v); r.setLimit(1); r.query(); return r.next(); })(gr, id)) return null;
         return gr;
     },
 
@@ -28,8 +28,8 @@ DtsAssignmentActions.prototype = {
     },
 
     _result: function(id, field, expected) {
-        var gr = new GlideRecord(this.T + 'asgn');
-        gr.get(id);
+        var gr = new GlideRecordSecure(this.T + 'asgn');
+        (function (r, v) { if (!v) return false; r.addQuery('sys_id', v); r.setLimit(1); r.query(); return r.next(); })(gr, id);
         var actual = gr.getValue(field);
         var ok = (actual == expected);
         return { ok: ok, message: ok ? '' : 'Update was blocked by a validation rule.' };
@@ -193,13 +193,13 @@ DtsAssignmentActions.prototype = {
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-10-05 19:24:58</sys_created_on>
         <sys_id>2c4dac628e554a1db168a69aaaf9b258</sys_id>
-        <sys_mod_count>3</sys_mod_count>
+        <sys_mod_count>6</sys_mod_count>
         <sys_name>DtsAssignmentActions</sys_name>
         <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
         <sys_policy/>
         <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
         <sys_update_name>sys_script_include_2c4dac628e554a1db168a69aaaf9b258</sys_update_name>
-        <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-10-05 22:47:47</sys_updated_on>
+        <sys_updated_by>hemanthkumar@druthion.com</sys_updated_by>
+        <sys_updated_on>2026-12-01 17:16:02</sys_updated_on>
     </sys_script_include>
 </record_update>

@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_ui_section caption="" section_id="5c210293477fc350c54ce48b416d434b" sys_domain="global" table="x_drtes_dts_tale_0_chall_trk" version="3" view="">
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.begin_split</element>
+            <position>0</position>
+            <sys_created_by>Siriramidi</sys_created_by>
+            <sys_created_on>2026-10-13 10:52:11</sys_created_on>
+            <sys_id>5c210293477fc350c54ce48b416d437a</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_drtes_dts_tale_0_chall_trk" sys_domain="global" view="Default view">5c210293477fc350c54ce48b416d434b</sys_ui_section>
+            <sys_updated_by>Siriramidi</sys_updated_by>
+            <sys_updated_on>2026-10-13 10:52:11</sys_updated_on>
+            <sys_user/>
+            <type>.begin_split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>mandatory</element>
+            <position>1</position>
+            <sys_created_by>Siriramidi</sys_created_by>
+            <sys_created_on>2026-10-13 10:52:11</sys_created_on>
+            <sys_id>90210293477fc350c54ce48b416d437c</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_drtes_dts_tale_0_chall_trk" sys_domain="global" view="Default view">5c210293477fc350c54ce48b416d434b</sys_ui_section>
+            <sys_updated_by>Siriramidi</sys_updated_by>
+            <sys_updated_on>2026-10-13 10:52:11</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>level</element>
+            <position>2</position>
+            <sys_created_by>Siriramidi</sys_created_by>
+            <sys_created_on>2026-10-13 10:52:11</sys_created_on>
+            <sys_id>5c210293477fc350c54ce48b416d437c</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_drtes_dts_tale_0_chall_trk" sys_domain="global" view="Default view">5c210293477fc350c54ce48b416d434b</sys_ui_section>
+            <sys_updated_by>Siriramidi</sys_updated_by>
+            <sys_updated_on>2026-10-13 10:52:11</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>challenge</element>
+            <position>3</position>
+            <sys_created_by>Siriramidi</sys_created_by>
+            <sys_created_on>2026-10-13 10:52:11</sys_created_on>
+            <sys_id>18210293477fc350c54ce48b416d437d</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_drtes_dts_tale_0_chall_trk" sys_domain="global" view="Default view">5c210293477fc350c54ce48b416d434b</sys_ui_section>
+            <sys_updated_by>Siriramidi</sys_updated_by>
+            <sys_updated_on>2026-10-13 10:52:11</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.split</element>
+            <position>4</position>
+            <sys_created_by>Siriramidi</sys_created_by>
+            <sys_created_on>2026-10-13 10:52:11</sys_created_on>
+            <sys_id>d0210293477fc350c54ce48b416d437e</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_drtes_dts_tale_0_chall_trk" sys_domain="global" view="Default view">5c210293477fc350c54ce48b416d434b</sys_ui_section>
+            <sys_updated_by>Siriramidi</sys_updated_by>
+            <sys_updated_on>2026-10-13 10:52:11</sys_updated_on>
+            <sys_user/>
+            <type>.split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>prerequisite_challenge</element>
+            <position>5</position>
+            <sys_created_by>Siriramidi</sys_created_by>
+            <sys_created_on>2026-10-13 10:52:11</sys_created_on>
+            <sys_id>9c210293477fc350c54ce48b416d437e</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_drtes_dts_tale_0_chall_trk" sys_domain="global" view="Default view">5c210293477fc350c54ce48b416d434b</sys_ui_section>
+            <sys_updated_by>Siriramidi</sys_updated_by>
+            <sys_updated_on>2026-10-13 10:52:11</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>sequence</element>
+            <position>6</position>
+            <sys_created_by>Siriramidi</sys_created_by>
+            <sys_created_on>2026-10-13 10:52:11</sys_created_on>
+            <sys_id>58210293477fc350c54ce48b416d437f</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_drtes_dts_tale_0_chall_trk" sys_domain="global" view="Default view">5c210293477fc350c54ce48b416d434b</sys_ui_section>
+            <sys_updated_by>Siriramidi</sys_updated_by>
+            <sys_updated_on>2026-10-13 10:52:11</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>track</element>
+            <position>7</position>
+            <sys_created_by>Siriramidi</sys_created_by>
+            <sys_created_on>2026-10-13 10:52:11</sys_created_on>
+            <sys_id>14210293477fc350c54ce48b416d4380</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_drtes_dts_tale_0_chall_trk" sys_domain="global" view="Default view">5c210293477fc350c54ce48b416d434b</sys_ui_section>
+            <sys_updated_by>Siriramidi</sys_updated_by>
+            <sys_updated_on>2026-10-13 10:52:11</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.end_split</element>
+            <position>8</position>
+            <sys_created_by>Siriramidi</sys_created_by>
+            <sys_created_on>2026-10-13 10:52:11</sys_created_on>
+            <sys_id>dc210293477fc350c54ce48b416d4380</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_drtes_dts_tale_0_chall_trk" sys_domain="global" view="Default view">5c210293477fc350c54ce48b416d434b</sys_ui_section>
+            <sys_updated_by>Siriramidi</sys_updated_by>
+            <sys_updated_on>2026-10-13 10:52:11</sys_updated_on>
+            <sys_user/>
+            <type>.end_split</type>
+        </sys_ui_element>
+        <sys_ui_section action="INSERT_OR_UPDATE">
+            <caption/>
+            <header>false</header>
+            <name>x_drtes_dts_tale_0_chall_trk</name>
+            <roles/>
+            <sys_class_name>sys_ui_section</sys_class_name>
+            <sys_created_by>Siriramidi</sys_created_by>
+            <sys_created_on>2026-10-13 10:52:11</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>5c210293477fc350c54ce48b416d434b</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>x_drtes_dts_tale_0_chall_trk</sys_name>
+            <sys_overrides/>
+            <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
+            <sys_update_name>sys_ui_section_5c210293477fc350c54ce48b416d434b</sys_update_name>
+            <sys_updated_by>Siriramidi</sys_updated_by>
+            <sys_updated_on>2026-10-13 10:52:11</sys_updated_on>
+            <sys_user/>
+            <title>true</title>
+            <view display_value="Default view" name="NULL">Default view</view>
+            <view_name/>
+        </sys_ui_section>
+    </sys_ui_section>
+</record_update>

@@ -4,7 +4,7 @@
         <consumes>application/json</consumes>
         <consumes_customized>false</consumes_customized>
         <default_operation_uri>/api/x_drtes_dts_tale_0/dts_talent_api/profiles</default_operation_uri>
-        <enforce_acl>cf9d01d3e73003009d6247e603f6a990</enforce_acl>
+        <enforce_acl>9ddef4b56676478dbd88a5a41f7a86cf</enforce_acl>
         <http_method>GET</http_method>
         <name>Get Profiles</name>
         <operation_script><![CDATA[(function process(request, response) { new x_drtes_dts_tale_0.DtsTalentApi().listProfiles(request, response); })(request, response)]]></operation_script>
@@ -22,14 +22,14 @@
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-10-05 20:29:07</sys_created_on>
         <sys_id>64c16260218c4def8f864b339723313e</sys_id>
-        <sys_mod_count>0</sys_mod_count>
+        <sys_mod_count>1</sys_mod_count>
         <sys_name>Get Profiles</sys_name>
         <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
         <sys_policy/>
         <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
         <sys_update_name>sys_ws_operation_64c16260218c4def8f864b339723313e</sys_update_name>
-        <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-10-05 20:29:07</sys_updated_on>
+        <sys_updated_by>udayavpsb@druthion.com</sys_updated_by>
+        <sys_updated_on>2026-11-27 14:50:23</sys_updated_on>
         <web_service_definition display_value="DTS Talent API">4ded15f1b7da467caa971abc952d3c9f</web_service_definition>
         <web_service_version display_value="v1">1900561922a84c3d9708dd09da609999</web_service_version>
     </sys_ws_operation>

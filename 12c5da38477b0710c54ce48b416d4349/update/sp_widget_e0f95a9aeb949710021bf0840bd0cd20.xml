@@ -1,0 +1,328 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function () {
+  /* DTS My Profile - tab switch only. */
+  var c = this;
+  c.tab = 'skills';
+};
+]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.pf { --bg:#0a1628; --card:#0f1f3a; --card2:#142849; --line:#1e3a5f; --ink:#e6efff; --quiet:#9db1d1; --cyan:#29b6f6; --green:#4ade80; --amber:#fbbf24; --red:#ff6b6b; --mag:#81d4fa;&#13;
+  max-width:1100px; margin:0 auto; padding:32px 24px 48px; color:var(--ink); font-family:'Rajdhani','Segoe UI',Arial,sans-serif; }&#13;
+.pf-empty { text-align:center; padding:64px 24px; border:1px dashed var(--line); border-radius:2px; color:var(--quiet); }&#13;
+.pf-empty h2 { color:var(--ink); font-size:26px; }&#13;
+.pf-hero { display:flex; align-items:center; gap:24px; flex-wrap:wrap; padding:26px; border-radius:2px; border:1px solid var(--line);&#13;
+  background:radial-gradient(circle at 90% 10%, rgba(129,212,250,.14), transparent 45%), linear-gradient(180deg, var(--card2), var(--card)); }&#13;
+.pf-avatar { position:relative; width:96px; height:96px; border-radius:50%; border:3px solid var(--cyan); display:flex; align-items:center; justify-content:center; background:#0f1f3a; box-shadow:0 0 24px rgba(41,182,246,.25); flex-shrink:0; }&#13;
+.pf-avatar span { font-size:32px; font-weight:700; color:var(--cyan); }&#13;
+.pf-avatar b { position:absolute; bottom:-10px; left:50%; transform:translateX(-50%); background:var(--cyan); color:#0a1628; font-size:13px; padding:2px 10px; border-radius:2px; white-space:nowrap; }&#13;
+.pf-who { flex:1; min-width:260px; }&#13;
+.pf-kicker { color:var(--mag); font-size:13px; font-weight:700; letter-spacing:2px; }&#13;
+.pf-who h1 { font-size:34px; font-weight:700; margin:2px 0 4px; color:var(--ink); }&#13;
+.pf-sub { color:var(--quiet); font-size:16px; }&#13;
+.pf-bar { height:10px; background:var(--bg); border:1px solid var(--line); border-radius:2px; margin-top:14px; overflow:hidden; }&#13;
+.pf-bar div { height:100%; background:linear-gradient(90deg, var(--cyan), var(--mag)); border-radius:2px; }&#13;
+.pf-bar-t { font-size:14px; color:var(--quiet); margin-top:6px; } .pf-bar-t b { color:var(--ink); }&#13;
+.pf-status { font-size:14px; font-weight:700; letter-spacing:.5px; text-transform:uppercase; padding:8px 14px; border-radius:2px; border:1px solid var(--line); color:var(--quiet); }&#13;
+.pf-status.active { color:var(--cyan); border-color:rgba(41,182,246,.4); }&#13;
+.pf-status.conversion_eligible { color:var(--amber); border-color:rgba(251,191,36,.5); }&#13;
+.pf-status.converted { color:var(--green); border-color:rgba(74,222,128,.45); }&#13;
+.pf-stats { display:grid; grid-template-columns:repeat(4, 1fr); gap:16px; margin:20px 0; }&#13;
+.pf-stat { background:var(--card); border:1px solid var(--line); border-top:3px solid var(--cyan); border-radius:2px; padding:16px 18px; }&#13;
+.pf-stat .v { font-size:32px; font-weight:700; line-height:1.1; } .pf-stat .v small { font-size:16px; color:var(--quiet); }&#13;
+.pf-stat .k { font-size:13px; letter-spacing:2px; color:var(--quiet); font-weight:700; margin-top:4px; }&#13;
+.pf-stat.c1 .v { color:var(--cyan); } .pf-stat.c2 { border-top-color:var(--green); } .pf-stat.c2 .v { color:var(--green); }&#13;
+.pf-stat.c3 { border-top-color:var(--mag); } .pf-stat.c3 .v { color:var(--mag); } .pf-stat.c4 { border-top-color:var(--amber); } .pf-stat.c4 .v { color:var(--amber); }&#13;
+.pf-card { background:var(--card); border:1px solid var(--line); border-radius:2px; padding:20px 22px; }&#13;
+.pf-tabs { display:inline-flex; gap:6px; background:var(--bg); border:1px solid var(--line); border-radius:2px; padding:4px; margin-bottom:16px; }&#13;
+.pf-tabs button { border:0; background:none; color:var(--quiet); font-size:16px; font-weight:600; padding:9px 16px; border-radius:2px; cursor:pointer; }&#13;
+.pf-tabs button span { font-size:13px; margin-left:4px; padding:1px 7px; border-radius:2px; background:var(--card); }&#13;
+.pf-tabs button.on { background:rgba(41,182,246,.12); color:var(--cyan); }&#13;
+.pf-none { color:var(--quiet); font-size:16px; padding:24px 0; }&#13;
+.pf-skill { padding:14px 0; border-top:1px solid var(--line); }&#13;
+.pf-skill:first-of-type { border-top:0; }&#13;
+.pf-skill-top { display:flex; justify-content:space-between; align-items:center; gap:12px; }&#13;
+.pf-skill-n { font-size:18px; font-weight:700; }&#13;
+.pf-ver { font-size:12px; font-weight:700; letter-spacing:.5px; text-transform:uppercase; padding:3px 10px; border-radius:2px; border:1px solid var(--line); color:var(--quiet); }&#13;
+.pf-ver.on { color:var(--green); border-color:rgba(74,222,128,.45); }&#13;
+.pf-dots { display:flex; align-items:center; gap:5px; margin-top:8px; }&#13;
+.pf-dots i { width:28px; height:8px; border-radius:2px; background:var(--bg); border:1px solid var(--line); display:inline-block; }&#13;
+.pf-dots i.on { background:var(--cyan); border-color:var(--cyan); }&#13;
+.pf-dots em { font-style:normal; font-size:14px; color:var(--quiet); margin-left:8px; }&#13;
+.pf-skill-s { font-size:14px; color:var(--quiet); margin-top:4px; }&#13;
+.pf-xp-sum { font-size:15px; color:var(--quiet); margin-bottom:8px; }&#13;
+.pf-xp { display:flex; gap:16px; align-items:center; padding:12px 0; border-top:1px solid var(--line); }&#13;
+.pf-xp-d { min-width:76px; text-align:right; font-size:22px; font-weight:700; color:var(--green); }&#13;
+.pf-xp-d.neg { color:var(--red); }&#13;
+.pf-xp-t { font-size:17px; font-weight:600; } .pf-xp-s { font-size:14px; color:var(--quiet); }&#13;
+@media (max-width: 760px) { .pf { padding:20px 16px 32px; } .pf-stats { grid-template-columns:repeat(2, 1fr); } .pf-who h1 { font-size:26px; } }&#13;
+&#13;
+/* =====================================&#13;
+   DTS PORTAL - TEXT CAPITALIZATION&#13;
+   ===================================== */&#13;
+&#13;
+/* Capitalize the first letter of every word */&#13;
+.pf-empty h2,&#13;
+.pf-empty p,&#13;
+.pf-kicker,&#13;
+.pf-who h1,&#13;
+.pf-sub,&#13;
+.pf-bar-t,&#13;
+.pf-tabs button,&#13;
+.pf-none,&#13;
+.pf-skill-n,&#13;
+.pf-dots em,&#13;
+.pf-skill-s,&#13;
+.pf-xp-sum,&#13;
+.pf-xp-t,&#13;
+.pf-xp-s {&#13;
+    text-transform: capitalize;&#13;
+}&#13;
+&#13;
+/* Main headings and important labels */&#13;
+.pf-stat .k,&#13;
+.pf-status,&#13;
+.pf-ver {&#13;
+    text-transform: uppercase;&#13;
+}&#13;
+&#13;
+/* Keep abbreviations and technical terms uppercase */&#13;
+.pf-avatar b,&#13;
+.pf-stat .k,&#13;
+.pf-ver,&#13;
+.pf-status {&#13;
+    letter-spacing: 1px;&#13;
+}&#13;
+&#13;
+/* Ensure buttons and tabs have consistent capitalization */&#13;
+.pf-tabs button {&#13;
+    font-weight: 700;&#13;
+}&#13;
+&#13;
+/* Preserve existing XP formatting */&#13;
+.pf-stat .v,&#13;
+.pf-xp-d {&#13;
+    text-transform: uppercase;&#13;
+}</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>x_drtes_dts_tale_0_profile_card</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>DTS My Profile</name>
+        <option_schema/>
+        <public>false</public>
+        <roles>x_drtes_dts_tale_0.user</roles>
+        <script><![CDATA[(function () {
+  /* DTS My Profile - the user's own talent profile (or, with ?sys_id=, a team member's for their manager / a DTS admin):
+     level and XP, skills with level and verification, and the XP history. Reads on the server with an explicit access check. */
+  var T = 'x_drtes_dts_tale_0_', S = 'x_drtes_dts_tale_0', me = gs.getUserID(), isAdmin = gs.hasRole(S + '.admin');
+  var LEVEL_XP = parseInt(gs.getProperty(S + '.portal.level_xp', '1000'), 10) || 1000;
+  function n(v) { return parseInt(v, 10) || 0; }
+  function f(g, name) { return g.isValidField(name) ? g.getValue(name) : ''; }
+  function dv(g, name) { return g.isValidField(name) ? g.getDisplayValue(name) : ''; }
+
+  var p = new GlideRecordSecure(T + 'prof'), want = String($sp.getParameter('sys_id') || '');
+  if (want) { if (!p.get(want)) p = null; }
+  else { p.addQuery('user', me); p.addQuery('active', true); p.query(); if (!p.next()) { p = new GlideRecordSecure(T + 'prof'); p.addQuery('user', me); p.query(); if (!p.next()) p = null; } }
+  data.found = !!p;
+  if (!p) return;
+  var own = String(p.user) == me;
+  if (!own && String(p.manager) != me && !isAdmin) { data.found = false; data.denied = true; return; }
+  data.own = own;
+
+  var xp = n(f(p, 'total_xp')), name = p.user.getDisplayValue() || '';
+  var parts = name.split(' ');
+  data.p = {
+    id: p.getUniqueValue(), name: name, number: f(p, 'number'),
+    initials: ((parts[0] || '').charAt(0) + (parts.length > 1 ? parts[parts.length - 1].charAt(0) : '')).toUpperCase(),
+    type: dv(p, 'talent_type'), track: p.isValidField('primary_track') && !p.primary_track.nil() ? p.primary_track.getDisplayValue() : 'No track yet',
+    status: dv(p, 'status'), statusKey: f(p, 'status'), manager: p.isValidField('manager') ? p.manager.getDisplayValue() : '',
+    xp: xp, level: n(f(p, 'current_level')) || Math.floor(xp / LEVEL_XP) + 1, into: xp % LEVEL_XP, levelXp: LEVEL_XP,
+    pct: Math.round((xp % LEVEL_XP) * 100 / LEVEL_XP), csa: f(p, 'csa_eligible') == '1'
+  };
+
+  data.skills = [];
+  var s = new GlideRecordSecure(T + 'pskill'); s.addQuery('profile', p.getUniqueValue()); s.query();
+  while (s.next()) {
+    var lvl = n(f(s, 'proficiency_level'));
+    data.skills.push({ name: s.skill.getDisplayValue() || (s.skill.name + ''),
+      level: lvl, levelLabel: dv(s, 'proficiency_level'), verified: f(s, 'verified') == '1',
+      via: s.isValidField('source_assignment') && !s.source_assignment.nil() ? s.source_assignment.challenge.code + '' : '',
+      when: (dv(s, 'verified_on') || s.getDisplayValue('sys_updated_on')).split(' ')[0] });
+  }
+  data.skills.sort(function (a, b) { return (b.verified - a.verified) || (b.level - a.level) || (a.name < b.name ? -1 : 1); });
+  data.verified = data.skills.filter(function (k) { return k.verified; }).length;
+
+  data.xp = [];
+  var x = new GlideRecordSecure(T + 'xp'); x.addQuery('profile', p.getUniqueValue()); x.orderByDesc('sys_created_on'); x.setLimit(100); x.query();
+  var gained = 0;
+  while (x.next()) {
+    var d = n(f(x, 'xp_delta')); if (d > 0) gained += d;
+    var why = f(x, 'reason') || f(x, 'description') || f(x, 'comments') || f(x, 'short_description');
+    data.xp.push({ delta: d, source: dv(x, 'source_type') || 'XP', sourceKey: f(x, 'source_type'),
+      quest: x.isValidField('source_assignment') && !x.source_assignment.nil() ? (x.source_assignment.challenge.code + ' ' + x.source_assignment.challenge.title) : '',
+      asgn: x.isValidField('source_assignment') && !x.source_assignment.nil() ? x.source_assignment.number + '' : '',
+      why: why || '', when: x.getDisplayValue('sys_created_on').split(' ')[0] });
+  }
+  data.gained = gained;
+})();
+]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>udayavpsb@druthion.com</sys_created_by>
+        <sys_created_on>2026-11-04 06:38:04</sys_created_on>
+        <sys_id>e0f95a9aeb949710021bf0840bd0cd20</sys_id>
+        <sys_mod_count>5</sys_mod_count>
+        <sys_name>DTS My Profile</sys_name>
+        <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
+        <sys_update_name>sp_widget_e0f95a9aeb949710021bf0840bd0cd20</sys_update_name>
+        <sys_updated_by>udayavpsb@druthion.com</sys_updated_by>
+        <sys_updated_on>2026-11-27 08:18:03</sys_updated_on>
+        <template><![CDATA[<div class="pf">
+  <div class="pf-empty" ng-if="!data.found">
+    <h2>{{data.denied ? 'Not Your Profile' : 'No Talent Profile Yet'}}</h2>
+    <p>{{data.denied ? 'You Can Only Open Your Own Profile or the Profiles of People You Manage.' : 'Ask Your Manager or a DTS Admin to Create Your Talent Profile.'}}</p>
+  </div>
+
+  <div ng-if="data.found">
+    <section class="pf-hero">
+      <div class="pf-avatar">
+        <span>{{data.p.initials}}</span>
+        <b>LV {{data.p.level}}</b>
+      </div>
+
+      <div class="pf-who">
+        <div class="pf-kicker">{{data.own ? 'My Talent Profile' : 'Talent Profile'}}</div>
+        <h1>{{data.p.name}}</h1>
+
+        <div class="pf-sub">
+          {{data.p.type}}
+          <span ng-if="data.p.type"> &middot; </span>
+          {{data.p.track}}
+          <span ng-if="data.p.manager"> &middot; Manager {{data.p.manager}}</span>
+        </div>
+
+        <div class="pf-bar">
+          <div ng-style="{width: data.p.pct + '%'}"></div>
+        </div>
+
+        <div class="pf-bar-t">
+          <b>{{data.p.into}}</b> / {{data.p.levelXp}} XP To Level {{data.p.level + 1}}
+        </div>
+      </div>
+
+      <div class="pf-status" ng-class="data.p.statusKey">
+        {{data.p.status}}
+      </div>
+    </section>
+
+    <section class="pf-stats">
+      <div class="pf-stat c1">
+        <div class="v">{{data.p.xp}}</div>
+        <div class="k">TOTAL XP</div>
+      </div>
+
+      <div class="pf-stat c2">
+        <div class="v">{{data.p.level}}</div>
+        <div class="k">LEVEL</div>
+      </div>
+
+      <div class="pf-stat c3">
+        <div class="v">{{data.verified}}<small>/{{data.skills.length}}</small></div>
+        <div class="k">SKILLS VERIFIED</div>
+      </div>
+
+      <div class="pf-stat c4">
+        <div class="v">
+          <span ng-if="data.p.csa">&#10003; Yes</span>
+          <span ng-if="!data.p.csa">Not Yet</span>
+        </div>
+        <div class="k">CSA ELIGIBLE</div>
+      </div>
+    </section>
+
+    <section class="pf-card">
+      <div class="pf-tabs" role="tablist">
+        <button type="button"
+                ng-class="{on: c.tab == 'skills'}"
+                ng-click="c.tab = 'skills'"
+                role="tab">
+          Skills <span>{{data.skills.length}}</span>
+        </button>
+
+        <button type="button"
+                ng-class="{on: c.tab == 'xp'}"
+                ng-click="c.tab = 'xp'"
+                role="tab">
+          XP History <span>{{data.xp.length}}</span>
+        </button>
+      </div>
+
+      <div ng-if="c.tab == 'skills'">
+        <div class="pf-none" ng-if="!data.skills.length">
+          No Skills Yet. Clear A Quest To Unlock Verified Skills.
+        </div>
+
+        <div class="pf-skill" ng-repeat="k in data.skills">
+          <div class="pf-skill-top">
+            <span class="pf-skill-n">{{k.name}}</span>
+
+            <span class="pf-ver" ng-class="{on: k.verified}">
+              <span ng-if="k.verified">&#10003; Verified</span>
+              <span ng-if="!k.verified">Not Verified</span>
+            </span>
+          </div>
+
+          <div class="pf-dots" title="{{k.levelLabel}}">
+            <i ng-repeat="d in [1,2,3,4,5]" ng-class="{on: d <= k.level}"></i>
+            <em>{{k.levelLabel}}</em>
+          </div>
+
+          <div class="pf-skill-s" ng-if="k.via || k.when">
+            <span ng-if="k.via">Via {{k.via}} &middot; </span>
+            {{k.when}}
+          </div>
+        </div>
+      </div>
+
+      <div ng-if="c.tab == 'xp'">
+        <div class="pf-none" ng-if="!data.xp.length">
+          No XP Yet.
+        </div>
+
+        <div class="pf-xp-sum" ng-if="data.xp.length">
+          {{data.gained}} XP Earned &middot; {{data.xp.length}} Entries
+        </div>
+
+        <div class="pf-xp" ng-repeat="x in data.xp">
+          <span class="pf-xp-d" ng-class="{neg: x.delta < 0}">
+            {{x.delta > 0 ? '+' : ''}}{{x.delta}}
+          </span>
+
+          <div class="pf-xp-b">
+            <div class="pf-xp-t">
+              {{x.source}}
+              <span ng-if="x.quest"> &middot; {{x.quest}}</span>
+            </div>
+
+            <div class="pf-xp-s">
+              <span ng-if="x.asgn">{{x.asgn}} &middot; </span>
+              {{x.when}}
+              <span ng-if="x.why"> &middot; {{x.why}}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>]]></template>
+    </sp_widget>
+</record_update>

@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function () {
+  /* DTS Quest Detail - request / cancel a quest; everything else comes from the server script. */
+  var c = this;
+  c.busy = false; c.reason = '';
+  function go(req) { c.busy = true; req.sys_id = c.data.q.id; c.server.get(req).then(function (r) { c.data = r.data; c.busy = false; c.reason = ''; }); }
+  c.requestQuest = function () { go({ action: 'request', reason: c.reason }); };
+  c.cancelRequest = function () { if (c.data.request) go({ action: 'cancelRequest', request: c.data.request.id }); };
+};
+]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.qd { --bg:#0a1628; --card:#0f1f3a; --card2:#142849; --line:#1e3a5f; --ink:#e6efff; --quiet:#9db1d1; --cyan:#29b6f6; --green:#4ade80; --amber:#fbbf24; --red:#ff6b6b; --mag:#81d4fa;
+  max-width:1200px; margin:0 auto; padding:24px 24px 48px; color:var(--ink); font-family:'Rajdhani','Segoe UI',Arial,sans-serif; }
+.qd a { text-decoration:none; }
+.qd-back { display:inline-block; color:var(--quiet); font-size:15px; font-weight:600; margin-bottom:16px; }
+.qd-back:hover { color:var(--cyan); }
+.qd-empty { text-align:center; padding:64px 24px; border:1px dashed var(--line); border-radius:2px; color:var(--quiet); }
+.qd-empty h2 { color:var(--ink); font-size:26px; }
+.qd-hero { display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap; padding:28px; border-radius:2px; border:1px solid var(--line);
+  background:radial-gradient(circle at 85% 20%, rgba(41,182,246,.14), transparent 45%), linear-gradient(180deg, var(--card2), var(--card)); }
+.qd-hero-main { flex:1; min-width:280px; }
+.qd-meta { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+.qd-code { font-family:Consolas,monospace; font-size:14px; color:var(--quiet); background:var(--bg); border:1px solid var(--line); border-radius:2px; padding:3px 9px; }
+.qd-diff, .qd-tag { font-size:14px; font-weight:600; padding:4px 11px; border-radius:2px; border:1px solid var(--line); color:var(--quiet); text-transform:none; }
+.qd-diff.easy { color:var(--green); border-color:rgba(74,222,128,.4); } .qd-diff.medium { color:var(--amber); border-color:rgba(251,191,36,.4); } .qd-diff.hard { color:var(--red); border-color:rgba(248,113,113,.4); }
+.qd-tag.demo { color:var(--mag); border-color:rgba(129,212,250,.4); text-transform:none; }
+.qd-hero h1 { font-size:36px; font-weight:700; line-height:1.15; margin:14px 0 8px; color:var(--ink); }
+.qd-by { color:var(--quiet); font-size:15px; margin:0; }
+.qd-reward { min-width:190px; text-align:center; padding:18px 20px; border-radius:2px; border:1px solid rgba(41,182,246,.35); background:rgba(41,182,246,.06); align-self:center; }
+.qd-xp { font-size:48px; font-weight:700; color:var(--cyan); line-height:1; }
+.qd-xp-l { font-size:13px; letter-spacing:2px; color:var(--quiet); font-weight:700; margin-top:4px; }
+.qd-pass { margin-top:12px; font-size:15px; color:var(--ink); }
+.qd-bonus { font-size:14px; color:var(--mag); margin-top:4px; }
+.qd-status { display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; margin:20px 0; padding:18px 22px; border-radius:2px;
+  border:1px solid var(--line); border-left:4px solid var(--cyan); background:var(--card); }
+.qd-status.st-active { border-left-color:var(--amber); } .qd-status.st-review { border-left-color:var(--mag); } .qd-status.st-done { border-left-color:var(--green); } .qd-status.st-closed { border-left-color:var(--quiet); }
+.qd-status-k { font-size:13px; letter-spacing:2px; font-weight:700; color:var(--quiet); }
+.qd-status-v { font-size:20px; font-weight:700; color:var(--ink); margin-top:2px; }
+.qd-status-s { font-size:15px; color:var(--quiet); }
+.qd-btn { display:inline-block; padding:12px 22px; border-radius:2px; background:var(--cyan); color:#0a1628 !important; font-size:16px; font-weight:700; letter-spacing:.5px; }
+.qd-btn:hover { filter:brightness(1.1); }
+.qd-cols { display:grid; grid-template-columns:minmax(0, 2fr) minmax(280px, 1fr); gap:20px; }
+.qd-main, .qd-side { display:flex; flex-direction:column; gap:20px; }
+.qd-card { background:var(--card); border:1px solid var(--line); border-radius:2px; padding:22px; }
+.qd-card h2 { font-size:15px; letter-spacing:1.5px; text-transform:uppercase; color:var(--cyan); font-weight:700; margin:0 0 14px; }
+.qd-text { font-size:17px; line-height:1.6; color:var(--ink); white-space:pre-line; margin:0; }
+.qd-crit, .qd-steps { margin:0; padding-left:22px; font-size:17px; line-height:1.6; color:var(--ink); }
+.qd-crit li, .qd-steps li { margin-bottom:8px; padding-left:4px; }
+.qd-crit li::marker { color:var(--cyan); font-weight:700; } .qd-steps li::marker { color:var(--mag); font-weight:700; }
+.qd-steps b { color:var(--ink); }
+.qd-skills { list-style:none; margin:0; padding:0; }
+.qd-skills li { display:flex; justify-content:space-between; gap:12px; align-items:center; padding:10px 0; border-bottom:1px solid var(--line); font-size:16px; }
+.qd-skills li:last-child { border-bottom:0; }
+.qd-skills em { font-style:normal; font-size:13px; color:var(--amber); border:1px solid rgba(251,191,36,.35); border-radius:2px; padding:2px 9px; white-space:nowrap; }
+.qd-none { color:var(--quiet); font-size:15px; margin:0; }
+.qd-rules { display:grid; grid-template-columns:auto 1fr; gap:10px 16px; margin:0; font-size:16px; }
+.qd-rules dt { color:var(--quiet); font-weight:600; } .qd-rules dd { margin:0; color:var(--ink); text-align:right; }
+.qd-rules a { color:var(--cyan); }
+@media (max-width: 860px) { .qd-cols { grid-template-columns:1fr; } .qd-hero h1 { font-size:28px; } .qd-reward { width:100%; } }
+.qd-req { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+.qd-reason { height:44px; min-width:260px; background:#0a1628; border:1px solid #1e3a5f; border-radius:2px; color:#e6efff; font-size:15px; padding:0 12px; }
+.qd-reason:focus { outline:none; border-color:#29b6f6; }
+.qd-btn { border:0; cursor:pointer; } .qd-btn.ghost { background:transparent; color:#9db1d1 !important; border:1px solid #1e3a5f; }
+.qd-btn[disabled] { opacity:.6; cursor:wait; }
+.qd-msg { margin:16px 0 0; padding:12px 16px; border-radius:2px; font-size:16px; }
+.qd-msg.success { background:rgba(74,222,128,.1); border:1px solid rgba(74,222,128,.4); color:#4ade80; }
+.qd-msg.error { background:rgba(248,113,113,.1); border:1px solid rgba(248,113,113,.4); color:#ff6b6b; }
+</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>x_drtes_dts_tale_0_quest_detail</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>DTS Quest Detail</name>
+        <option_schema/>
+        <public>false</public>
+        <roles>x_drtes_dts_tale_0.user</roles>
+        <script><![CDATA[(function () {
+  /* DTS Quest Detail - one challenge (GlideRecordSecure), its skills and tracks, and the user's own assignment for it. */
+  var T = 'x_drtes_dts_tale_0_';
+  function n(v) { return parseInt(v, 10) || 0; }
+  function text(v) { return String(v || '').replace(/<br\s*\/?>/gi, '\n').replace(/<\/(p|li|div)>/gi, '\n').replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').trim(); }
+  function f(g, name) { return g.isValidField(name) ? g.getValue(name) : ''; }
+  var id = String($sp.getParameter('sys_id') || (input && input.sys_id) || '');
+  data.q = null;
+  var c = new GlideRecordSecure(T + 'challenge');
+  if (!id || !c.get(id)) return;
+
+  var crit = text(f(c, 'acceptance_criteria'));
+  data.q = {
+    id: c.getUniqueValue(),
+    code: f(c, 'code'),
+    title: f(c, 'title') || f(c, 'short_description') || f(c, 'code') || 'Untitled challenge',
+    description: text(f(c, 'description')),
+    criteria: crit ? crit.split(/\n+/).map(function (s) { return s.replace(/^\s*([-*•]|\d+[.)])\s*/, '').trim(); }).filter(function (s) { return s; }) : [],
+    xp: n(f(c, 'base_xp')),
+    pass: n(f(c, 'pass_score')),
+    difficulty: String(f(c, 'difficulty')).toLowerCase(),
+    difficultyLabel: c.isValidField('difficulty') ? c.getDisplayValue('difficulty') : '',
+    category: c.isValidField('category') ? c.getDisplayValue('category') : '',
+    demo: f(c, 'demo_required') == '1',
+    version: f(c, 'version'),
+    author: c.isValidField('author') && !c.author.nil() ? c.getDisplayValue('author') : c.getDisplayValue('sys_created_by'),
+    maxAttempts: n(f(c, 'max_attempts')),
+    timeLimit: n(f(c, 'time_limit_days')),
+    published: f(c, 'state') == 'published' && f(c, 'active') != '0'
+  };
+  if (c.isValidField('prerequisite') && !c.prerequisite.nil()) data.q.prereq = { id: c.getValue('prerequisite'), label: c.prerequisite.code + ' ' + c.prerequisite.title };
+
+  data.skills = [];
+  var s = new GlideRecordSecure(T + 'chskill'); s.addQuery('challenge', id); s.query();
+  while (s.next()) data.skills.push({ name: s.skill.getDisplayValue() || (s.skill.name + ''), level: s.getDisplayValue('proficiency_level') });
+
+  data.tracks = [];
+  var t = new GlideRecordSecure(T + 'chall_trk'); t.addQuery('challenge', id); t.query();
+  while (t.next()) data.tracks.push({ name: t.track.getDisplayValue(), level: t.getDisplayValue('level') });
+
+  // my assignment for this challenge
+  data.mine = null; data.request = null; data.canRequest = false; data.reqMsg = ''; data.reqMsgType = '';
+  var p = new GlideRecordSecure(T + 'prof'); p.addQuery('user', gs.getUserID()); p.query();
+  var hasProfile = p.next();
+  if (hasProfile) {
+    // DTS-QREQ: request / cancel a quest (the manager approves on My Team)
+    if (input && input.action == 'request') {
+      var open = new GlideRecordSecure(T + 'qreq'); open.addQuery('challenge', id); open.addQuery('profile', p.getUniqueValue()); open.addQuery('state', 'pending'); open.query();
+      var oa = new GlideRecordSecure(T + 'asgn'); oa.addQuery('challenge', id); oa.addQuery('participant_profile', p.getUniqueValue()); oa.addQuery('state', 'NOT IN', '60,70'); oa.query();
+      if (open.hasNext()) { data.reqMsg = 'You already requested this quest.'; data.reqMsgType = 'error'; }
+      else if (oa.hasNext()) { data.reqMsg = 'You already have this quest.'; data.reqMsgType = 'error'; }
+      else if (f(c, 'state') != 'published') { data.reqMsg = 'Only published quests can be requested.'; data.reqMsgType = 'error'; }
+      else if (p.getValue('active') == '0') { data.reqMsg = 'Your talent profile is not active - ask a DTS admin.'; data.reqMsgType = 'error'; }
+      else {
+        var r = new GlideRecordSecure(T + 'qreq'); r.initialize();
+        r.setValue('challenge', id); r.setValue('profile', p.getUniqueValue()); r.setValue('requested_by', gs.getUserID());
+        if (!p.manager.nil()) r.setValue('approver', p.getValue('manager'));
+        r.setValue('reason', String(input.reason || '').substring(0, 1000)); r.setValue('state', 'pending');
+        if (r.insert()) {
+          gs.eventQueue('x_drtes_dts_tale_0.qreq.requested', r, r.getValue('approver'), '');
+          data.reqMsg = 'Request sent to ' + (p.manager.nil() ? 'the DTS admins' : p.manager.getDisplayValue()) + '. You will be notified when it is decided.'; data.reqMsgType = 'success';
+        } else { data.reqMsg = 'The request could not be saved.'; data.reqMsgType = 'error'; }
+      }
+    } else if (input && input.action == 'cancelRequest' && input.request) {
+      var cr = new GlideRecordSecure(T + 'qreq');
+      if (cr.get(input.request) && cr.getValue('profile') == p.getUniqueValue() && cr.getValue('state') == 'pending') { cr.setValue('state', 'cancelled'); cr.update(); data.reqMsg = 'Request cancelled.'; data.reqMsgType = 'success'; }
+    }
+    var lr = new GlideRecordSecure(T + 'qreq'); lr.addQuery('challenge', id); lr.addQuery('profile', p.getUniqueValue()); lr.addQuery('state', 'IN', 'pending,declined'); lr.orderByDesc('sys_created_on'); lr.setLimit(1); lr.query();
+    if (lr.next()) data.request = { id: lr.getUniqueValue(), state: lr.getValue('state'), when: lr.getDisplayValue('sys_created_on').split(' ')[0],
+      approver: lr.approver.nil() ? 'the DTS admins' : lr.approver.getDisplayValue(), notes: lr.getValue('decision_notes') || '', by: lr.decided_by.getDisplayValue() };
+    var a = new GlideRecordSecure(T + 'asgn'); a.addQuery('participant_profile', p.getUniqueValue()); a.addQuery('challenge', id); a.orderByDesc('sys_created_on'); a.query();
+    if (a.next()) {
+      var st = a.getValue('state');
+      data.mine = { id: a.getUniqueValue(), number: a.getValue('number'), stateLabel: a.getDisplayValue('state'),
+        status: st == '60' ? 'done' : (st == '70' ? 'closed' : (st == '30' || st == '40' ? 'review' : 'active')),
+        due: a.getDisplayValue('due_date').split(' ')[0], score: a.getValue('score') };
+    }
+    var openA = data.mine && data.mine.status != 'done' && data.mine.status != 'closed';
+    data.canRequest = !openA && data.q.published && !(data.request && data.request.state == 'pending');
+  }
+  data.hasProfile = hasProfile;
+})();
+]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>udayavpsb@druthion.com</sys_created_by>
+        <sys_created_on>2026-10-22 10:02:17</sys_created_on>
+        <sys_id>850c00daebc05750021bf0840bd0cdbc</sys_id>
+        <sys_mod_count>6</sys_mod_count>
+        <sys_name>DTS Quest Detail</sys_name>
+        <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
+        <sys_update_name>sp_widget_850c00daebc05750021bf0840bd0cdbc</sys_update_name>
+        <sys_updated_by>hemanthkumar@druthion.com</sys_updated_by>
+        <sys_updated_on>2026-12-01 17:20:31</sys_updated_on>
+        <template><![CDATA[<div class="qd">
+  <a class="qd-back" href="?id=x_drtes_dts_tale_0_challenges">&#8592; Quest Board</a>
+
+  <div class="qd-empty" ng-if="!data.q">
+    <h2>Quest not found</h2>
+    <p>This challenge does not exist or you do not have access to it.</p>
+  </div>
+
+  <div ng-if="data.q">
+    <!-- hero -->
+    <section class="qd-hero">
+      <div class="qd-hero-main">
+        <div class="qd-meta">
+          <span class="qd-code">{{data.q.code}}</span>
+          <span class="qd-diff" ng-class="data.q.difficulty" ng-if="data.q.difficultyLabel">{{data.q.difficultyLabel}}</span>
+          <span class="qd-tag" ng-if="data.q.category">{{data.q.category}}</span>
+          <span class="qd-tag demo" ng-if="data.q.demo">&#9655; Demo required</span>
+          <span class="qd-tag" ng-if="data.q.version">v{{data.q.version}}</span>
+        </div>
+        <h1>{{data.q.title}}</h1>
+        <p class="qd-by">Created by {{data.q.author}}</p>
+      </div>
+      <div class="qd-reward">
+        <div class="qd-xp">+{{data.q.xp}}</div>
+        <div class="qd-xp-l">XP REWARD</div>
+        <div class="qd-pass" ng-if="data.q.pass">Pass mark {{data.q.pass}}%</div>
+        <div class="qd-bonus" ng-if="data.q.demo">+15 XP demo bonus</div>
+      </div>
+    </section>
+
+    <div class="qd-msg" ng-if="data.reqMsg" ng-class="data.reqMsgType">{{data.reqMsg}}</div>
+    <!-- my status -->
+    <section class="qd-status" ng-class="'st-' + (data.mine ? data.mine.status : 'open')">
+      <div ng-if="data.mine">
+        <div class="qd-status-k">YOUR QUEST</div>
+        <div class="qd-status-v">{{data.mine.stateLabel}} <span ng-if="data.mine.status == 'done' && data.mine.score">&middot; score {{data.mine.score}}</span></div>
+        <div class="qd-status-s">{{data.mine.number}}<span ng-if="data.mine.due && data.mine.status != 'done'"> &middot; due {{data.mine.due}}</span></div>
+      </div>
+      <div ng-if="!data.mine && data.request.state == 'pending'">
+        <div class="qd-status-k">REQUEST SENT {{data.request.when}}</div>
+        <div class="qd-status-v">Waiting for {{data.request.approver}} to approve it.</div>
+      </div>
+      <div ng-if="!data.mine && data.request.state != 'pending'">
+        <div class="qd-status-k">NOT ASSIGNED YET</div>
+        <div class="qd-status-v" ng-if="data.hasProfile">Want this quest? Request it - your manager approves it.</div>
+        <div class="qd-status-v" ng-if="!data.hasProfile">You need a talent profile first - ask a DTS admin.</div>
+        <div class="qd-status-s" ng-if="data.request.state == 'declined'">Last request declined by {{data.request.by}}<span ng-if="data.request.notes">: &ldquo;{{data.request.notes}}&rdquo;</span></div>
+      </div>
+      <div class="qd-req" ng-if="!data.mine || data.canRequest">
+        <input ng-if="data.canRequest" class="qd-reason" type="text" ng-model="c.reason" placeholder="Why do you want it? (optional)">
+        <button type="button" class="qd-btn" ng-if="data.canRequest" ng-click="c.requestQuest()" ng-disabled="c.busy">&#9733; Request this quest</button>
+        <button type="button" class="qd-btn ghost" ng-if="data.request.state == 'pending'" ng-click="c.cancelRequest()" ng-disabled="c.busy">Cancel request</button>
+      </div>
+      <a class="qd-btn" ng-if="data.mine" ng-href="?id=x_drtes_dts_tale_0_assignment&sys_id={{data.mine.id}}">
+        <span ng-if="data.mine.status == 'active'">&#9654; Continue quest</span><span ng-if="data.mine.status != 'active'">Open my quest</span>
+      </a>
+    </section>
+
+    <div class="qd-cols">
+      <div class="qd-main">
+        <section class="qd-card" ng-if="data.q.description">
+          <h2>Mission briefing</h2>
+          <p class="qd-text">{{data.q.description}}</p>
+        </section>
+        <section class="qd-card" ng-if="data.q.criteria.length">
+          <h2>Acceptance criteria</h2>
+          <ol class="qd-crit"><li ng-repeat="x in data.q.criteria">{{x}}</li></ol>
+        </section>
+        <section class="qd-card">
+          <h2>How to complete it</h2>
+          <ol class="qd-steps">
+            <li><b>Start</b> the quest from your Quests page.</li>
+            <li><b>Do the work</b> and collect your evidence.</li>
+            <li><b>Submit</b> a summary with a link or attachment.</li>
+            <li ng-if="data.q.demo"><b>Give a demo</b> to your reviewer.</li>
+            <li><b>Get reviewed</b>: reach {{data.q.pass || 70}}% to clear it and earn {{data.q.xp}} XP.</li>
+          </ol>
+        </section>
+      </div>
+
+      <aside class="qd-side">
+        <section class="qd-card">
+          <h2>Skills you will prove</h2>
+          <ul class="qd-skills" ng-if="data.skills.length">
+            <li ng-repeat="s in data.skills"><span>{{s.name}}</span><em ng-if="s.level">{{s.level}}</em></li>
+          </ul>
+          <p class="qd-none" ng-if="!data.skills.length">No skills linked yet.</p>
+        </section>
+        <section class="qd-card" ng-if="data.tracks.length">
+          <h2>Part of track</h2>
+          <ul class="qd-skills"><li ng-repeat="t in data.tracks"><span>{{t.name}}</span><em ng-if="t.level">{{t.level}}</em></li></ul>
+        </section>
+        <section class="qd-card">
+          <h2>Rules</h2>
+          <dl class="qd-rules">
+            <dt>Pass mark</dt><dd>{{data.q.pass ? data.q.pass + '%' : '-'}}</dd>
+            <dt>Demo</dt><dd>{{data.q.demo ? 'Required' : 'Not required'}}</dd>
+            <dt ng-if="data.q.prereq">Prerequisite</dt><dd ng-if="data.q.prereq"><a ng-href="?id=x_drtes_dts_tale_0_challenge&sys_id={{data.q.prereq.id}}">{{data.q.prereq.label}}</a></dd>
+            <dt ng-if="data.q.maxAttempts">Max attempts</dt><dd ng-if="data.q.maxAttempts">{{data.q.maxAttempts}}</dd>
+            <dt ng-if="data.q.timeLimit">Time limit</dt><dd ng-if="data.q.timeLimit">{{data.q.timeLimit}} days</dd>
+          </dl>
+        </section>
+      </aside>
+    </div>
+  </div>
+</div>
+]]></template>
+    </sp_widget>
+</record_update>

@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_drtes_dts_tale_0.DtsNotificationFeed</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>DTS: the logged-in user's DTS notifications (queued or sent) for the portal Inbox and My Notifications page.</description>
+        <mobile_callable>false</mobile_callable>
+        <name>DtsNotificationFeed</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var DtsNotificationFeed = Class.create();
+DtsNotificationFeed.prototype = {
+    // DTS-FEED v2: the logged-in user's DTS notifications (queued or sent), read on the server.
+    // An email is shown to me when (a) its recipients contain my email address, or
+    // (b) the notification that produced it is addressed to me through one of its recipient fields
+    //     (participant, reviewer, manager...) - so it works for people without an email address and
+    //     never shows a reviewer's email to the participant.
+    initialize: function () { this.P = 'x_drtes_dts_tale_0_'; },
+
+    list: function (limit) {
+        limit = parseInt(limit, 10) || 50;
+        var me = gs.getUserID(), items = [];
+        var u = new GlideRecordSecure('sys_user'); (function (r, v) { if (!v) return false; r.addQuery('sys_id', v); r.setLimit(1); r.query(); return r.next(); })(u, me);
+        var email = String(u.getValue('email') || '').toLowerCase();
+        var ids = this._myRecordIds(me);
+        if (!email && !ids.length) return items;
+
+        var gr = new GlideRecordSecure('sys_email');
+        gr.addQuery('target_table', 'STARTSWITH', this.P);
+        gr.addQuery('type', 'IN', 'send-ready,sent');
+        var q = null;
+        if (email) q = gr.addQuery('recipients', 'CONTAINS', email);
+        if (ids.length) { if (q) q.addOrCondition('instance', 'IN', ids.join(',')); else gr.addQuery('instance', 'IN', ids.join(',')); }
+        gr.orderByDesc('sys_created_on');
+        gr.setLimit(limit * 4);
+        gr.query();
+        var cache = {};
+        while (gr.next() && items.length < limit) {
+            var rec = String(gr.getValue('recipients') || '').toLowerCase();
+            if (!(email && rec.indexOf(email) > -1) && !this._addressedToMe(gr, me, cache)) continue;
+            items.push(this._item(gr));
+        }
+        return items;
+    },
+
+    _item: function (gr) {
+        var t = gr.getValue('target_table') || '', i = gr.getValue('instance') || '';
+        var subject = gr.getValue('subject') || '';
+        var body = String(gr.getValue('body_text') || '').replace(/Ref:MSG\S+/g, '').replace(/\s+/g, ' ').trim();
+        var portal = '';
+        if (t == this.P + 'asgn') portal = '?id=x_drtes_dts_tale_0_assignment&sys_id=' + i;
+        else if (t == this.P + 'challenge') portal = '?id=x_drtes_dts_tale_0_challenge&sys_id=' + i;
+        else if (t == this.P + 'prof') portal = '?id=x_drtes_dts_tale_0_my_profile';
+        else if (t == this.P + 'qreq') { var qr = new GlideRecordSecure(this.P + 'qreq'); portal = (function (r, v) { if (!v) return false; r.addQuery('sys_id', v); r.setLimit(1); r.query(); return r.next(); })(qr, i) ? (String(qr.approver) == gs.getUserID() || gs.hasRole('x_drtes_dts_tale_0.admin') ? '?id=x_drtes_dts_tale_0_team' : '?id=x_drtes_dts_tale_0_challenge&sys_id=' + qr.getValue('challenge')) : ''; } // DTS-QREQ
+        var when = gr.getDisplayValue('sys_created_on');
+        return {
+            sys_id: gr.getUniqueValue(),
+            subject: subject,
+            body_text: body.length > 220 ? body.substring(0, 217) + '...' : body,
+            created: when, sent: when,
+            createdRaw: gr.getValue('sys_created_on'),
+            type: gr.getValue('type'),
+            status: gr.getValue('type') == 'sent' ? 'Sent' : 'Queued',
+            kind: this._kind(subject),
+            link: t + '.do?sys_id=' + i,
+            portalLink: portal
+        };
+    },
+
+    _kind: function (s) {
+        s = s.toLowerCase();
+        if (s.indexOf('approved') > -1) return 'approved';
+        if (s.indexOf('rejected') > -1) return 'rejected';
+        if (s.indexOf('change') > -1 || s.indexOf('revision') > -1) return 'changes';
+        if (s.indexOf('demo') > -1) return 'demo';
+        if (s.indexOf('escalat') > -1) return 'escalated';
+        if (s.indexOf('reminder') > -1) return 'reminder';
+        if (s.indexOf('submitted') > -1) return 'submitted';
+        if (s.indexOf('eligible') > -1 || s.indexOf('conversion') > -1) return 'milestone';
+        if (s.indexOf('assign') > -1) return 'assigned';
+        return 'info';
+    },
+
+    // is this email addressed to me through the recipient fields of the notification that produced it?
+    _addressedToMe: function (em, me, cache) {
+        var log = new GlideRecordSecure('sys_email_log');
+        if (!log.isValid()) return false;
+        log.addQuery('email', em.getUniqueValue()); log.setLimit(1); log.query();
+        if (!log.next() || log.notification.nil()) return false;
+        var nid = log.getValue('notification');
+        if (!cache[nid]) {
+            var n = new GlideRecordSecure('sysevent_email_action'); (function (r, v) { if (!v) return false; r.addQuery('sys_id', v); r.setLimit(1); r.query(); return r.next(); })(n, nid);
+            cache[nid] = String(n.getValue('recipient_fields') || '').split(',');
+        }
+        var rec = new GlideRecordSecure(em.getValue('target_table'));
+        if (!(function (r, v) { if (!v) return false; r.addQuery('sys_id', v); r.setLimit(1); r.query(); return r.next(); })(rec, em.getValue('instance'))) return false;
+        var fields = cache[nid];
+        for (var i = 0; i < fields.length; i++) {
+            var f = fields[i].trim(); if (!f) continue;
+            var el = rec.getElement(f);
+            if (el && String(el) == me) return true;
+        }
+        return false;
+    },
+
+    _myRecordIds: function (me) {
+        var ids = [];
+        var a = new GlideRecordSecure(this.P + 'asgn');
+        var qa = a.addQuery('participant_profile.user', me);
+        qa.addOrCondition('reviewer', me);
+        if (a.isValidField('participant_manager')) qa.addOrCondition('participant_manager', me);
+        a.query(); while (a.next()) ids.push(a.getUniqueValue());
+        var p = new GlideRecordSecure(this.P + 'prof');
+        p.addQuery('user', me).addOrCondition('manager', me);
+        p.query(); while (p.next()) ids.push(p.getUniqueValue());
+        var qr = new GlideRecordSecure(this.P + 'qreq'); if (qr.isValid()) { var qq = qr.addQuery('approver', me); qq.addOrCondition('requested_by', me); qr.query(); while (qr.next()) ids.push(qr.getUniqueValue()); }
+        return ids;
+    },
+
+    type: 'DtsNotificationFeed'
+};
+]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>udayavpsb@druthion.com</sys_created_by>
+        <sys_created_on>2026-10-13 14:09:39</sys_created_on>
+        <sys_id>055e6a1bebb70310021bf0840bd0cdae</sys_id>
+        <sys_mod_count>8</sys_mod_count>
+        <sys_name>DtsNotificationFeed</sys_name>
+        <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
+        <sys_update_name>sys_script_include_055e6a1bebb70310021bf0840bd0cdae</sys_update_name>
+        <sys_updated_by>hemanthkumar@druthion.com</sys_updated_by>
+        <sys_updated_on>2026-12-01 17:14:58</sys_updated_on>
+    </sys_script_include>
+</record_update>

@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <active>true</active>
+        <api_name>x_drtes_dts_tale_0.DtsSelfSignup</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>DTS portal sign-up: creates the login (user + password + DTS user/participant roles).</description>
+        <mobile_callable>false</mobile_callable>
+        <name>DtsSelfSignup</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var DtsSelfSignup = Class.create();
+DtsSelfSignup.prototype = {
+    // DTS-SIGNUP: creates a ServiceNow login for the DTS portal sign-up page (global scope: only global code may
+    // create users, set passwords and grant roles). The talent profile itself is created by the DTS widget.
+    // Guards: on/off switch, allowed email domains, strong password, no duplicates, max sign-ups per hour,
+    // only the two DTS roles user + participant are ever granted.
+    initialize: function () { this.S = 'x_drtes_dts_tale_0'; },
+
+    register: function (f) {
+        f = f || {};
+        var S = this.S;
+        if (gs.getProperty(S + '.signup.enabled', 'false') != 'true') return this._no('Sign-up is switched off. Ask a DTS admin.');
+        if (f.website) return this._no('Sign-up refused.');                                   // honeypot for bots
+        var first = this._clean(f.first, 40), last = this._clean(f.last, 40);
+        first = this._cap(first); last = this._cap(last);
+        var email = String(f.email || '').trim().toLowerCase();
+        var pw = String(f.password || ''), pw2 = String(f.password2 || '');
+        if (!first || !last) return this._no('Enter your first and last name.');
+        if (!/^[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}$/.test(email) || email.length > 100) return this._no('Enter a valid email address.');
+        var domains = String(gs.getProperty(S + '.signup.allowed_domains', '')).toLowerCase().split(',').map(function (d) { return d.trim(); }).filter(function (d) { return d; });
+        var dom = email.split('@')[1];
+        if (domains.length && domains.indexOf(dom) < 0) return this._no('Sign-up is only open for ' + domains.map(function (d) { return '@' + d; }).join(', ') + ' email addresses.');
+        if (pw.length < 10 || !/[a-zA-Z]/.test(pw) || !/[0-9]/.test(pw)) return this._no('Password: at least 10 characters with letters and numbers.');
+        if (pw != pw2) return this._no('The two passwords are not the same.');
+        if (pw.toLowerCase().indexOf(email.split('@')[0]) > -1) return this._no('The password must not contain your email name.');
+        if (this._predictable(pw)) return this._no('Password: no easy sequences of 4 or more (like 1234, abcd, qwerty, aaaa).');
+
+        var dup = new GlideRecordSecure('sys_user'); var dq = dup.addQuery('email', email); dq.addOrCondition('user_name', email); dup.setLimit(1); dup.query();
+        if (dup.hasNext()) return this._no('An account with this email already exists - log in instead, or use "Forgot password".');
+
+        var max = parseInt(gs.getProperty(S + '.signup.max_per_hour', '10'), 10) || 10;
+        var rate = new GlideAggregate('sys_user'); rate.addQuery('sys_created_by', 'guest'); rate.addQuery('sys_created_on', '>=', gs.hoursAgoStart(1)); rate.addAggregate('COUNT'); rate.query();
+        if (rate.next() && parseInt(rate.getAggregate('COUNT'), 10) >= max) return this._no('Too many sign-ups right now - try again in an hour.');
+
+        var u = new GlideRecordSecure('sys_user'); u.initialize();
+        u.setValue('first_name', first); u.setValue('last_name', last); u.setValue('email', email); u.setValue('user_name', email);
+        u.setValue('active', true); u.setValue('locked_out', false); u.setValue('password_needs_reset', false);
+        u.setDisplayValue('user_password', pw);
+        var uid = u.insert();
+        var why = this._errors();
+        if (!uid) return this._no('The account could not be created' + (why ? ': ' + why : '. Ask a DTS admin.'));
+        // the company password policy can refuse the password after the user is saved - then remove the half-made user
+        var chk = new GlideRecordSecure('sys_user');
+        if (!chk.get(uid) || chk.user_password.nil()) {
+            if (chk.isValidRecord()) chk.deleteRecord();
+            return this._no('Your password does not meet the password rules' + (why ? ': ' + why : '.') + ' Choose another one.');
+        }
+
+        var extra = String(gs.getProperty(S + '.signup.extra_roles', '')).split(',').map(function (x) { return x.trim(); })
+            .filter(function (x) { return x == 'snc_external' || x.indexOf(S + '.') == 0 && /\.(user|participant)$/.test(x); });  // never anything stronger
+        [S + '.user', S + '.participant'].concat(extra).forEach(function (rn) {
+            var r = new GlideRecordSecure('sys_user_role'); if (!r.get('name', rn)) return;
+            var h = new GlideRecordSecure('sys_user_has_role'); h.initialize(); h.setValue('user', uid); h.setValue('role', r.getUniqueValue()); h.insert();
+        });
+
+        var mgr = '', me = String(f.manager_email || '').trim().toLowerCase();
+        if (me) { var m = new GlideRecordSecure('sys_user'); m.addQuery('email', me); m.addQuery('active', true); m.setLimit(1); m.query(); if (m.next()) mgr = m.getUniqueValue(); }
+        gs.info('DTS sign-up: created user ' + email + ' (' + uid + ')');
+        gs.flushMessages();   // hide the platform's "Adding role ..." / "Primary email device ..." banners from the visitor
+        return { ok: true, userId: uid, userName: email, managerId: mgr, managerFound: !me || !!mgr };
+    },
+
+    _cap: function (v) { return v ? v.charAt(0).toUpperCase() + v.substring(1) : v; },
+    _clean: function (v, max) { return String(v || '').replace(/[<>"]/g, '').trim().substring(0, max); },
+    _no: function (msg) { gs.flushMessages(); return { ok: false, msg: msg }; },
+    _errors: function () {
+        var l = gs.getErrorMessages(), a = [];
+        if (l) for (var i = 0; i < l.size(); i++) a.push(String(l.get(i)));
+        return a.join(' ');
+    },
+    // 4+ characters in a row that are easy to guess: 1234 / 4321 / abcd / dcba / qwer / asdf / !@#$ / aaaa
+    _predictable: function (pw) {
+        var s = String(pw).toLowerCase();
+        var rows = ['0123456789', 'abcdefghijklmnopqrstuvwxyz', 'qwertyuiop', 'asdfghjkl', 'zxcvbnm', '1234567890', '!@#$%^&*()'];
+        for (var i = 0; i + 4 <= s.length; i++) {
+            var p = s.substring(i, i + 4), rp = p.split('').reverse().join('');
+            if (/^(.)\1{3}$/.test(p)) return true;
+            for (var r = 0; r < rows.length; r++) if (rows[r].indexOf(p) > -1 || rows[r].indexOf(rp) > -1) return true;
+        }
+        return false;
+    },
+
+    type: 'DtsSelfSignup'
+};
+]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>hemanthkumar@druthion.com</sys_created_by>
+        <sys_created_on>2026-12-01 17:38:45</sys_created_on>
+        <sys_id>f8f3330f47b45710c54ce48b416d437c</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>DtsSelfSignup</sys_name>
+        <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
+        <sys_update_name>sys_script_include_f8f3330f47b45710c54ce48b416d437c</sys_update_name>
+        <sys_updated_by>hemanthkumar@druthion.com</sys_updated_by>
+        <sys_updated_on>2026-12-01 17:42:14</sys_updated_on>
+    </sys_script_include>
+</record_update>

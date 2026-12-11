@@ -3,27 +3,700 @@
         <category>custom</category>
         <client_script><![CDATA[api.controller = function() {
     var c = this;
-    c.submitting = false;
-    c.form = { summary: '', url: '', notes: '', score: '' };
 
+    c.submitting = false;
+
+    c.form = {
+        summary: '',
+        url: '',
+        notes: '',
+        score: ''
+    };
+
+    // Validate the Evidence URL.
+    // Accept only HTTP/HTTPS URLs with a valid dotted hostname.
+    c.isValidEvidenceUrl = function(url) {
+        if (typeof url !== 'string' || !url.trim()) {
+            return false;
+        }
+
+        url = url.trim();
+
+        // Reject spaces, line breaks, and other whitespace.
+        if (/\s/.test(url)) {
+            return false;
+        }
+
+        // Require an HTTP or HTTPS URL.
+        if (!/^https?:\/\//i.test(url)) {
+            return false;
+        }
+
+        try {
+            var parsed = new URL(url);
+
+            if (parsed.protocol !== 'http:' &&
+                parsed.protocol !== 'https:') {
+                return false;
+            }
+
+            // Require a hostname with at least one dot.
+            var hostname = parsed.hostname;
+
+            if (!hostname ||
+                hostname.indexOf('.') === -1 ||
+                hostname.charAt(0) === '.' ||
+                hostname.charAt(hostname.length - 1) === '.') {
+                return false;
+            }
+
+            return true;
+
+        } catch (e) {
+            return false;
+        }
+    };
+
+    // Perform assignment actions.
     c.doAction = function(action) {
+
+        // Prevent duplicate requests.
+        if (c.submitting) {
+            return;
+        }
+
+        // Validate URL before submitting.
+        if (action === 'submit') {
+
+            if (!c.isValidEvidenceUrl(c.form.url)) {
+                alert(
+                    'Please enter a valid Evidence URL beginning with ' +
+                    'http:// or https://. Comments and plain text are not allowed.'
+                );
+
+                return;
+            }
+        }
+
+        // Ensure the assignment is available.
+        if (!c.data.assignment ||
+            !c.data.assignment.sys_id) {
+
+            alert('Assignment information is missing. Please refresh the page.');
+            return;
+        }
+
         c.submitting = true;
+
+        // Prepare the action request.
         c.data.action = action;
-        c.data.summary = c.form.summary;
-        c.data.url = c.form.url;
-        c.data.notes = c.form.notes;
+        c.data.summary = c.form.summary || '';
+        c.data.url = c.form.url ? c.form.url.trim() : '';
+        c.data.notes = c.form.notes || '';
         c.data.score = c.form.score;
         c.data.sys_id = c.data.assignment.sys_id;
-        c.server.update().then(function() {
-            c.submitting = false;
-            c.data.action = null;
-        });
+
+        // Send the request to the Server Script.
+        c.server.update().then(
+            function(response) {
+                c.submitting = false;
+                c.data.action = null;
+            },
+            function(error) {
+                c.submitting = false;
+                c.data.action = null;
+
+                alert(
+                    'An error occurred while processing your request. ' +
+                    'Please try again.'
+                );
+            }
+        );
     };
-};
-]]></client_script>
+};]]></client_script>
         <controller_as>c</controller_as>
-        <css>.dts-assignment-detail .dl-horizontal dt { width: 140px; }
-.dts-assignment-detail .dl-horizontal dd { margin-left: 160px; }
+        <css>/* =========================================&#13;
+   PREMIUM GLASS UI - DTS ASSIGNMENT DETAILS&#13;
+   ========================================= */&#13;
+&#13;
+.dts-assignment-detail {&#13;
+    color: #eaf2ff;&#13;
+}&#13;
+&#13;
+/* =========================================&#13;
+   ASSIGNMENT OVERVIEW HEADING&#13;
+   ========================================= */&#13;
+&#13;
+.dts-assignment-detail .dts-assignment-header {&#13;
+    display: flex;&#13;
+    align-items: center;&#13;
+    gap: 15px;&#13;
+    margin: 20px 0 26px;&#13;
+}&#13;
+&#13;
+/* Assignment Icon */&#13;
+.dts-assignment-detail .dts-assignment-title-icon {&#13;
+    width: 58px;&#13;
+    height: 58px;&#13;
+    min-width: 58px;&#13;
+    display: flex;&#13;
+    align-items: center;&#13;
+    justify-content: center;&#13;
+    border-radius: 2px;&#13;
+    background: linear-gradient(135deg, #06b6d4, #6366f1);&#13;
+    color: #ffffff;&#13;
+    font-size: 25px;&#13;
+    box-shadow: 0 5px 20px rgba(6, 182, 212, 0.25);&#13;
+}&#13;
+&#13;
+/* ASSIGNMENT OVERVIEW - LARGER */&#13;
+.dts-assignment-detail .dts-assignment-eyebrow {&#13;
+    display: block;&#13;
+    color: #29b6f6 !important;&#13;
+    font-size: 22px !important;&#13;
+    font-weight: 900 !important;&#13;
+    letter-spacing: 2px !important;&#13;
+    line-height: 1.5 !important;&#13;
+    margin-bottom: 8px !important;&#13;
+}&#13;
+&#13;
+/* Assignment Number - Smaller Than Overview */&#13;
+.dts-assignment-detail .dts-assignment-title-content h3 {&#13;
+    color: #f8fafc !important;&#13;
+    margin: 0 !important;&#13;
+    font-size: 18px !important;&#13;
+    font-weight: 700 !important;&#13;
+    line-height: 1.5 !important;&#13;
+    overflow-wrap: anywhere;&#13;
+}&#13;
+&#13;
+/* Cyan Separator */&#13;
+.dts-assignment-detail .dts-title-separator {&#13;
+    color: #29b6f6 !important;&#13;
+    font-size: 18px !important;&#13;
+}&#13;
+&#13;
+/* =========================================&#13;
+   MAIN DETAILS AND ACTIONS CARDS&#13;
+   ========================================= */&#13;
+&#13;
+.dts-assignment-detail .dts-details-card,&#13;
+.dts-assignment-detail .dts-actions-card {&#13;
+    position: relative;&#13;
+    background: linear-gradient(&#13;
+        145deg,&#13;
+        rgba(20, 32, 58, 0.98),&#13;
+        rgba(12, 19, 37, 0.98)&#13;
+    ) !important;&#13;
+    border: 1px solid rgba(125, 160, 210, 0.22) !important;&#13;
+    border-radius: 2px !important;&#13;
+    overflow: hidden;&#13;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);&#13;
+    transition: transform 0.25s ease,&#13;
+                border-color 0.25s ease,&#13;
+                box-shadow 0.25s ease;&#13;
+}&#13;
+&#13;
+.dts-assignment-detail .dts-details-card:hover,&#13;
+.dts-assignment-detail .dts-actions-card:hover {&#13;
+    border-color: rgba(41,182,246, 0.65) !important;&#13;
+    box-shadow:&#13;
+        0 16px 40px rgba(0, 0, 0, 0.32),&#13;
+        0 0 18px rgba(41,182,246, 0.06);&#13;
+}&#13;
+&#13;
+/* Gradient Accent at the Top */&#13;
+.dts-assignment-detail .dts-details-card::before,&#13;
+.dts-assignment-detail .dts-actions-card::before {&#13;
+    content: "";&#13;
+    display: block;&#13;
+    height: 3px;&#13;
+    background: linear-gradient(&#13;
+        90deg,&#13;
+        #06b6d4,&#13;
+        #6366f1,&#13;
+        #a78bfa&#13;
+    );&#13;
+}&#13;
+&#13;
+/* =========================================&#13;
+   CARD HEADERS&#13;
+   ========================================= */&#13;
+&#13;
+.dts-assignment-detail .dts-details-heading {&#13;
+    display: flex;&#13;
+    align-items: center;&#13;
+    justify-content: space-between;&#13;
+    gap: 10px;&#13;
+    background: rgba(255, 255, 255, 0.025) !important;&#13;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.15) !important;&#13;
+    padding: 20px 22px !important;&#13;
+}&#13;
+&#13;
+.dts-assignment-detail .dts-details-heading .panel-title {&#13;
+    color: #f1f5f9 !important;&#13;
+    font-size: 16px;&#13;
+    font-weight: 700;&#13;
+}&#13;
+&#13;
+.dts-assignment-detail .dts-details-heading .panel-title i {&#13;
+    color: #29b6f6 !important;&#13;
+    margin-right: 10px;&#13;
+    font-size: 18px;&#13;
+}&#13;
+&#13;
+/* Overview Badge */&#13;
+.dts-assignment-detail .dts-section-badge {&#13;
+    color: #67e8f9;&#13;
+    background: rgba(6, 182, 212, 0.12);&#13;
+    border: 1px solid rgba(41,182,246, 0.25);&#13;
+    border-radius: 2px;&#13;
+    padding: 6px 11px;&#13;
+    font-size: 9px;&#13;
+    font-weight: 800;&#13;
+    letter-spacing: 1.2px;&#13;
+    white-space: nowrap;&#13;
+}&#13;
+&#13;
+/* Card Body */&#13;
+.dts-assignment-detail .dts-details-body {&#13;
+    background: transparent !important;&#13;
+    padding: 24px !important;&#13;
+    color: #eaf2ff !important;&#13;
+}&#13;
+&#13;
+/* =========================================&#13;
+   INFORMATION GRID&#13;
+   ========================================= */&#13;
+&#13;
+.dts-assignment-detail .dts-information-grid {&#13;
+    display: grid;&#13;
+    grid-template-columns: repeat(2, minmax(0, 1fr));&#13;
+    gap: 13px;&#13;
+    margin-bottom: 24px;&#13;
+}&#13;
+&#13;
+.dts-assignment-detail .dts-information-item {&#13;
+    display: flex;&#13;
+    align-items: flex-start;&#13;
+    gap: 13px;&#13;
+    min-width: 0;&#13;
+    padding: 16px;&#13;
+    background: linear-gradient(&#13;
+        135deg,&#13;
+        rgba(255, 255, 255, 0.045),&#13;
+        rgba(255, 255, 255, 0.015)&#13;
+    );&#13;
+    border: 1px solid rgba(148, 163, 184, 0.13);&#13;
+    border-radius: 2px;&#13;
+    transition: background 0.25s ease,&#13;
+                border-color 0.25s ease,&#13;
+                transform 0.25s ease;&#13;
+}&#13;
+&#13;
+.dts-assignment-detail .dts-information-item:hover {&#13;
+    background: rgba(41,182,246, 0.07);&#13;
+    border-color: rgba(41,182,246, 0.38);&#13;
+    transform: translateY(-2px);&#13;
+}&#13;
+&#13;
+/* Icon Tile */&#13;
+.dts-assignment-detail .dts-information-icon {&#13;
+    display: flex;&#13;
+    align-items: center;&#13;
+    justify-content: center;&#13;
+    flex-shrink: 0;&#13;
+    width: 39px;&#13;
+    height: 39px;&#13;
+    border-radius: 2px;&#13;
+    color: #67e8f9;&#13;
+    background: rgba(6, 182, 212, 0.12);&#13;
+    border: 1px solid rgba(41,182,246, 0.13);&#13;
+    font-size: 16px;&#13;
+}&#13;
+&#13;
+.dts-assignment-detail .dts-information-content {&#13;
+    flex: 1;&#13;
+    min-width: 0;&#13;
+}&#13;
+&#13;
+/* =========================================&#13;
+   INFORMATION LABELS&#13;
+   STATE, CHALLENGE, PARTICIPANT, REVIEWER,&#13;
+   SCORE AND DEMO STATUS&#13;
+   ========================================= */&#13;
+&#13;
+.dts-assignment-detail .dts-information-label {&#13;
+    display: block;&#13;
+    color: #67e8f9 !important;&#13;
+    font-size: 13px !important;&#13;
+    font-weight: 900 !important;&#13;
+    text-transform: uppercase;&#13;
+    letter-spacing: 1.4px !important;&#13;
+    line-height: 1.5;&#13;
+    margin-bottom: 10px !important;&#13;
+&#13;
+    /* Cyan Neon Glow */&#13;
+    text-shadow:&#13;
+        0 0 5px rgba(41,182,246, 0.65),&#13;
+        0 0 10px rgba(41,182,246, 0.35),&#13;
+        0 0 18px rgba(41,182,246, 0.18);&#13;
+&#13;
+    transition: color 0.3s ease,&#13;
+                text-shadow 0.3s ease;&#13;
+}&#13;
+&#13;
+/* Stronger Heading Glow on Hover */&#13;
+.dts-assignment-detail .dts-information-item:hover&#13;
+.dts-information-label {&#13;
+    color: #a5f3fc !important;&#13;
+    text-shadow:&#13;
+        0 0 6px rgba(41,182,246, 0.9),&#13;
+        0 0 14px rgba(41,182,246, 0.6),&#13;
+        0 0 24px rgba(41,182,246, 0.3);&#13;
+}&#13;
+&#13;
+/* =========================================&#13;
+   INFORMATION VALUES&#13;
+   ========================================= */&#13;
+&#13;
+.dts-assignment-detail .dts-information-value {&#13;
+    display: block;&#13;
+    color: #f1f5f9 !important;&#13;
+    font-size: 15px !important;&#13;
+    font-weight: 600 !important;&#13;
+    line-height: 1.7 !important;&#13;
+    overflow-wrap: anywhere;&#13;
+}&#13;
+&#13;
+/* Completed Status */&#13;
+.dts-assignment-detail .dts-status-value {&#13;
+    display: inline-block;&#13;
+    width: fit-content;&#13;
+    color: #86efac !important;&#13;
+    background: rgba(34, 197, 94, 0.12);&#13;
+    border: 1px solid rgba(74, 222, 128, 0.28);&#13;
+    border-radius: 2px;&#13;
+    padding: 5px 11px;&#13;
+    font-size: 13px !important;&#13;
+    font-weight: 700 !important;&#13;
+}&#13;
+&#13;
+/* Score */&#13;
+.dts-assignment-detail .dts-score-value {&#13;
+    color: #fcd34d !important;&#13;
+    font-size: 28px !important;&#13;
+    font-weight: 800 !important;&#13;
+    line-height: 1.4 !important;&#13;
+}&#13;
+&#13;
+/* =========================================&#13;
+   SUBMISSION SUMMARY AND REVIEW NOTES&#13;
+   ========================================= */&#13;
+&#13;
+.dts-assignment-detail .dts-info-section {&#13;
+    position: relative;&#13;
+    padding: 20px;&#13;
+    margin-top: 17px;&#13;
+    background: linear-gradient(&#13;
+        120deg,&#13;
+        rgba(99, 102, 241, 0.09),&#13;
+        rgba(6, 182, 212, 0.035)&#13;
+    );&#13;
+    border: 1px solid rgba(129, 140, 248, 0.19);&#13;
+    border-radius: 2px;&#13;
+}&#13;
+&#13;
+.dts-assignment-detail .dts-info-section-heading {&#13;
+    display: flex;&#13;
+    align-items: center;&#13;
+    gap: 12px;&#13;
+    margin-bottom: 14px;&#13;
+}&#13;
+&#13;
+.dts-assignment-detail .dts-info-section-icon {&#13;
+    display: flex;&#13;
+    align-items: center;&#13;
+    justify-content: center;&#13;
+    width: 36px;&#13;
+    height: 36px;&#13;
+    flex-shrink: 0;&#13;
+    color: #a5b4fc;&#13;
+    background: rgba(99, 102, 241, 0.14);&#13;
+    border-radius: 2px;&#13;
+    font-size: 16px;&#13;
+}&#13;
+&#13;
+/* Submission Summary and Review Notes Headings */&#13;
+.dts-assignment-detail .dts-info-section h4 {&#13;
+    color: #e0e7ff !important;&#13;
+    font-size: 16px !important;&#13;
+    font-weight: 800 !important;&#13;
+    line-height: 1.5;&#13;
+    margin: 0;&#13;
+&#13;
+    /* Subtle Purple Glow */&#13;
+    text-shadow: 0 0 8px rgba(129, 140, 248, 0.35);&#13;
+}&#13;
+&#13;
+/* Summary and Review Text */&#13;
+.dts-assignment-detail .dts-info-section p {&#13;
+    color: #d5dfef !important;&#13;
+    font-size: 14px !important;&#13;
+    line-height: 1.9 !important;&#13;
+    margin: 0;&#13;
+    overflow-wrap: anywhere;&#13;
+}&#13;
+&#13;
+/* Review Notes Accent */&#13;
+.dts-assignment-detail .dts-review-notes {&#13;
+    background: linear-gradient(&#13;
+        120deg,&#13;
+        rgba(16, 185, 129, 0.075),&#13;
+        rgba(6, 182, 212, 0.025)&#13;
+    );&#13;
+    border-color: rgba(52, 211, 153, 0.19);&#13;
+}&#13;
+&#13;
+.dts-assignment-detail .dts-review-notes .dts-info-section-icon {&#13;
+    color: #6ee7b7;&#13;
+    background: rgba(16, 185, 129, 0.12);&#13;
+}&#13;
+&#13;
+/* Green Glow for Review Notes */&#13;
+.dts-assignment-detail .dts-review-notes h4 {&#13;
+    color: #a7f3d0 !important;&#13;
+    text-shadow: 0 0 8px rgba(52, 211, 153, 0.4);&#13;
+}&#13;
+&#13;
+/* =========================================&#13;
+   ACTIONS PANEL AND BUTTONS&#13;
+   ========================================= */&#13;
+&#13;
+.dts-assignment-detail .dts-actions-card .dts-details-body {&#13;
+    padding: 22px !important;&#13;
+}&#13;
+&#13;
+.dts-assignment-detail .dts-action-button {&#13;
+    min-height: 44px;&#13;
+    padding: 12px 15px;&#13;
+    border-radius: 2px !important;&#13;
+    font-size: 13px;&#13;
+    font-weight: 700;&#13;
+    letter-spacing: 0.2px;&#13;
+    border: 1px solid transparent;&#13;
+    transition: transform 0.2s ease,&#13;
+                box-shadow 0.2s ease,&#13;
+                filter 0.2s ease;&#13;
+}&#13;
+&#13;
+.dts-assignment-detail .dts-action-button:hover:not(:disabled) {&#13;
+    transform: translateY(-2px);&#13;
+    filter: brightness(1.08);&#13;
+}&#13;
+&#13;
+.dts-assignment-detail .dts-action-button i {&#13;
+    margin-right: 7px;&#13;
+}&#13;
+&#13;
+/* Start Button */&#13;
+.dts-assignment-detail .btn-primary.dts-action-button {&#13;
+    background: linear-gradient(135deg, #4f46e5, #6366f1) !important;&#13;
+    border-color: #6366f1 !important;&#13;
+    color: #ffffff !important;&#13;
+}&#13;
+&#13;
+/* Submit Button */&#13;
+.dts-assignment-detail .btn-success.dts-action-button {&#13;
+    background: linear-gradient(135deg, #059669, #10b981) !important;&#13;
+    border-color: #10b981 !important;&#13;
+    color: #ffffff !important;&#13;
+}&#13;
+&#13;
+/* Claim Button */&#13;
+.dts-assignment-detail .btn-info.dts-action-button {&#13;
+    background: linear-gradient(135deg, #0891b2, #06b6d4) !important;&#13;
+    border-color: #06b6d4 !important;&#13;
+    color: #ffffff !important;&#13;
+}&#13;
+&#13;
+/* =========================================&#13;
+   INPUTS: BLACK TEXT ON WHITE BACKGROUND&#13;
+   ========================================= */&#13;
+&#13;
+.dts-assignment-detail input.form-control,&#13;
+.dts-assignment-detail textarea.form-control,&#13;
+.dts-assignment-detail select.form-control {&#13;
+    color: #222222 !important;&#13;
+    -webkit-text-fill-color: #222222 !important;&#13;
+    background-color: #ffffff !important;&#13;
+    caret-color: #222222 !important;&#13;
+    border: 1px solid #cbd5e1 !important;&#13;
+    border-radius: 2px !important;&#13;
+    padding: 11px 12px;&#13;
+    box-shadow: none !important;&#13;
+    opacity: 1 !important;&#13;
+}&#13;
+&#13;
+.dts-assignment-detail input.form-control:focus,&#13;
+.dts-assignment-detail textarea.form-control:focus,&#13;
+.dts-assignment-detail select.form-control:focus {&#13;
+    color: #222222 !important;&#13;
+    -webkit-text-fill-color: #222222 !important;&#13;
+    background-color: #ffffff !important;&#13;
+    border-color: #06b6d4 !important;&#13;
+    box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.14) !important;&#13;
+}&#13;
+&#13;
+.dts-assignment-detail input.form-control::placeholder,&#13;
+.dts-assignment-detail textarea.form-control::placeholder {&#13;
+    color: #64748b !important;&#13;
+    -webkit-text-fill-color: #64748b !important;&#13;
+    opacity: 1 !important;&#13;
+}&#13;
+&#13;
+/* Form Labels */&#13;
+.dts-assignment-detail .form-group label {&#13;
+    color: #e2e8f0 !important;&#13;
+    font-size: 12px;&#13;
+    font-weight: 700;&#13;
+    margin-bottom: 9px;&#13;
+}&#13;
+&#13;
+.dts-assignment-detail .form-group label i {&#13;
+    color: #67e8f9;&#13;
+    margin-right: 6px;&#13;
+}&#13;
+&#13;
+/* Form Intro */&#13;
+.dts-assignment-detail .dts-form-intro {&#13;
+    display: flex;&#13;
+    gap: 12px;&#13;
+    align-items: flex-start;&#13;
+    padding: 15px;&#13;
+    margin-bottom: 22px;&#13;
+    background: rgba(6, 182, 212, 0.07);&#13;
+    border: 1px solid rgba(41,182,246, 0.17);&#13;
+    border-radius: 2px;&#13;
+}&#13;
+&#13;
+.dts-assignment-detail .dts-form-intro &gt; i {&#13;
+    color: #29b6f6;&#13;
+    font-size: 20px;&#13;
+    margin-top: 3px;&#13;
+}&#13;
+&#13;
+.dts-assignment-detail .dts-form-intro h4 {&#13;
+    color: #f1f5f9;&#13;
+    font-size: 14px;&#13;
+    font-weight: 700;&#13;
+    margin: 0 0 6px;&#13;
+}&#13;
+&#13;
+.dts-assignment-detail .dts-form-intro p {&#13;
+    color: #a9bad2;&#13;
+    font-size: 12px;&#13;
+    line-height: 1.6;&#13;
+    margin: 0;&#13;
+}&#13;
+&#13;
+/* URL Validation */&#13;
+.dts-assignment-detail .url-validation-error {&#13;
+    display: block;&#13;
+    color: #fca5a5 !important;&#13;
+    margin-top: 8px;&#13;
+    line-height: 1.6;&#13;
+}&#13;
+&#13;
+/* Processing Message */&#13;
+.dts-assignment-detail .dts-processing-message {&#13;
+    color: #67e8f9;&#13;
+    text-align: center;&#13;
+    padding: 12px;&#13;
+    font-size: 12px;&#13;
+}&#13;
+&#13;
+/* Empty State */&#13;
+.dts-assignment-detail .dts-assignment-empty {&#13;
+    padding: 45px 20px;&#13;
+    color: #94a3b8;&#13;
+}&#13;
+&#13;
+.dts-assignment-detail .dts-assignment-empty &gt; i {&#13;
+    color: #29b6f6;&#13;
+    margin-bottom: 14px;&#13;
+}&#13;
+&#13;
+.dts-assignment-detail .dts-assignment-empty h4 {&#13;
+    color: #f1f5f9;&#13;
+    font-weight: 700;&#13;
+}&#13;
+&#13;
+/* =========================================&#13;
+   RESPONSIVE DESIGN&#13;
+   ========================================= */&#13;
+&#13;
+@media (max-width: 767px) {&#13;
+    .dts-assignment-detail .dts-assignment-title-content h3 {&#13;
+        font-size: 16px !important;&#13;
+    }&#13;
+&#13;
+    .dts-assignment-detail .dts-assignment-eyebrow {&#13;
+        font-size: 18px !important;&#13;
+    }&#13;
+&#13;
+    .dts-assignment-detail .dts-title-separator {&#13;
+        font-size: 16px !important;&#13;
+    }&#13;
+&#13;
+    .dts-assignment-detail .dts-assignment-title-icon {&#13;
+        width: 52px !important;&#13;
+        height: 52px !important;&#13;
+        min-width: 52px !important;&#13;
+        font-size: 22px !important;&#13;
+    }&#13;
+&#13;
+    .dts-assignment-detail .dts-information-grid {&#13;
+        grid-template-columns: 1fr;&#13;
+        gap: 10px;&#13;
+    }&#13;
+&#13;
+    .dts-assignment-detail .dts-details-body {&#13;
+        padding: 16px !important;&#13;
+    }&#13;
+&#13;
+    .dts-assignment-detail .dts-details-heading {&#13;
+        padding: 16px !important;&#13;
+    }&#13;
+&#13;
+    .dts-assignment-detail .dts-info-section {&#13;
+        padding: 16px;&#13;
+    }&#13;
+&#13;
+    .dts-assignment-detail .dts-information-label {&#13;
+        font-size: 12px !important;&#13;
+    }&#13;
+&#13;
+    .dts-assignment-detail .dts-information-value {&#13;
+        font-size: 14px !important;&#13;
+    }&#13;
+&#13;
+    .dts-assignment-detail .dts-score-value {&#13;
+        font-size: 25px !important;&#13;
+    }&#13;
+&#13;
+    .dts-assignment-detail .dts-info-section h4 {&#13;
+        font-size: 15px !important;&#13;
+    }&#13;
+&#13;
+    .dts-assignment-detail .dts-actions-card {&#13;
+        margin-top: 8px;&#13;
+    }&#13;
+}
+/* DTS: page heading + evidence slot */
+.dts-assignment-detail .dts-assignment-heading { margin: 0 0 4px; color: #e6efff; font-size: 26px; font-weight: 800; letter-spacing: .5px; line-height: 1.2; }
+.dts-assignment-detail .dts-assignment-title-content h3 { font-size: 15px !important; font-weight: 600 !important; color: #9db1d1 !important; }
+.dts-assignment-detail .dts-ev-slot { margin-top: 16px; }
 </css>
         <data_table>sp_instance</data_table>
         <demo_data/>
@@ -38,7 +711,7 @@
         <name>DTS Assignment Detail</name>
         <option_schema/>
         <public>false</public>
-        <roles/>
+        <roles>x_drtes_dts_tale_0.user</roles>
         <script><![CDATA[(function() {
     var svc = new x_drtes_dts_tale_0.DtsPortalService();
     var id = input ? input.sys_id : ($sp.getParameter('sys_id') || '');
@@ -49,7 +722,7 @@
         var act = input.action;
         var result;
         if (act === 'start') result = actions.start(input.sys_id);
-        else if (act === 'submit') result = actions.submit(input.sys_id, input.summary || '', input.url || '');
+        else if (act === 'submit') { /* DTS-EVIDENCE-CHECK: say exactly what is missing */ var dtsWhy = (function (aid, summary) { var g = new GlideRecordSecure('x_drtes_dts_tale_0_asgn'); if (!g.get(aid)) return ''; var miss = []; if (!String(summary || g.getValue('submission_summary') || '').replace(/\s/g, '')) miss.push('a submission summary'); var ar = g.challenge.nil() ? '' : String(g.challenge.attachment_required); if (ar == 'true' || ar == '1') { var at = new GlideRecordSecure('sys_attachment'); at.addQuery('table_name', 'x_drtes_dts_tale_0_asgn'); at.addQuery('table_sys_id', aid); at.setLimit(1); at.query(); if (!at.hasNext()) miss.push('an attached file (use Attach file above)'); } return miss.length ? 'Cannot submit yet - this quest needs ' + miss.join(' and ') + '.' : ''; })(input.sys_id, input.summary || ''); if (dtsWhy) { gs.addErrorMessage(dtsWhy); result = actions._refuse(dtsWhy); } else result = actions.submit(input.sys_id, input.summary || '', input.url || ''); }
         else if (act === 'claim') result = actions.claim(input.sys_id);
         else if (act === 'approve') result = actions.approve(input.sys_id, input.score || 0, input.notes || '');
         else if (act === 'requestChanges') result = actions.requestChanges(input.sys_id, input.notes || '');
@@ -58,6 +731,8 @@
         id = input.sys_id;
     }
     if (id) data.assignment = svc.getAssignment(id);
+  /* DTS: Evidence box shown under the Actions panel */
+  try { data.evidenceWidget = $sp.getWidget('x_drtes_dts_tale_0_evidence', {}); } catch (e) { data.evidenceWidget = null; }
 })();
 ]]></script>
         <servicenow>false</servicenow>
@@ -65,81 +740,410 @@
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-10-05 20:28:25</sys_created_on>
         <sys_id>3490a19ba78d4b18add5d4aaaa3ef0de</sys_id>
-        <sys_mod_count>0</sys_mod_count>
+        <sys_mod_count>26</sys_mod_count>
         <sys_name>DTS Assignment Detail</sys_name>
         <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
         <sys_policy/>
         <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
         <sys_update_name>sp_widget_3490a19ba78d4b18add5d4aaaa3ef0de</sys_update_name>
-        <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-10-05 20:28:25</sys_updated_on>
-        <template><![CDATA[<div class="dts-assignment-detail">
-  <div ng-if="!c.data.assignment" class="text-center text-muted" style="padding:40px 0">
-    <i class="fa fa-exclamation-circle fa-2x"></i><p>Assignment not found.</p>
+        <sys_updated_by>udayavpsb@druthion.com</sys_updated_by>
+        <sys_updated_on>2026-12-10 06:51:53</sys_updated_on>
+        <template><![CDATA[```html
+<div class="dts-assignment-detail">
+
+  <!-- Assignment Not Found -->
+  <div ng-if="!c.data.assignment"
+       class="text-center dts-assignment-empty">
+
+    <i class="fa fa-exclamation-circle fa-3x"></i>
+    <h4>Assignment Not Found</h4>
+    <p>The requested assignment could not be found.</p>
+
   </div>
+
+  <!-- Assignment Details -->
   <div ng-if="c.data.assignment">
-    <div class="alert alert-success" ng-if="c.data.actionResult && c.data.actionResult.ok"><i class="fa fa-check"></i> Action completed successfully.</div>
-    <div class="alert alert-danger" ng-if="c.data.actionResult && !c.data.actionResult.ok">{{c.data.actionResult.message}}</div>
-    <h3>{{c.data.assignment.number}} — {{c.data.assignment.short_description}}</h3>
-    <div class="row">
-      <div class="col-md-8 col-xs-12">
-        <div class="panel panel-default">
-          <div class="panel-heading"><h4 class="panel-title">Details</h4></div>
-          <div class="panel-body">
-            <dl class="dl-horizontal">
-              <dt>State</dt><dd>{{c.data.assignment.state}}</dd>
-              <dt>Challenge</dt><dd>{{c.data.assignment.challenge}}</dd>
-              <dt>Participant</dt><dd>{{c.data.assignment.participant_profile}}</dd>
-              <dt>Reviewer</dt><dd>{{c.data.assignment.reviewer || 'Unassigned'}}</dd>
-              <dt>Score</dt><dd>{{c.data.assignment.score || '-'}}</dd>
-              <dt>Demo Status</dt><dd>{{c.data.assignment.demo_status || '-'}}</dd>
-            </dl>
-            <div ng-if="c.data.assignment.submission_summary">
-              <strong>Submission Summary:</strong><p>{{c.data.assignment.submission_summary}}</p>
-            </div>
-            <div ng-if="c.data.assignment.review_notes">
-              <strong>Review Notes:</strong><p>{{c.data.assignment.review_notes}}</p>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="col-md-4 col-xs-12">
-        <div class="panel panel-default">
-          <div class="panel-heading"><h4 class="panel-title">Actions</h4></div>
-          <div class="panel-body">
-            <button type="button" class="btn btn-primary btn-block m-b-xs" ng-if="c.data.assignment.can_start" ng-click="c.doAction('start')" ng-disabled="c.submitting">
-              <i class="fa fa-play"></i> Start
-            </button>
-            <div ng-if="c.data.assignment.can_submit">
-              <div class="form-group"><label>Summary</label><textarea class="form-control" ng-model="c.form.summary" rows="2"></textarea></div>
-              <div class="form-group"><label>Evidence URL</label><input type="text" class="form-control" ng-model="c.form.url" /></div>
-              <button type="button" class="btn btn-success btn-block m-b-xs" ng-click="c.doAction('submit')" ng-disabled="c.submitting"><i class="fa fa-paper-plane"></i> Submit</button>
-            </div>
-            <button type="button" class="btn btn-info btn-block m-b-xs" ng-if="c.data.assignment.can_claim" ng-click="c.doAction('claim')" ng-disabled="c.submitting">
-              <i class="fa fa-hand-rock-o"></i> Claim for Review
-            </button>
-            <div ng-if="c.data.assignment.can_approve">
-              <div class="form-group"><label>Score</label><input type="number" class="form-control" ng-model="c.form.score" /></div>
-              <div class="form-group"><label>Notes</label><textarea class="form-control" ng-model="c.form.notes" rows="2"></textarea></div>
-              <button type="button" class="btn btn-success btn-block m-b-xs" ng-click="c.doAction('approve')" ng-disabled="c.submitting"><i class="fa fa-check"></i> Approve</button>
-            </div>
-            <div ng-if="c.data.assignment.can_request_changes">
-              <div class="form-group"><label>Change Notes</label><textarea class="form-control" ng-model="c.form.notes" rows="2"></textarea></div>
-              <button type="button" class="btn btn-warning btn-block m-b-xs" ng-click="c.doAction('requestChanges')" ng-disabled="c.submitting"><i class="fa fa-pencil"></i> Request Changes</button>
-            </div>
-            <div ng-if="c.data.assignment.can_reject">
-              <div class="form-group"><label>Rejection Notes</label><textarea class="form-control" ng-model="c.form.notes" rows="2"></textarea></div>
-              <button type="button" class="btn btn-danger btn-block m-b-xs" ng-click="c.doAction('reject')" ng-disabled="c.submitting"><i class="fa fa-times"></i> Reject</button>
-            </div>
-            <button type="button" class="btn btn-default btn-block m-b-xs" ng-if="c.data.assignment.can_schedule_demo" ng-click="c.doAction('scheduleDemo')" ng-disabled="c.submitting">
-              <i class="fa fa-calendar"></i> Schedule Demo
-            </button>
-          </div>
-        </div>
-      </div>
+
+    <!-- Success Message -->
+    <div class="alert alert-success"
+         ng-if="c.data.actionResult && c.data.actionResult.ok">
+
+      <i class="fa fa-check-circle"></i>
+      Action completed successfully.
+
     </div>
+
+    <!-- Error Message -->
+    <div class="alert alert-danger"
+         ng-if="c.data.actionResult && !c.data.actionResult.ok">
+
+      <i class="fa fa-exclamation-triangle"></i>
+      {{c.data.actionResult.message}}
+
+    </div>
+
+    <!-- Assignment Heading -->
+    <div class="dts-assignment-header">
+
+      <div class="dts-assignment-title-icon">
+        <i class="fa fa-clipboard"></i>
+      </div>
+
+      <div class="dts-assignment-title-content">
+
+        <h2 class="dts-assignment-heading">Assignment Overview</h2>
+
+        <h3>
+          {{c.data.assignment.number}}
+          <span class="dts-title-separator" ng-if="c.data.assignment.short_description">—</span>
+          {{c.data.assignment.short_description}}
+        </h3>
+
+      </div>
+
+    </div>
+
+    <div class="row dts-assignment-layout">
+
+      <!-- =================================
+           DETAILS SECTION
+           ================================= -->
+      <div class="col-md-8 col-xs-12">
+
+        <div class="panel panel-default dts-details-card">
+
+          <!-- Details Header -->
+          <div class="panel-heading dts-details-heading">
+
+            <h4 class="panel-title">
+              <i class="fa fa-id-card"></i>
+              Assignment Details
+            </h4>
+
+            <span class="dts-section-badge">
+              OVERVIEW
+            </span>
+
+          </div>
+
+          <!-- Details Body -->
+          <div class="panel-body dts-details-body">
+
+            <!-- Assignment Information -->
+            <div class="dts-information-grid">
+
+              <!-- State -->
+              <div class="dts-information-item">
+
+                <div class="dts-information-icon">
+                  <i class="fa fa-flag"></i>
+                </div>
+
+                <div class="dts-information-content">
+
+                  <span class="dts-information-label">
+                    State
+                  </span>
+
+                  <span class="dts-information-value dts-status-value">
+                    {{c.data.assignment.state}}
+                  </span>
+
+                </div>
+
+              </div>
+
+              <!-- Challenge -->
+              <div class="dts-information-item">
+
+                <div class="dts-information-icon">
+                  <i class="fa fa-tasks"></i>
+                </div>
+
+                <div class="dts-information-content">
+
+                  <span class="dts-information-label">
+                    Challenge
+                  </span>
+
+                  <span class="dts-information-value">
+                    {{c.data.assignment.challenge}}
+                  </span>
+
+                </div>
+
+              </div>
+
+              <!-- Participant -->
+              <div class="dts-information-item">
+
+                <div class="dts-information-icon">
+                  <i class="fa fa-user"></i>
+                </div>
+
+                <div class="dts-information-content">
+
+                  <span class="dts-information-label">
+                    Participant
+                  </span>
+
+                  <span class="dts-information-value">
+                    {{c.data.assignment.participant_profile}}
+                  </span>
+
+                </div>
+
+              </div>
+
+              <!-- Reviewer -->
+              <div class="dts-information-item">
+
+                <div class="dts-information-icon">
+                  <i class="fa fa-user-circle"></i>
+                </div>
+
+                <div class="dts-information-content">
+
+                  <span class="dts-information-label">
+                    Reviewer
+                  </span>
+
+                  <span class="dts-information-value">
+                    {{c.data.assignment.reviewer || 'Unassigned'}}
+                  </span>
+
+                </div>
+
+              </div>
+
+              <!-- Score -->
+              <div class="dts-information-item">
+
+                <div class="dts-information-icon">
+                  <i class="fa fa-star"></i>
+                </div>
+
+                <div class="dts-information-content">
+
+                  <span class="dts-information-label">
+                    Score
+                  </span>
+
+                  <span class="dts-information-value dts-score-value">
+                    {{c.data.assignment.score || 'None'}}
+                  </span>
+
+                </div>
+
+              </div>
+
+              <!-- Demo Status -->
+              <div class="dts-information-item">
+
+                <div class="dts-information-icon">
+                  <i class="fa fa-desktop"></i>
+                </div>
+
+                <div class="dts-information-content">
+
+                  <span class="dts-information-label">
+                    Demo Status
+                  </span>
+
+                  <span class="dts-information-value">
+                    {{c.data.assignment.demo_status || '-'}}
+                  </span>
+
+                </div>
+
+              </div>
+
+            </div>
+
+            <!-- Submission Summary -->
+            <div class="dts-info-section"
+                 ng-if="c.data.assignment.submission_summary">
+
+              <div class="dts-info-section-heading">
+
+                <div class="dts-info-section-icon">
+                  <i class="fa fa-file-text-o"></i>
+                </div>
+
+                <h4>Submission Summary</h4>
+
+              </div>
+
+              <p>
+                {{c.data.assignment.submission_summary}}
+              </p>
+
+            </div>
+
+            <!-- Review Notes -->
+            <div class="dts-info-section dts-review-notes"
+                 ng-if="c.data.assignment.review_notes">
+
+              <div class="dts-info-section-heading">
+
+                <div class="dts-info-section-icon">
+                  <i class="fa fa-comments-o"></i>
+                </div>
+
+                <h4>Review Notes</h4>
+
+              </div>
+
+              <p>
+                {{c.data.assignment.review_notes}}
+              </p>
+
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- =================================
+           ACTIONS SECTION
+           ================================= -->
+      <div class="col-md-4 col-xs-12">
+
+        <div class="panel panel-default dts-actions-card">
+
+          <!-- Actions Header -->
+          <div class="panel-heading dts-details-heading">
+
+            <h4 class="panel-title">
+              <i class="fa fa-bolt"></i>
+              Actions
+            </h4>
+
+          </div>
+
+          <!-- Actions Body -->
+          <div class="panel-body dts-details-body">
+
+            <!-- Start Assignment -->
+            <button type="button"
+                    class="btn btn-primary btn-block dts-action-button m-b-xs"
+                    ng-if="c.data.assignment.can_start"
+                    ng-click="c.doAction('start')"
+                    ng-disabled="c.submitting">
+
+              <i class="fa fa-play"></i>
+              Start Assignment
+
+            </button>
+
+            <!-- Submission Form -->
+            <div ng-if="c.data.assignment.can_submit"
+                 class="dts-submission-form">
+
+              <div class="dts-form-intro">
+
+                <i class="fa fa-paper-plane"></i>
+
+                <div>
+                  <h4>Submit Your Work</h4>
+                  <p>Provide your summary and evidence URL.</p>
+                </div>
+
+              </div>
+
+              <!-- Summary -->
+              <div class="form-group dts-form-group">
+
+                <label for="dts-summary">
+                  <i class="fa fa-file-text-o"></i>
+                  Summary
+                </label>
+
+                <textarea id="dts-summary"
+                          class="form-control dts-textarea"
+                          ng-model="c.form.summary"
+                          rows="4"
+                          placeholder="Describe the work you completed">
+                </textarea>
+
+              </div>
+
+              <!-- Evidence URL -->
+              <div class="form-group dts-form-group">
+
+                <label for="dts-evidence-url">
+                  <i class="fa fa-link"></i>
+                  Evidence URL
+                </label>
+
+                <input id="dts-evidence-url"
+                       type="url"
+                       class="form-control dts-input-text"
+                       ng-model="c.form.url"
+                       ng-model-options="{ updateOn: 'default blur' }"
+                       placeholder="https://..."
+                       autocomplete="url"
+                       aria-describedby="dts-url-error" />
+
+                <small id="dts-url-error"
+                       class="url-validation-error"
+                       role="alert"
+                       ng-if="c.form.url && !c.isValidEvidenceUrl(c.form.url)">
+
+                  <i class="fa fa-exclamation-circle"></i>
+                  Enter a valid HTTP or HTTPS URL. Comments and plain text are not allowed.
+
+                </small>
+
+              </div>
+
+              <!-- Submit Assignment -->
+              <button type="button"
+                      class="btn btn-success btn-block dts-action-button m-b-xs"
+                      ng-click="c.doAction('submit')"
+                      ng-disabled="c.submitting">
+
+                <i class="fa fa-paper-plane"></i>
+                Submit Assignment
+
+              </button>
+
+            </div>
+
+            <!-- Claim for Review -->
+            <button type="button"
+                    class="btn btn-info btn-block dts-action-button m-b-xs"
+                    ng-if="c.data.assignment.can_claim"
+                    ng-click="c.doAction('claim')"
+                    ng-disabled="c.submitting">
+
+              <i class="fa fa-hand-paper-o"></i>
+              Claim for Review
+
+            </button>
+
+            <!-- Processing Indicator -->
+            <div class="dts-processing-message"
+                 ng-if="c.submitting">
+
+              <i class="fa fa-spinner fa-spin"></i>
+              Processing your request...
+
+            </div>
+
+          </div>
+        </div>
+
+        <div class="dts-ev-slot" ng-if="c.data.evidenceWidget"><sp-widget widget="c.data.evidenceWidget"></sp-widget></div>
+      </div>
+
+    </div>
+
   </div>
+
 </div>
+```
 ]]></template>
     </sp_widget>
 </record_update>

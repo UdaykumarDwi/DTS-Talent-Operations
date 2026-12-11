@@ -32,7 +32,7 @@
         <element default="javascript:global.getNextObjNumberPadded();" label="Number" max_length="40" name="number" type="string"/>
         <element label="CSA Eligible" max_length="40" name="csa_eligible" read_only="true" read_only_option="instance_configured" type="boolean"/>
         <element label="Readiness Gaps" max_length="4000" name="readiness_gaps" read_only="true" read_only_option="instance_configured" type="string"/>
-        <element label="Status" max_length="40" name="status" type="choice">
+        <element choice="1" label="Status" max_length="40" name="status" type="choice">
             <choice>
                 <element inactive_on_update="false" label="Active" sequence="1" value="active"/>
                 <element inactive_on_update="false" label="Inactive" sequence="2" value="inactive"/>

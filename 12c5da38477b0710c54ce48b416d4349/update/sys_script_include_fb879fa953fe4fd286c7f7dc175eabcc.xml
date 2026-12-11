@@ -137,7 +137,7 @@ DtsTalentApi.prototype = {
             return;
         }
 
-        var gr = new GlideRecord(this.T + 'asgn');
+        var gr = new GlideRecordSecure(this.T + 'asgn');
         gr.addEncodedQuery('ai_correlation_id=' + body.correlation_id);
         gr.setLimit(1);
         gr.query();
@@ -175,13 +175,13 @@ DtsTalentApi.prototype = {
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-10-05 22:13:15</sys_created_on>
         <sys_id>fb879fa953fe4fd286c7f7dc175eabcc</sys_id>
-        <sys_mod_count>0</sys_mod_count>
+        <sys_mod_count>1</sys_mod_count>
         <sys_name>DtsTalentApi</sys_name>
         <sys_package display_value="DTS Talent Operations" source="x_drtes_dts_tale_0">12c5da38477b0710c54ce48b416d4349</sys_package>
         <sys_policy/>
         <sys_scope display_value="DTS Talent Operations">12c5da38477b0710c54ce48b416d4349</sys_scope>
         <sys_update_name>sys_script_include_fb879fa953fe4fd286c7f7dc175eabcc</sys_update_name>
-        <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-10-05 22:13:15</sys_updated_on>
+        <sys_updated_by>hemanthkumar@druthion.com</sys_updated_by>
+        <sys_updated_on>2026-12-01 17:26:52</sys_updated_on>
     </sys_script_include>
 </record_update>
